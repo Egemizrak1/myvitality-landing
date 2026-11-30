@@ -956,4 +956,6 @@
     medal: medal
   };
   if (window.mvUIReady) window.mvPhones.init();
+  /* The home page draws medals and icons with the same code */
+  window.mvParts = { medal: medal, icon: I, ring: ring };
 })();

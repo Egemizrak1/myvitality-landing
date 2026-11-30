@@ -27,6 +27,7 @@
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
     <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/v2.css">
 
   <script type="application/ld+json">
   {
@@ -58,7 +59,7 @@
   }
   </script>
 </head>
-<body class="home">
+<body class="home v2">
 
 <!-- NAV -->
 <nav class="site-nav">
@@ -80,144 +81,45 @@
 
 <main id="main">
 
-<!-- HERO — the app running, on a black stage -->
-<header class="stage hero2">
-  <div class="hero2-glow" aria-hidden="true"></div>
-  <div class="container hero2-grid">
-    <div class="hero2-copy">
-      <span class="eyebrow">Now in private beta · iPhone and Apple Watch</span>
-      <h1>Train. Eat. Recover. <span class="grad">In one app.</span></h1>
-      <p class="lede">Record 60 sports on your iPhone and Apple Watch, log food down to the exact brand, and see your recovery, sleep and vitals against your own normal. With friends, challenges and badges to keep you going.</p>
-      <form class="waitlist-form" data-source="home_hero">
-        <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
-        <p class="waitlist-msg" role="status" aria-live="polite"></p>
-      </form>
-      <div class="waitlist-or"><span>or</span></div>
-      <div class="g-signin" data-source="home_hero"></div>
-      <p class="waitlist-note">Free trial at launch · One email when the beta opens, no spam.</p>
-      <div class="hero-meta">
-        <div><b data-count="60">60</b><span>Sports to record</span></div>
-        <div><b data-count="21">21</b><span>On your wrist</span></div>
-        <div><b>0</b><span>Data sold</span></div>
-      </div>
-    </div>
-    <div class="hero2-devices" aria-hidden="false">
-      <div class="iphone" data-phone="home,activity,nutrition,social,health,maps,profile" data-play="tour" aria-label="The MyVitality iPhone app moving through Home, Activities, Nutrition, Social, Health, Maps and Profile"></div>
-      <div class="watch" data-watch="demo"></div>
+<!-- HERO — big type, then today's scores -->
+<header class="v2-hero">
+  <div class="container v2-hero-in">
+    <span class="v2-pill"><i></i>Now in private beta · iPhone and Apple Watch</span>
+    <h1>Train. Eat. Recover. <span class="grad">In one app.</span></h1>
+    <p class="lede">Record 60 sports on your iPhone and Apple Watch, log food down to the exact brand, and see your recovery, sleep and vitals against your own normal. With friends, challenges and badges to keep you going.</p>
+    <form class="waitlist-form" data-source="home_hero">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+      <p class="waitlist-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+    <div class="g-signin g-signin-center" data-source="home_hero"></div>
+    <p class="waitlist-note">Free trial at launch · One email when the beta opens, no spam.</p>
+  </div>
+  <div class="container"><div class="v2-today" data-reveal><div class="v2-today-h"><span>Today’s Scores</span><span class="v2-dim">Saturday, Nov 28</span></div><div class="v2-scores"><div class="v2-score" style="--c:#FDBA74;--to:0.59"><div class="v2-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="tg" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="19 100" stroke-dashoffset="-66.7"/><circle class="pr" cx="60" cy="60" r="52" pathLength="100"/></svg><b>12.4</b></div><div class="v2-score-l">Strain</div><div class="v2-score-s"><span class="v2-st"></span>Moderate</div></div><div class="v2-score" style="--c:#34D399;--to:0.78"><div class="v2-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52" pathLength="100"/></svg><b data-count="78">78</b></div><div class="v2-score-l">Recovery</div><div class="v2-score-s"><span class="v2-st ok" data-ic="check"></span>Good</div></div><div class="v2-score" style="--c:#C4B5FD;--to:0.82"><div class="v2-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52" pathLength="100"/></svg><b data-count="82">82</b></div><div class="v2-score-l">Sleep</div><div class="v2-score-s"><span class="v2-st ok" data-ic="check"></span>Good</div></div></div><div class="v2-today-f"><span class="v2-bolt" data-ic="sparkle"></span><div><div class="v2-dim">Today</div><b>Ready for a hard day</b><p>Recovery is high (78%). If you train, aim for strain 14–18.</p></div></div></div>
+    <div class="v2-stats" data-reveal>
+      <div><b data-count="60">60</b><span>Sports to record</span></div>
+      <div><b data-count="21">21</b><span>On your wrist</span></div>
+      <div><b>0</b><span>Data sold</span></div>
     </div>
   </div>
-  <a class="hero2-scroll" href="#tour" aria-label="See the app"><span></span></a>
 </header>
 
-<!-- Everything the app does, on a slow loop -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">
-    <span class="ticker-item">60 sports</span><span class="ticker-item">Live heart rate</span><span class="ticker-item">3D route flyover</span><span class="ticker-item">Story cards</span><span class="ticker-item">Training plans</span><span class="ticker-item">Barcode &amp; label scans</span><span class="ticker-item">AI meal estimates</span><span class="ticker-item">Stories &amp; groups</span><span class="ticker-item">Challenges &amp; duels</span><span class="ticker-item">Bronze, silver &amp; gold badges</span><span class="ticker-item">ECG &amp; VO₂ max</span><span class="ticker-item">Muscle map</span><span class="ticker-item">Cycle tracking</span><span class="ticker-item">Route discovery</span><span class="ticker-item">Apple Watch app</span>
-    <span class="ticker-item">60 sports</span><span class="ticker-item">Live heart rate</span><span class="ticker-item">3D route flyover</span><span class="ticker-item">Story cards</span><span class="ticker-item">Training plans</span><span class="ticker-item">Barcode &amp; label scans</span><span class="ticker-item">AI meal estimates</span><span class="ticker-item">Stories &amp; groups</span><span class="ticker-item">Challenges &amp; duels</span><span class="ticker-item">Bronze, silver &amp; gold badges</span><span class="ticker-item">ECG &amp; VO₂ max</span><span class="ticker-item">Muscle map</span><span class="ticker-item">Cycle tracking</span><span class="ticker-item">Route discovery</span><span class="ticker-item">Apple Watch app</span>
-  </div>
-</div>
-
-<!-- TOUR — the phone stays, the app changes as you read -->
-<section id="tour" class="tour">
-  <div class="container tour-grid">
-    <div class="tour-stage">
-      <div class="iphone" data-phone="home,activity,record,fly,story,nutrition,add,social,badges,health,maps" data-play="scroll" aria-label="The MyVitality app, changing with each part of the tour"></div>
-      <div class="tour-count" aria-hidden="true"><b>01</b><span>/ 08</span></div>
-    </div>
-    <div class="tour-steps">
-      <article class="tour-step" data-screen="home" style="--dot:var(--live)">
-        <span class="eyebrow">01 — Today</span>
-        <h2 class="section-title">Your day, at a glance</h2>
-        <p class="section-sub">Open the app and the day is already there: steps, strain, recovery and sleep, what today is good for, and the gym days that got you here.</p>
-        <ul class="feature-list">
-          <li><strong>Strain, recovery and sleep scores</strong>, with today's strain target range</li>
-          <li><strong>A suggestion for the day</strong> (push, steady, easy or rest) worked out from your own numbers</li>
-          <li class="m-hide"><strong>Trend alerts</strong> when resting heart rate, HRV or breathing stay off for several days</li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="activity,record" style="--dot:var(--c-training)">
-        <span class="eyebrow">02 — Record</span>
-        <h2 class="section-title">Record any of 60 sports</h2>
-        <p class="section-sub">Each sport gets the readings that matter to it: pace for a run, speed for a ride, the split per 500 m on a rower, lengths in the pool, sets and rest in the gym.</p>
-        <ul class="feature-list">
-          <li><strong>Live heart rate</strong> from Apple Watch or a Bluetooth sensor</li>
-          <li><strong>GPS route, climb and calories</strong> while you move</li>
-          <li class="m-hide"><strong>A weekly training plan</strong>: Push / Pull / Legs, Upper / Lower, Full body or your own</li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="fly,story" style="--dot:var(--c-protein)">
-        <span class="eyebrow">03 — Relive</span>
-        <h2 class="section-title">Fly over the route. Then share it.</h2>
-        <p class="section-sub">Play a run or ride back as a 3D flyover, the camera following your line over satellite terrain. One more tap turns it into a story card for Instagram.</p>
-        <ul class="feature-list">
-          <li><strong>Pace colours on the map</strong>: where you were faster or slower than usual</li>
-          <li><strong>Medals for your best times</strong>, from 1K to the marathon</li>
-          <li class="m-hide"><strong>Your photo or your route</strong> under the numbers, ready for Stories</li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="nutrition,add" style="--dot:var(--c-protein)">
-        <span class="eyebrow">04 — Eat</span>
-        <h2 class="section-title">Log food the way it really is</h2>
-        <p class="section-sub">Search for the exact brand and variant, scan a barcode or a nutrition label, take a photo of the plate, or just describe the meal and let AI work it out.</p>
-        <ul class="feature-list">
-          <li><strong>Calories and macros</strong> against goals you set, with presets</li>
-          <li><strong>Water</strong> with your own daily goal, one tap per glass</li>
-          <li class="m-hide"><strong>Repeat yesterday's breakfast</strong> in one tap; save foods and whole meals</li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="social" style="--dot:var(--c-liked)">
-        <span class="eyebrow">05 — Social</span>
-        <h2 class="section-title">Training is better with people</h2>
-        <p class="section-sub">A feed of photos and workouts with their maps, stories, groups, and messages with the people who follow you.</p>
-        <ul class="feature-list">
-          <li><strong>Likes, comments and saves</strong>, and the place you trained</li>
-          <li class="m-hide"><strong>Private accounts</strong> with follow requests</li>
-          <li><strong>A moderated space</strong>: public posts are checked against our <a href="/guidelines/">community guidelines</a></li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="badges" style="--dot:var(--caution)">
-        <span class="eyebrow">06 — Challenges</span>
-        <h2 class="section-title">Earn it, week after week</h2>
-        <p class="section-sub">Set a personal goal, start a team challenge or duel a friend. Records and totals earn bronze, silver and gold badges, and your consistency level rises every week you show up.</p>
-        <ul class="feature-list">
-          <li><strong>Ready-made goal ideas</strong>, from a 1-day push to a month-long haul</li>
-          <li><strong>A weekly level you can lose</strong>: miss a week and it drops</li>
-          <li class="m-hide"><strong>Cheers and a season leaderboard</strong> with your friends</li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="health" style="--dot:var(--c-low)">
-        <span class="eyebrow">07 — Health</span>
-        <h2 class="section-title">Your body, against your own normal</h2>
-        <p class="section-sub">Vitals are compared with your own 30-day range, not a population average. Sleep, ECG and VO₂ max from Apple Watch sit beside a map of the muscles you trained.</p>
-        <ul class="feature-list">
-          <li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li>
-          <li><strong>Muscle map</strong> from your strength sets of the last 7 days, and your weight trend</li>
-          <li class="m-hide"><strong>Cycle tracking</strong> with period logging and reminders</li>
-        </ul>
-      </article>
-      <article class="tour-step" data-screen="maps" style="--dot:var(--c-hydration)">
-        <span class="eyebrow">08 — Explore</span>
-        <h2 class="section-title">Find the next route</h2>
-        <p class="section-sub">Discover routes and segments around you, filter by length and difficulty, or ask for a loop of exactly the distance you want.</p>
-        <ul class="feature-list">
-          <li><strong>Leaderboards and personal records</strong> on segments</li>
-          <li><strong>Save a route</strong> and follow it while you record</li>
-        </ul>
-      </article>
-    </div>
+<!-- INSIDE — one tile per part of the app -->
+<section id="tour" class="v2-sec">
+  <div class="container">
+    <div class="v2-head" data-reveal><span class="eyebrow">Features</span><h2 class="section-title">Everything you track, in one place</h2></div>
+    <div class="v2-bento"><article class="v2-tile s7 t-rec" style="--tc:var(--live)" data-reveal><div class="v2-tx"><span class="v2-eb">Record</span><h3>Record any of 60 sports</h3><p>Each sport gets the readings that matter to it: pace for a run, speed for a ride, the split per 500 m on a rower, lengths in the pool, sets and rest in the gym.</p></div><div class="v2-vis"><div class="v2-rec"><div class="v2-rec-top"><span data-ic="run"></span>Running<em><i></i>Recording</em></div><div class="v2-clock" data-clock="1684.26">28:04<small>.26</small></div><div class="v2-rec-stats"><div><b>5.24</b><small>km</small><span>Distance</span></div><div><b>5:21</b><small>/km</small><span>Avg pace</span></div><div><b class="hr">152</b><small>bpm</small><span>Heart rate</span></div></div><div class="v2-sports"><span>Running</span><span>Trail running</span><span>Cycling</span><span>Walking</span><span>Hiking</span><span>Pool swimming</span><span>Open water swimming</span><span>Strength training</span><span>HIIT</span><span class="more">+51</span></div></div></div></article><article class="v2-tile s5 t-vit" style="--tc:var(--live)" data-reveal><div class="v2-tx"><span class="v2-eb">Health</span><h3>Your body, against your own normal</h3><p>Vitals are compared with your own 30-day range, not a population average.</p></div><div class="v2-vis"><div class="v2-vital"><div class="v2-vital-h"><span>Resting heart rate</span><span class="ok"><i data-ic="check"></i>In range</span></div><div class="v2-big"><b data-count="52">52</b><small>bpm</small></div><svg class="v2-band" viewBox="0 0 320 150" aria-hidden="true"><rect class="bd" x="0" y="61.6" width="320" height="26.8" rx="6"/><line class="mn" x1="0" x2="320" y1="75" y2="75"/><path class="ln" pathLength="1" d="M6 70.5C7.8 70.5 13.1 69.8 16.6 70.5C20.2 71.3 23.7 74.3 27.2 75C30.8 75.7 34.3 75.7 37.9 75C41.4 74.3 44.9 72 48.5 70.5C52 69 55.6 66.8 59.1 66.1C62.6 65.3 66.2 65.3 69.7 66.1C73.3 66.8 76.8 69 80.3 70.5C83.9 72 87.4 73.5 91 75C94.5 76.5 98 78.7 101.6 79.5C105.1 80.2 108.7 80.2 112.2 79.5C115.7 78.7 119.3 76.5 122.8 75C126.4 73.5 129.9 72 133.4 70.5C137 69 140.5 67.6 144.1 66.1C147.6 64.6 151.1 61.6 154.7 61.6C158.2 61.6 161.8 64.6 165.3 66.1C168.9 67.6 172.4 69 175.9 70.5C179.5 72 183 73.5 186.6 75C190.1 76.5 193.6 78 197.2 79.5C200.7 81 204.3 83.2 207.8 83.9C211.3 84.7 214.9 84.7 218.4 83.9C222 83.2 225.5 81 229 79.5C232.6 78 236.1 75.7 239.7 75C243.2 74.3 246.7 74.3 250.3 75C253.8 75.7 257.4 78 260.9 79.5C264.4 81 268 83.2 271.5 83.9C275.1 84.7 278.6 84.7 282.1 83.9C285.7 83.2 289.2 80.2 292.8 79.5C296.3 78.7 299.8 79.5 303.4 79.5C306.9 79.5 312.2 79.5 314 79.5"/><circle class="halo" cx="314" cy="79.5" r="10"/><circle class="dt" cx="314" cy="79.5" r="4.5"/></svg><div class="v2-dim">Usual 50–56 bpm</div></div></div></article><article class="v2-tile s5 t-sleep" style="--tc:var(--c-sleep)" data-reveal><div class="v2-tx"><span class="v2-eb">Sleep</span><h3>Every stage of the night</h3><p>Sleep from Apple Watch, scored against what your body needs tonight.</p></div><div class="v2-vis"><div class="v2-sleep"><div class="v2-big"><b>7h 24m</b><span class="v2-dim">11:06 PM – 6:48 AM</span></div><div class="v2-lanes"><div class="v2-lane"><i style="--k:0;left:54.1%;width:1.3%;background:var(--st-awake)"></i><i style="--k:1;left:89.2%;width:1.3%;background:var(--st-awake)"></i><i style="--k:2;left:98.7%;width:1.3%;background:var(--st-awake)"></i></div><div class="v2-lane"><i style="--k:3;left:23.8%;width:3.9%;background:var(--st-rem)"></i><i style="--k:4;left:55.4%;width:6.9%;background:var(--st-rem)"></i><i style="--k:5;left:82.3%;width:6.9%;background:var(--st-rem)"></i><i style="--k:6;left:94.4%;width:4.3%;background:var(--st-rem)"></i></div><div class="v2-lane"><i style="--k:7;left:0%;width:3.9%;background:var(--st-core)"></i><i style="--k:8;left:13.4%;width:10.4%;background:var(--st-core)"></i><i style="--k:9;left:27.7%;width:9.1%;background:var(--st-core)"></i><i style="--k:10;left:45.9%;width:8.2%;background:var(--st-core)"></i><i style="--k:11;left:62.3%;width:9.1%;background:var(--st-core)"></i><i style="--k:12;left:75.3%;width:6.9%;background:var(--st-core)"></i><i style="--k:13;left:90.5%;width:3.9%;background:var(--st-core)"></i></div><div class="v2-lane"><i style="--k:14;left:3.9%;width:9.5%;background:var(--st-deep)"></i><i style="--k:15;left:36.8%;width:9.1%;background:var(--st-deep)"></i><i style="--k:16;left:71.4%;width:3.9%;background:var(--st-deep)"></i></div></div><div class="v2-legend"><div><i style="background:var(--st-awake)"></i><span>Awake</span><b>18m</b></div><div><i style="background:var(--st-rem)"></i><span>REM</span><b>1h 42m</b></div><div><i style="background:var(--st-core)"></i><span>Core</span><b>3h 58m</b></div><div><i style="background:var(--st-deep)"></i><span>Deep</span><b>1h 44m</b></div></div></div></div></article><article class="v2-tile s7 t-fly" style="--tc:#34D399" data-reveal><div class="v2-tx"><span class="v2-eb">Relive</span><h3>Fly over the route. Then share it.</h3><p>Play a run or ride back as a 3D flyover, the camera following your line over satellite terrain. One more tap turns it into a story card for Instagram.</p></div><div class="v2-vis"><div class="v2-fly" aria-hidden="true"><div class="sky"></div><div class="plane"><svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice"><rect width="640" height="520" fill="#33452f"/><rect x="5.2" y="7.2" width="47.1" height="44.1" rx="3" fill="#4a5e3a" transform="rotate(1.9 30 26)"/><rect x="7.7" y="54.3" width="67.3" height="42.2" rx="3" fill="#465c3c" transform="rotate(0.7 30 78)"/><rect x="12.1" y="106.8" width="56.5" height="40.3" rx="3" fill="#56663f" transform="rotate(6.6 30 130)"/><rect x="9.4" y="156.8" width="55.7" height="49.3" rx="3" fill="#3d5236" transform="rotate(-3.6 30 182)"/><rect x="6.6" y="216.6" width="40.9" height="52.5" rx="3" fill="#7a7a52" transform="rotate(3.9 30 234)"/><rect x="11.2" y="265.3" width="67.6" height="40.3" rx="3" fill="#56663f" transform="rotate(6.8 30 286)"/><rect x="3" y="323.6" width="42.9" height="33.5" rx="3" fill="#7a7a52" transform="rotate(5 30 338)"/><rect x="11.7" y="370.9" width="65.7" height="40.9" rx="3" fill="#2f4530" transform="rotate(1.5 30 390)"/><rect x="9.5" y="427.1" width="57.5" height="53.5" rx="3" fill="#344a33" transform="rotate(8.8 30 442)"/><rect x="12" y="479.6" width="60.1" height="34.2" rx="3" fill="#4a5e3a" transform="rotate(3.8 30 494)"/><rect x="72" y="3.4" width="46.3" height="51.6" rx="3" fill="#4a5e3a" transform="rotate(-0.3 94 26)"/><rect x="68.8" y="52.8" width="59.2" height="42.6" rx="3" fill="#56663f" transform="rotate(-8.6 94 78)"/><rect x="65.7" y="111.3" width="52.8" height="40.8" rx="3" fill="#3d5236" transform="rotate(-2.2 94 130)"/><rect x="76.9" y="159.3" width="57.6" height="44.3" rx="3" fill="#6b7046" transform="rotate(9 94 182)"/><rect x="72.4" y="208.4" width="49.3" height="32" rx="3" fill="#6b7046" transform="rotate(8.5 94 234)"/><rect x="73.7" y="271.8" width="48.7" height="36.8" rx="3" fill="#5d6b48" transform="rotate(-3.4 94 286)"/><rect x="69.3" y="317.5" width="68.8" height="53.3" rx="3" fill="#2f4530" transform="rotate(-2 94 338)"/><rect x="65.4" y="375.7" width="66" height="47.7" rx="3" fill="#2f4530" transform="rotate(-4.1 94 390)"/><rect x="77.1" y="421.2" width="59" height="48.6" rx="3" fill="#344a33" transform="rotate(0.4 94 442)"/><rect x="69.8" y="475" width="56.5" height="30.3" rx="3" fill="#3d5236" transform="rotate(-2.2 94 494)"/><rect x="136.9" y="4" width="57.7" height="33.5" rx="3" fill="#5d6b48" transform="rotate(3.2 158 26)"/><rect x="138.3" y="52.3" width="50.6" height="48.4" rx="3" fill="#3d5236" transform="rotate(8.2 158 78)"/><rect x="136.8" y="107.6" width="40.6" height="39.6" rx="3" fill="#5d6b48" transform="rotate(-5.8 158 130)"/><rect x="139.8" y="159.2" width="45.6" height="49.7" rx="3" fill="#7a7a52" transform="rotate(-7.1 158 182)"/><rect x="137.6" y="209.6" width="64.4" height="55.3" rx="3" fill="#2f4530" transform="rotate(-5 158 234)"/><rect x="130.6" y="265.2" width="64.1" height="36.2" rx="3" fill="#4a5e3a" transform="rotate(-7.2 158 286)"/><rect x="139.7" y="317.3" width="49.7" height="38.7" rx="3" fill="#56663f" transform="rotate(-7.6 158 338)"/><rect x="136" y="367.2" width="62.3" height="35.7" rx="3" fill="#4a5e3a" transform="rotate(-8.4 158 390)"/><rect x="139.7" y="422.9" width="68.7" height="38.2" rx="3" fill="#344a33" transform="rotate(-2.9 158 442)"/><rect x="136.7" y="475.1" width="64.8" height="32.2" rx="3" fill="#7a7a52" transform="rotate(-3.7 158 494)"/><rect x="196.8" y="5" width="63.8" height="37.1" rx="3" fill="#7a7a52" transform="rotate(1.2 222 26)"/><rect x="194.8" y="57.7" width="41.1" height="40.7" rx="3" fill="#2f4530" transform="rotate(-1.2 222 78)"/><rect x="195.1" y="112.9" width="68.5" height="54.1" rx="3" fill="#2f4530" transform="rotate(8.3 222 130)"/><rect x="204.1" y="166.3" width="56.3" height="53.1" rx="3" fill="#344a33" transform="rotate(-6.8 222 182)"/><rect x="203.2" y="214.1" width="47.3" height="30.9" rx="3" fill="#6b7046" transform="rotate(7.1 222 234)"/><rect x="192.2" y="268.9" width="67" height="45" rx="3" fill="#56663f" transform="rotate(0.1 222 286)"/><rect x="199.5" y="312.6" width="47.2" height="30.5" rx="3" fill="#4a5e3a" transform="rotate(-2.9 222 338)"/><rect x="198.7" y="373.4" width="47.6" height="52.4" rx="3" fill="#5d6b48" transform="rotate(-5 222 390)"/><rect x="193.7" y="418.9" width="43.7" height="53.1" rx="3" fill="#344a33" transform="rotate(7.6 222 442)"/><rect x="192.1" y="475.5" width="64.2" height="51.4" rx="3" fill="#7a7a52" transform="rotate(-8.1 222 494)"/><rect x="263.4" y="5.1" width="48.1" height="37" rx="3" fill="#465c3c" transform="rotate(-3.2 286 26)"/><rect x="266.9" y="52.6" width="64.6" height="52.3" rx="3" fill="#3d5236" transform="rotate(-7.8 286 78)"/><rect x="257.2" y="110" width="69.2" height="52.2" rx="3" fill="#5d6b48" transform="rotate(-6.2 286 130)"/><rect x="261.5" y="159.6" width="42.2" height="40" rx="3" fill="#344a33" transform="rotate(-5.6 286 182)"/><rect x="263.8" y="216.6" width="49.9" height="33.2" rx="3" fill="#7a7a52" transform="rotate(5.3 286 234)"/><rect x="262.5" y="267.8" width="57" height="31.1" rx="3" fill="#2f4530" transform="rotate(-2.2 286 286)"/><rect x="262" y="316.5" width="64" height="46.2" rx="3" fill="#465c3c" transform="rotate(4.7 286 338)"/><rect x="261.9" y="364.2" width="49.4" height="54.7" rx="3" fill="#6b7046" transform="rotate(0.6 286 390)"/><rect x="261.9" y="421.1" width="60.9" height="31.9" rx="3" fill="#3d5236" transform="rotate(7.9 286 442)"/><rect x="267.1" y="471.1" width="51.2" height="53.3" rx="3" fill="#465c3c" transform="rotate(3.4 286 494)"/><rect x="331.9" y="6.4" width="68.2" height="49" rx="3" fill="#7a7a52" transform="rotate(3 350 26)"/><rect x="321.4" y="59.1" width="62" height="44.7" rx="3" fill="#3d5236" transform="rotate(-0.5 350 78)"/><rect x="327.4" y="110.8" width="47.1" height="40.1" rx="3" fill="#7a7a52" transform="rotate(-5.8 350 130)"/><rect x="321.7" y="166.1" width="40.7" height="51.9" rx="3" fill="#465c3c" transform="rotate(6.1 350 182)"/><rect x="331.2" y="208.4" width="68.6" height="45.1" rx="3" fill="#2f4530" transform="rotate(0.5 350 234)"/><rect x="321.4" y="266.6" width="47.1" height="44.4" rx="3" fill="#2f4530" transform="rotate(-3.2 350 286)"/><rect x="323.4" y="314.2" width="56.9" height="51.5" rx="3" fill="#6b7046" transform="rotate(-0.8 350 338)"/><rect x="323.5" y="371.2" width="61" height="54.5" rx="3" fill="#5d6b48" transform="rotate(1 350 390)"/><rect x="323.3" y="427.2" width="69" height="39.8" rx="3" fill="#56663f" transform="rotate(-1.5 350 442)"/><rect x="332.9" y="476.2" width="57.1" height="45.1" rx="3" fill="#56663f" transform="rotate(2.6 350 494)"/><rect x="385.3" y="9" width="66.9" height="33.9" rx="3" fill="#2f4530" transform="rotate(8.1 414 26)"/><rect x="385.9" y="61" width="57.6" height="52.3" rx="3" fill="#56663f" transform="rotate(1.5 414 78)"/><rect x="393.7" y="115.4" width="49.4" height="36" rx="3" fill="#344a33" transform="rotate(3.1 414 130)"/><rect x="392.2" y="167.8" width="65.7" height="45.5" rx="3" fill="#6b7046" transform="rotate(-3.5 414 182)"/><rect x="386.8" y="214.8" width="48" height="50.9" rx="3" fill="#6b7046" transform="rotate(-3.2 414 234)"/><rect x="397.9" y="265.8" width="63.2" height="33.7" rx="3" fill="#6b7046" transform="rotate(-0.6 414 286)"/><rect x="391.8" y="317.8" width="65" height="51.4" rx="3" fill="#4a5e3a" transform="rotate(6.4 414 338)"/><rect x="397.4" y="369.6" width="52" height="49.1" rx="3" fill="#6b7046" transform="rotate(7 414 390)"/><rect x="385" y="418.6" width="59.4" height="50.2" rx="3" fill="#344a33" transform="rotate(-4.6 414 442)"/><rect x="386.6" y="476.5" width="45.7" height="36.7" rx="3" fill="#3d5236" transform="rotate(7.2 414 494)"/><rect x="452.4" y="5.1" width="47.7" height="52.5" rx="3" fill="#4a5e3a" transform="rotate(-6.9 478 26)"/><rect x="448.5" y="57.4" width="47.9" height="53.8" rx="3" fill="#5d6b48" transform="rotate(-8.9 478 78)"/><rect x="454.8" y="106.5" width="50" height="41.3" rx="3" fill="#465c3c" transform="rotate(-2 478 130)"/><rect x="451.8" y="164" width="56.3" height="33.1" rx="3" fill="#4a5e3a" transform="rotate(-1.1 478 182)"/><rect x="455.4" y="216.4" width="55.8" height="36.5" rx="3" fill="#5d6b48" transform="rotate(4.6 478 234)"/><rect x="457.2" y="269.7" width="48.9" height="47.6" rx="3" fill="#344a33" transform="rotate(-7.1 478 286)"/><rect x="455.9" y="318.3" width="68.3" height="38.8" rx="3" fill="#465c3c" transform="rotate(0.2 478 338)"/><rect x="458.2" y="372.9" width="41.8" height="37.7" rx="3" fill="#56663f" transform="rotate(-5.8 478 390)"/><rect x="449.7" y="427.2" width="66.7" height="47" rx="3" fill="#56663f" transform="rotate(7.6 478 442)"/><rect x="453.9" y="471.6" width="59.3" height="46.9" rx="3" fill="#56663f" transform="rotate(-0.8 478 494)"/><rect x="513" y="8.6" width="49.4" height="34.6" rx="3" fill="#2f4530" transform="rotate(0.8 542 26)"/><rect x="515.7" y="56.6" width="62.2" height="39.3" rx="3" fill="#56663f" transform="rotate(-8.2 542 78)"/><rect x="522.8" y="108.2" width="55.1" height="36.4" rx="3" fill="#5d6b48" transform="rotate(8 542 130)"/><rect x="513" y="162" width="53.4" height="51" rx="3" fill="#4a5e3a" transform="rotate(-6.3 542 182)"/><rect x="519.9" y="218.9" width="57.7" height="47.7" rx="3" fill="#4a5e3a" transform="rotate(-5.7 542 234)"/><rect x="522.4" y="269.8" width="45.7" height="40.8" rx="3" fill="#56663f" transform="rotate(1.7 542 286)"/><rect x="514.7" y="318.3" width="44.4" height="40.4" rx="3" fill="#56663f" transform="rotate(-5.4 542 338)"/><rect x="512.4" y="373.6" width="47.5" height="50.3" rx="3" fill="#7a7a52" transform="rotate(8.1 542 390)"/><rect x="520.2" y="423.6" width="51.5" height="44.4" rx="3" fill="#2f4530" transform="rotate(3.4 542 442)"/><rect x="518.8" y="475.2" width="49" height="52.4" rx="3" fill="#3d5236" transform="rotate(-7.1 542 494)"/><rect x="578.4" y="7.5" width="62.7" height="36.1" rx="3" fill="#6b7046" transform="rotate(-5.5 606 26)"/><rect x="583" y="59.8" width="55.9" height="31" rx="3" fill="#465c3c" transform="rotate(-7 606 78)"/><rect x="578.1" y="109.6" width="48.5" height="47.1" rx="3" fill="#4a5e3a" transform="rotate(2.2 606 130)"/><rect x="579.3" y="156.9" width="41.5" height="39.4" rx="3" fill="#2f4530" transform="rotate(-8.7 606 182)"/><rect x="580.8" y="216.3" width="50.2" height="38.5" rx="3" fill="#4a5e3a" transform="rotate(6.4 606 234)"/><rect x="586" y="268.9" width="58" height="54.1" rx="3" fill="#5d6b48" transform="rotate(9 606 286)"/><rect x="578.8" y="320.4" width="46.2" height="31.6" rx="3" fill="#6b7046" transform="rotate(-0.3 606 338)"/><rect x="577.1" y="366.4" width="43.3" height="31.1" rx="3" fill="#56663f" transform="rotate(-2 606 390)"/><rect x="587.9" y="418.5" width="54.2" height="31.8" rx="3" fill="#465c3c" transform="rotate(-3.5 606 442)"/><rect x="581.6" y="470.2" width="53.9" height="49.7" rx="3" fill="#3d5236" transform="rotate(4 606 494)"/><path class="river" d="M-20 470 C120 440 220 500 360 450 S560 420 660 460"/><g class="roads"><path d="M-20 120 C140 100 300 150 660 90"/><path d="M-20 330 C200 300 380 360 660 300"/><path d="M180 -20 C170 160 220 340 200 540"/><path d="M470 -20 C440 180 500 360 470 540"/></g><defs><linearGradient id="v2pace" gradientUnits="userSpaceOnUse" x1="150" y1="420" x2="470" y2="90"><stop offset="0" stop-color="#34D399"/><stop offset=".45" stop-color="#F2D24B"/><stop offset=".7" stop-color="#FDBA74"/><stop offset="1" stop-color="#34D399"/></linearGradient></defs><path class="cas" pathLength="1" d="M150 420 C170 360 140 300 200 250 S300 170 340 200 S420 300 470 250 S520 140 470 90"/><path class="rt" pathLength="1" d="M150 420 C170 360 140 300 200 250 S300 170 340 200 S420 300 470 250 S520 140 470 90"/><circle class="st" cx="150" cy="420" r="7"/></svg><span class="mk"></span></div><div class="hud"><b>Morning Tempo</b><div class="cols"><div><span>Distance</span><b>5.24</b><small>km</small></div><div><span>Time</span><b>28:03</b></div><div><span>Avg pace</span><b>5:21</b><small>/km</small></div></div></div><div class="bar"><span data-ic="pause"></span><i><em></em></i><span class="x">1x</span></div></div></div></article><article class="v2-tile s6 t-food" style="--tc:var(--c-carbs)" data-reveal><div class="v2-tx"><span class="v2-eb">Eat</span><h3>Log food the way it really is</h3><p>Search for the exact brand and variant, scan a barcode or a nutrition label, take a photo of the plate, or just describe the meal and let AI work it out.</p></div><div class="v2-vis"><div class="v2-food"><div class="v2-search"><span data-ic="search"></span><span class="q" data-type="greek yogurt">greek yogurt</span><i class="caret"></i></div><div class="v2-res"><div class="r"><div><b>Greek Yogurt 0% <i data-ic="check"></i></b><span>Fage Total · 170 g</span></div><em>92 kcal</em><span class="add" data-ic="plus"></span></div><div class="r"><div><b>Greek Yogurt 2% <i data-ic="check"></i></b><span>Fage Total · 170 g</span></div><em>120 kcal</em><span class="add" data-ic="plus"></span></div></div><div class="v2-kcal"><div><b>1,640</b> kcal <span class="v2-dim">of 2,300</span></div><div class="v2-bar"><i style="--w:71%;--c:var(--c-training)"></i></div><div class="v2-mac"><div><span style="color:var(--c-protein)">Protein</span><b>92 g</b><div class="v2-bar"><i style="--w:66%;--c:var(--c-protein)"></i></div></div><div><span style="color:var(--c-carbs)">Carbs</span><b>180 g</b><div class="v2-bar"><i style="--w:69%;--c:var(--c-carbs)"></i></div></div><div><span style="color:var(--c-fat)">Fat</span><b>48 g</b><div class="v2-bar"><i style="--w:64%;--c:var(--c-fat)"></i></div></div></div></div></div></div></article><article class="v2-tile s6 t-ch" style="--tc:var(--caution)" data-reveal><div class="v2-tx"><span class="v2-eb">Challenges</span><h3>Earn it, week after week</h3><p>Records and totals earn bronze, silver and gold badges, and your consistency level rises every week you show up.</p></div><div class="v2-vis"><div class="v2-badges"><div class="v2-medals"><span data-medal="bronze,seal,sealF,92,1"></span><span data-medal="silver,diamond,mapF,104,2"></span><span data-medal="gold,circle,5K,116,3"></span></div><div class="v2-level"><span data-medal="silver,hex,4,48,-1"></span><div><b>Level 4</b><span>2 of 3 workouts this week</span></div><div class="dots"><i class="on"></i><i class="on"></i><i></i></div></div></div></div></article><article class="v2-tile s4 t-soc" style="--tc:var(--c-liked)" data-reveal><div class="v2-tx"><span class="v2-eb">Social</span><h3>Training is better with people</h3><p>A feed of photos and workouts with their maps, stories, groups, and messages.</p></div><div class="v2-vis"><div class="v2-post"><div class="h"><span class="ava">MC</span><div><b>maya.runs</b><span>Hyde Park · 2 hours ago</span></div></div><p>Negative splits for the first time this year</p><div class="a"><span class="lk"><i data-ic="heart"></i><b data-likes>128</b></span><span><i data-ic="comment"></i>12</span><span class="avs"><i>JO</i><i>SA</i><i>AL</i></span></div></div></div></article><article class="v2-tile s4 t-map" style="--tc:var(--c-hydration)" data-reveal><div class="v2-tx"><span class="v2-eb">Explore</span><h3>Find the next route</h3><p>Discover routes and segments around you, or ask for a loop of exactly the distance you want.</p></div><div class="v2-vis"><div class="v2-map" aria-hidden="true"><svg viewBox="0 0 380 330" preserveAspectRatio="xMidYMid slice"><rect class="m-bg" width="380" height="330"/><path class="m-park" d="M96 150 C100 96 170 84 220 92 S330 120 326 190 S270 290 200 286 S92 220 96 150Z"/><path class="m-water" d="M-10 300 C80 270 160 320 250 290 S350 270 400 300 V340 H-10Z"/><g class="m-road"><path d="M-10 60 L390 40"/><path d="M-10 150 L390 170"/><path d="M-10 240 L390 226"/><path d="M70 -10 L90 340"/><path d="M180 -10 L170 340"/><path d="M290 -10 L300 340"/></g><path class="m-cas" d="M118 196 C112 140 150 112 206 116 S300 130 312 182 S290 262 230 268 S124 250 118 196Z"/><path class="m-rt" pathLength="1" d="M118 196 C112 140 150 112 206 116 S300 130 312 182 S290 262 230 268 S124 250 118 196Z"/></svg><span class="pin" style="left:18.4%;top:21.2%;--k:0"><svg viewBox="0 0 30 40"><path d="M15 39c-1-4.6-4-7.3-7.4-10.6A13 13 0 1 1 22.4 28.4C19 31.7 16 34.4 15 39z"/></svg><i data-ic="run"></i></span><span class="pin" style="left:78.9%;top:19.4%;--k:1"><svg viewBox="0 0 30 40"><path d="M15 39c-1-4.6-4-7.3-7.4-10.6A13 13 0 1 1 22.4 28.4C19 31.7 16 34.4 15 39z"/></svg><i data-ic="ride"></i></span><span class="pin" style="left:65.8%;top:89.7%;--k:2"><svg viewBox="0 0 30 40"><path d="M15 39c-1-4.6-4-7.3-7.4-10.6A13 13 0 1 1 22.4 28.4C19 31.7 16 34.4 15 39z"/></svg><i data-ic="walk"></i></span><span class="pin seg" style="left:13.7%;top:75.8%;--k:3"><svg viewBox="0 0 30 40"><path d="M15 39c-1-4.6-4-7.3-7.4-10.6A13 13 0 1 1 22.4 28.4C19 31.7 16 34.4 15 39z"/></svg><i data-ic="run"></i></span><span class="pin seg" style="left:89.5%;top:64.2%;--k:4"><svg viewBox="0 0 30 40"><path d="M15 39c-1-4.6-4-7.3-7.4-10.6A13 13 0 1 1 22.4 28.4C19 31.7 16 34.4 15 39z"/></svg><i data-ic="ride"></i></span><span class="chip"><i data-ic="location"></i>5.2 km loop</span></div></div></article><article class="v2-tile s4 t-plan" style="--tc:var(--c-training)" data-reveal><div class="v2-tx"><span class="v2-eb">Training plans</span><h3>A plan for every day of the week</h3><p>Push / Pull / Legs, Upper / Lower, Full body, or a week you build yourself.</p></div><div class="v2-vis"><div class="v2-week"><div class="" style="--k:0"><span>Monday</span><b>Push</b></div><div class="" style="--k:1"><span>Tuesday</span><b>Pull</b></div><div class="" style="--k:2"><span>Wednesday</span><b>Legs</b></div><div class="" style="--k:3"><span>Thursday</span><b>Push</b></div><div class="" style="--k:4"><span>Friday</span><b>Pull</b></div><div class="on" style="--k:5"><span>Saturday</span><b>Today · Legs</b></div><div class="" style="--k:6"><span>Sunday</span><b>Rest</b></div></div></div></article></div>
   </div>
 </section>
 
 <!-- APPLE WATCH -->
-<section id="watch" class="stage watch2">
-  <div class="container watch2-grid">
-    <div class="watch2-devices" data-reveal>
-      <div class="watch watch-big" data-watch="demo" aria-label="MyVitality on Apple Watch: starting a run, live pace and heart rate, then the summary"></div>
-      <div class="watch watch-small" data-watch="today"></div>
-    </div>
-    <div class="watch2-copy" data-reveal>
-      <span class="eyebrow" style="--dot:#54D9A6">Apple Watch</span>
+<section id="watch" class="v2-watch">
+  <div class="container v2-watch-in">
+    <div class="v2-watch-dev" data-reveal><div class="v2-watch-glow" aria-hidden="true"></div>
+      <div class="watch" data-watch="demo" aria-label="MyVitality on Apple Watch: starting a run, live pace and heart rate, then the summary"></div></div>
+    <div class="v2-watch-copy" data-reveal>
+      <span class="eyebrow">Apple Watch</span>
       <h2 class="section-title">Leave the phone at home</h2>
       <p class="section-sub">Start 21 kinds of workout on your wrist. The watch records the GPS route, heart rate and calories itself, and saves straight to MyVitality over Wi‑Fi or cellular.</p>
       <ul class="feature-list">
@@ -232,26 +134,11 @@
   </div>
 </section>
 
-<!-- AND THE REST — sideways -->
-<section id="more" class="extras">
-  <div class="container center" data-reveal>
-    <span class="eyebrow">And the rest</span>
-    <h2 class="section-title">The small things add up</h2>
-  </div>
-  <div class="more-track-wrap">
-    <div class="more-track">
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-training)" data-ic="lift"></span><h3 class="mc-t">Training plans</h3><p class="mc-d">Push / Pull / Legs, Upper / Lower, Full body, or a week you build yourself.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-protein)" data-ic="scale"></span><h3 class="mc-t">Label photos</h3><p class="mc-d">Photograph a nutrition label and the exact values are read for you.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="sparkle"></span><h3 class="mc-t">Describe a meal</h3><p class="mc-d">Write what you ate, in any language. AI works out the nutrition for you to check.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="heart"></span><h3 class="mc-t">Live heart rate</h3><p class="mc-d">From Apple Watch, Apple Health or a Bluetooth chest strap.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="grid"></span><h3 class="mc-t">Gym days</h3><p class="mc-d">Fifteen weeks of training on one heat map.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-sleep)" data-ic="bed"></span><h3 class="mc-t">Morning brief</h3><p class="mc-d">Last night's sleep and today's recovery, in one notification.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--caution)" data-ic="medal"></span><h3 class="mc-t">Running records</h3><p class="mc-d">Your fastest 1K, 5K, 10K, half and full marathon, kept for you.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="comment"></span><h3 class="mc-t">Messages</h3><p class="mc-d">Talk to the people who follow you, inside the app.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-fat)" data-ic="wave"></span><h3 class="mc-t">Weekly review</h3><p class="mc-d">This week against last week, right on Home.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="heart"></span><h3 class="mc-t">Apple Health</h3><p class="mc-d">Reads what your other devices write there, with your permission.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="gauge"></span><h3 class="mc-t">Light and dark</h3><p class="mc-d">Follows your iPhone's appearance, like this page does.</p></div>
-    </div>
+<!-- AND THE REST -->
+<section id="more" class="v2-sec">
+  <div class="container">
+    <div class="v2-head" data-reveal><span class="eyebrow">And the rest</span><h2 class="section-title">The small things add up</h2></div>
+    <div class="v2-more" data-reveal><div class="more-card"><span class="mc-ic" style="--c:var(--c-training)" data-ic="lift"></span><h3 class="mc-t">Training plans</h3><p class="mc-d">Push / Pull / Legs, Upper / Lower, Full body, or a week you build yourself.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-protein)" data-ic="scale"></span><h3 class="mc-t">Label photos</h3><p class="mc-d">Photograph a nutrition label and the exact values are read for you.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="sparkle"></span><h3 class="mc-t">Describe a meal</h3><p class="mc-d">Write what you ate, in any language. AI works out the nutrition for you to check.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="heart"></span><h3 class="mc-t">Live heart rate</h3><p class="mc-d">From Apple Watch, Apple Health or a Bluetooth chest strap.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="grid"></span><h3 class="mc-t">Gym days</h3><p class="mc-d">Fifteen weeks of training on one heat map.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-sleep)" data-ic="bed"></span><h3 class="mc-t">Morning brief</h3><p class="mc-d">Last night's sleep and today's recovery, in one notification.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--caution)" data-ic="medal"></span><h3 class="mc-t">Running records</h3><p class="mc-d">Your fastest 1K, 5K, 10K, half and full marathon, kept for you.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="comment"></span><h3 class="mc-t">Messages</h3><p class="mc-d">Talk to the people who follow you, inside the app.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-fat)" data-ic="wave"></span><h3 class="mc-t">Weekly review</h3><p class="mc-d">This week against last week, right on Home.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="heart"></span><h3 class="mc-t">Apple Health</h3><p class="mc-d">Reads what your other devices write there, with your permission.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="gauge"></span><h3 class="mc-t">Light and dark</h3><p class="mc-d">Follows your iPhone's appearance, like this page does.</p></div></div>
   </div>
 </section>
 
@@ -441,9 +328,11 @@
   </div>
 </footer>
 
+
 <script src="/mvui.js" defer></script>
 <script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
+<script src="/v2.js" defer></script>
 </body>
 </html>

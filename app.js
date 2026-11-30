@@ -88,7 +88,7 @@
    * only once the page has settled (load, boot screen, first translation
    * pass, then an idle moment), so it never delays the first paint, and
    * not at all under reduced motion. ── */
-  if (!reduce) {
+  if (!reduce && !d.body.classList.contains('v2')) {
     var settling = 3;
     var settled = function () {
       if (--settling) return;
