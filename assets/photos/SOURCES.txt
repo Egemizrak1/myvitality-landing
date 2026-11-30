@@ -1,7 +1,9 @@
 Placeholder photography from Unsplash (Unsplash License: free for commercial use, no attribution required).
 Replace with MyVitality's own photos before launch.
 
-hero.jpg  https://images.unsplash.com/photo-1530143311094-34d807799e8f
+hero.jpg  Unsplash+ premium_photo-1725905517906-3cc812125b2c by Fellipe Ditadi,
+          downloaded under the owner's Unsplash+ licence (not the free licence)
+hill.jpg  https://images.unsplash.com/photo-1530143311094-34d807799e8f
 road.jpg  https://images.unsplash.com/photo-1486218119243-13883505764c
 ride.jpg  https://images.unsplash.com/photo-1541625602330-2277a4c46182
 food.jpg  https://images.unsplash.com/photo-1546069901-ba9599a7e63c
