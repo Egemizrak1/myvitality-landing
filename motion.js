@@ -187,4 +187,42 @@
       }
     });
   });
+
+
+  /* ── Hero: the devices sink back as you scroll away ── */
+  var heroDev = d.querySelector('.hero2-devices');
+  if (heroDev) {
+    gsap.to(heroDev, {
+      yPercent: 14, scale: .92, opacity: .35, ease: 'none',
+      scrollTrigger: { trigger: '.hero2', start: 'top top', end: 'bottom top', scrub: .6 }
+    });
+    gsap.to('.hero2-copy', {
+      yPercent: -10, opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: '.hero2', start: '35% top', end: 'bottom top', scrub: .6 }
+    });
+  }
+
+  /* ── Watches turn in as their band arrives ── */
+  all('.watch2-devices .watch').forEach(function (w, i) {
+    gsap.from(w, {
+      rotateY: i ? 30 : -30, rotateZ: i ? 8 : -6, y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', delay: i * .15,
+      scrollTrigger: { trigger: '.watch2', start: 'top 70%', once: true }
+    });
+  });
+
+  /* ── "The small things": vertical scroll moves the row sideways
+   * (desktop); phones swipe it natively ── */
+  var more = d.querySelector('.extras'), track = more && more.querySelector('.more-track');
+  if (more && track && window.matchMedia('(min-width: 901px) and (hover: hover)').matches) {
+    d.documentElement.classList.add('more-pinned');
+    var wrap = more.querySelector('.more-track-wrap');
+    var dist = function () {
+      var pad = parseFloat(getComputedStyle(wrap).paddingLeft) || 0;
+      return Math.max(0, track.scrollWidth + pad * 2 - window.innerWidth);
+    };
+    gsap.to(track, {
+      x: function () { return -dist(); }, ease: 'none',
+      scrollTrigger: { trigger: more, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .8, invalidateOnRefresh: true }
+    });
+  }
 })();

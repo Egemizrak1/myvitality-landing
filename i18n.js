@@ -24,7 +24,7 @@
     '.home-hero h1', '.page-hero h1', '.hero-meta span', '.crumbs span',
     '.btn-primary', '.waitlist-note', '.waitlist-msg',
     '.problem-card .x', '.problem-card p',
-    '.feat-title', '.feat-desc', '.more',
+    '.feat-title', '.feat-desc', '.more', '.mc-t', '.mc-d', '.ticker-item',
     '.devices-strip-label', '.device-badge-note',
     '.feature-list li', '.step-title', '.step-desc',
     '.why-cell h3', '.why-cell p',

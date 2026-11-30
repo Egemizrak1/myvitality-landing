@@ -1,87 +1,126 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap');
+/* Barlow Bold is the wordmark's face only (MyVitalityLogo); Inter stands in
+   for SF on systems without it. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ==========================================================================
-   MyVitality — Black & White
-   The website wears the app's own design system (mobile/lib/core/theme/
-   app_tokens.dart, light set): white background, one light grey surface
-   (#F4F4F5) for cards and bands, one divider grey (#E5E5E5), near-black
-   text (#111111) and one mid grey (#6B6B6B) for secondary text. Primary
-   actions are near-black pills with white labels; secondary actions are
-   light-grey pills. There is no accent colour, no gradient, no glow, no
-   shadow and no border except dividers. Type is Barlow everywhere, Barlow
-   Semi Condensed for small uppercase labels, tabular figures on numbers.
-   Red appears only for real errors.
+   MyVitality — the app's design system (ios-native Core/Design/AppColor)
+   Neutral surfaces in light and dark, following the visitor's appearance
+   like the app follows the phone's. Ink pills for primary actions, grey
+   surfaces for cards, hairline dividers. Colour is reserved for meaning, as
+   in the app: emerald for live and goal progress, and one colour per metric
+   (sleep, training, hydration, protein, carbs, fat). Type is the system
+   face (SF on Apple devices, Inter elsewhere) with tabular figures on
+   numbers; Barlow Bold only in the wordmark. Red only for real errors.
    ========================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* ── Surfaces (app tokens) ── */
+  /* ── Surfaces ── */
   --bg:           #FFFFFF;   /* background */
   --surface:      #F4F4F5;   /* surface — cards, inputs, alternating bands */
-  --card:         #F4F4F5;   /* card */
-  --card-2:       #EDEDEF;   /* card hover / pressed step */
+  --raised:       #FFFFFF;   /* surfaceRaised — sheets, menus */
+  --card:         #F4F4F5;
+  --card-2:       #EDEDEF;   /* hover / pressed step */
   --track:        #E5E5E5;   /* ring and bar tracks */
-  --fill:         var(--surface); /* chips, checks, inputs placed on the page */
-  --fill-on-card: var(--bg);      /* icon circles placed inside a card */
+  --fill:         var(--surface);
+  --fill-on-card: var(--bg);
 
-  /* ── Dividers (app divider #E5E5E5) ── */
+  /* ── Dividers ── */
   --border:        #E5E5E5;
   --border-soft:   #EEEEEE;
   --border-strong: #D4D4D4;
 
-  /* ── Primary — near-black fill, white label ── */
+  /* ── Inverse: primary buttons ── */
   --primary:       #111111;
   --primary-hover: #2C2C2E;
   --on-primary:    #FFFFFF;
 
-  /* ── The one dark card per screen (app cardDark) ── */
+  /* ── Hero: dark in both appearances, like the app's hero card ── */
   --card-dark:           #111111;
   --on-card-dark:        #FFFFFF;
   --on-card-dark-muted:  #9C9C9C;
   --track-on-dark:       #2C2C2E;
+  --stage:               #050505;  /* the black bands (hero, watch) */
 
-  /* Older names still referenced by inline styles in the pages. There is
-     no accent any more: they resolve to ink and neutral greys. */
+  /* Older names still referenced by inline styles in the pages */
   --accent:      var(--primary);
   --accent-soft: var(--surface);
   --accent-line: var(--border-strong);
   --ink:         var(--on-primary);
 
-  /* ── Semantic: red for real errors only, always with text ── */
+  /* ── States and metrics (AppColor) ── */
+  --live:        #047857;  /* accent: recording, goal progress */
+  --live-subtle: #E7F5EF;
+  --caution:     #9A5B00;
+  --c-sleep:     #6D42B5;
+  --c-training:  #A34612;
+  --c-hydration: #0369A1;
+  --c-protein:   #0F766E;
+  --c-carbs:     #9A5B00;
+  --c-fat:       #8541A8;
+  --c-liked:     #BE3452;
+  --c-low:       #A42C50;
+  /* Hero cards keep the dark-mode metric colours in both appearances */
+  --h-sleep: #C4B5FD; --h-training: #FDBA74; --h-protein: #5EEAD4;
+  --h-carbs: #F2B54B; --h-fat: #E9A8FA; --h-live: #34D399; --h-hydration: #7DD3FC; --h-liked: #FB8A9E;
+  /* Heart-rate zones Z1–Z5 */
+  --z1: #7B8794; --z2: #2B8C9A; --z3: #2E9A5C; --z4: #C98A1C; --z5: #C8553A;
+
   --danger:  #D92D20;
   --error:   var(--danger);
   --success: var(--text);
 
-  /* ── Text (app text / textMuted) ── */
+  /* ── Text ── */
   --text:   #111111;
-  --text-2: #6B6B6B;         /* secondary text, 5.3:1 on white */
+  --text-2: #6B6B6B;   /* textSecondary, 5.3:1 on white */
   --muted:  #6B6B6B;
-  --faint:  #A3A3A3;         /* decorative only (dashes, separators) */
+  --faint:  #A3A3A3;   /* textMuted — decorative only */
 
-  /* ── Type — Barlow, Barlow Semi Condensed for labels, as in the app ── */
-  --font-display: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-accent:  "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans:    "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-label:   "Barlow Semi Condensed", "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* ── Type ── */
+  --font-sans:    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-accent:  var(--font-display);
+  --font-label:   var(--font-sans);
+  --font-brand:   "Barlow", var(--font-display);
 
-  /* ── Spacing scale (4px base, app gaps 4/8/12/16/24/32/40) ── */
+  /* ── Spacing (AppSpace 4/8/12/16/20/24/32) ── */
   --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px;
   --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
 
-  /* ── Radius (app: tile 16 / card small 20 / card 28 / pill) ── */
-  --r-sm: 16px;
+  /* ── Radius (AppRadius sm 12 / md 20, capsules) ── */
+  --r-sm: 12px;
   --r:    20px;
   --r-lg: 28px;
   --r-full: 999px;
 
-  /* ── Sizes (app: button 56, touch target 44, progress line 3) ── */
+  /* ── Sizes (button 56, touch 44) ── */
   --btn-h: 56px;
   --touch: 44px;
 
-  --maxw: 1140px;
+  --maxw: 1180px;
   --ease: cubic-bezier(.2,.7,.2,1);
+  --ease-out: cubic-bezier(.33,1,.68,1);  /* AppMotion: 250 ms ease-out cubic */
   --ease-page: cubic-bezier(.76,0,.24,1);
+  color-scheme: light dark;
+}
+
+/* ── Dark appearance: the app's dark set ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E0E0E; --surface: #1C1C1E; --raised: #2C2C2E;
+    --card: #1C1C1E; --card-2: #242426; --track: #2C2C2E;
+    --border: #2C2C2E; --border-soft: #222224; --border-strong: #3A3A3C;
+    --primary: #FFFFFF; --primary-hover: #E5E5E5; --on-primary: #111111;
+    --card-dark: #1C1C1E; --track-on-dark: #2C2C2E;
+    --live: #34D399; --live-subtle: #0F2A21; --caution: #F2B54B;
+    --c-sleep: #C4B5FD; --c-training: #FDBA74; --c-hydration: #7DD3FC;
+    --c-protein: #5EEAD4; --c-carbs: #F2B54B; --c-fat: #E9A8FA;
+    --c-liked: #FB8A9E; --c-low: #FDA4AF;
+    --z1: #8E9AA8; --z2: #45B3C2; --z3: #4CC27E; --z4: #E9AB3F; --z5: #EA7556;
+    --danger: #F04438;
+    --text: #FFFFFF; --text-2: #9C9C9C; --muted: #9C9C9C; --faint: #5C5C5C;
+  }
 }
 
 /* ── Page transitions — cross-document View Transitions ──
@@ -172,19 +211,26 @@ html.booting:not(.booted) body * { animation-play-state: paused !important; }
   }
   html.booted::before, html.booted::after { transition: none; }
 }
+/* Dark appearance: the same mark, grey M and white V */
+@media (prefers-color-scheme: dark) {
+  html.booting::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cstyle%3E.v{animation:f 1.8s linear infinite}.a,.b{stroke-dasharray:100 100}.a{animation:a 1.8s linear infinite}.b{animation:b 1.8s linear infinite}@keyframes f{0%25{opacity:1}74%25{opacity:1;animation-timing-function:cubic-bezier(.42,0,.58,1)}96%25,to{opacity:0}}@keyframes a{0%25{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.4327,0,.6439,.7431)}49.772%25,to{stroke-dashoffset:30.5891}}@keyframes b{0%25,49.77%25{stroke-dashoffset:101}49.772%25{stroke-dashoffset:100;animation-timing-function:cubic-bezier(.303,.6232,.6318,1)}62%25,to{stroke-dashoffset:94.0182}}%3C/style%3E%3Cpath stroke='%239C9C9C' d='M2.50 42 L7.11 23.55 M10.86 8.58 L12 4 L24 29.50 L36 4 L45.50 42'/%3E%3Cg class='v' stroke='%23FFFFFF'%3E%3Cpath class='a' d='M2.50 4 L24 44 L35.36 22.86'/%3E%3Cpath class='b' d='M42.67 9.27 L45.50 4'/%3E%3C/g%3E%3C/svg%3E"); }
+}
+@media (prefers-color-scheme: dark) and (prefers-reduced-motion: reduce) {
+  html.booting::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%239C9C9C' d='M2.50 42 L7.11 23.55 M10.86 8.58 L12 4 L24 29.50 L36 4 L45.50 42'/%3E%3Cpath stroke='%23FFFFFF' d='M2.50 4 L24 44 L35.36 22.86'/%3E%3Cpath stroke='%23FFFFFF' d='M42.67 9.27 L45.50 4'/%3E%3C/svg%3E"); }
+}
 @keyframes bootPulse {
   0%, 100% { opacity: 1; animation-timing-function: cubic-bezier(.37,0,.63,1); }
   50% { opacity: .55; animation-timing-function: cubic-bezier(.37,0,.63,1); }
 }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: clip; }
 body {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
   font-size: 16px;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   letter-spacing: 0;
@@ -208,7 +254,7 @@ a { color: var(--text); text-decoration: none; }
 /* Grey bands: cards step up to white and the fills on them swap, so a
    surface never sits on the same surface */
 .feature-band.alt, .band-alt, .cta, .devices-strip, .ticker {
-  --card: var(--bg); --card-2: #FAFAFA; --fill: var(--bg); --fill-on-card: var(--surface);
+  --card: var(--bg); --card-2: color-mix(in srgb, var(--bg) 94%, var(--text)); --fill: var(--bg); --fill-on-card: var(--surface);
 }
 .band-alt { background: var(--surface); border-top: 1px solid var(--border); }
 
@@ -228,17 +274,17 @@ section { padding: clamp(72px, 9.5vw, 128px) 0; }
 .center { text-align: center; }
 .center .section-sub { margin-left: auto; margin-right: auto; }
 
-/* ── Typography — Barlow bold titles, negative tracking (app screenTitle) ── */
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.022em; line-height: 1.1; }
+/* ── Typography — SF (system) bold titles with tight tracking ── */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.028em; line-height: 1.06; }
 
 /* Small uppercase label (app label: Barlow Semi Condensed 600, 1.1 tracking) */
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-label); font-size: .78rem; font-weight: 600;
-  letter-spacing: .09em; text-transform: uppercase; line-height: 1.2;
+  font-family: var(--font-label); font-size: .92rem; font-weight: 600;
+  letter-spacing: -0.005em; line-height: 1.2;
   color: var(--muted); margin-bottom: 18px;
 }
-.eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--border-strong); }
+.eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--live)); flex-shrink: 0; }
 .center .eyebrow { justify-content: center; }
 
 .section-title { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3rem); font-weight: 700; letter-spacing: -0.026em; margin-bottom: 18px; }
@@ -253,15 +299,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 
 /* Data label utility (numbers use tabular figures, like the app) */
 .mono-label {
-  font-family: var(--font-label); font-size: .78rem; font-weight: 600;
-  letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums;
+  font-family: var(--font-label); font-size: .92rem; font-weight: 600;
+  letter-spacing: -0.005em; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .num, .price-amount, .hero-meta b, .ring-num { font-variant-numeric: tabular-nums; }
 
 /* ── NAV ── */
 nav.site-nav {
   position: sticky; top: 0; z-index: 100;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid transparent;
   transition: border-color .3s var(--ease);
 }
@@ -276,7 +323,7 @@ nav.site-nav {
 /* Lockup as in MyVitalityLogo: mark, 0.3× gap, Barlow 700 wordmark at 0.78× */
 .nav-logo {
   display: flex; align-items: center; gap: 7px; flex-shrink: 0;
-  font-family: var(--font-display); font-size: 1.17rem; font-weight: 700; line-height: 1;
+  font-family: var(--font-brand); font-size: 1.17rem; font-weight: 700; line-height: 1;
   letter-spacing: -0.01em; color: var(--text);
 }
 .nav-logo img { width: 24px; height: 24px; }
@@ -294,7 +341,7 @@ nav.site-nav {
   background: var(--primary);
   color: var(--on-primary) !important;
   padding: 0 20px; border-radius: var(--r-full); font-weight: 600; font-size: .95rem !important;
-  flex-shrink: 0; transition: transform .2s var(--ease), background .2s var(--ease);
+  flex-shrink: 0; transition: transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
 }
 .nav-cta:hover { background: var(--primary-hover); }
 .nav-cta:active { transform: scale(.97); }
@@ -385,7 +432,7 @@ html.menu-open { overflow: hidden; }
 .page-hero p.lede { font-size: 1.15rem; color: var(--muted); line-height: 1.6; max-width: 620px; }
 
 /* ── Breadcrumbs ── */
-.crumbs { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.crumbs { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-bottom: 6px; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--text); }
 .crumbs span { color: var(--text); }
@@ -399,6 +446,9 @@ html.menu-open { overflow: hidden; }
   background-color: var(--fill);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-4.9' stroke='%23111111' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size: 12px; background-repeat: no-repeat; background-position: center;
+}
+@media (prefers-color-scheme: dark) {
+  .feature-list li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-4.9' stroke='%23FFFFFF' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 }
 .feature-list li strong { color: var(--text); font-weight: 600; }
 
@@ -445,7 +495,7 @@ html.menu-open { overflow: hidden; }
 /* ── Comparison table — divider rows, our column on the grey surface ── */
 .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: transparent; }
 .compare th, .compare td { padding: 15px 18px; text-align: left; font-size: .98rem; border-bottom: 1px solid var(--border); }
-.compare thead th { color: var(--muted); font-family: var(--font-label); font-weight: 600; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; background: none; }
+.compare thead th { color: var(--muted); font-family: var(--font-label); font-weight: 600; font-size: .78rem; letter-spacing: 0; background: none; }
 .compare th[scope="col"].us { color: var(--text); }
 .compare td:first-child { color: var(--text); font-weight: 500; }
 .compare .yes { color: var(--text); font-weight: 600; }
@@ -479,7 +529,7 @@ html.menu-open { overflow: hidden; }
 .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 760px; margin: 0 auto; }
 @media (max-width: 640px) { .price-grid { grid-template-columns: 1fr; } }
 .price-card { background: var(--card); border-radius: var(--r-lg); padding: 32px; }
-.price-name { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.price-name { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-bottom: 16px; }
 .price-amount { font-family: var(--font-display); font-size: 2.9rem; font-weight: 700; letter-spacing: -0.03em; }
 .price-amount small { font-size: .95rem; font-weight: 500; letter-spacing: 0; color: var(--muted); font-family: var(--font-sans); }
 .price-card ul { list-style: none; margin: 24px 0 0; display: flex; flex-direction: column; gap: 12px; }
@@ -498,13 +548,13 @@ html.menu-open { overflow: hidden; }
 .ticker { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 0; background: var(--surface); }
 .ticker-inner { display: flex; gap: 40px; animation: ticker 34s linear infinite; white-space: nowrap; width: max-content; }
 @keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-.ticker-item { display: flex; align-items: center; gap: 11px; font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.ticker-item { display: flex; align-items: center; gap: 11px; font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text); }
 @media (prefers-reduced-motion: reduce) { .ticker-inner { animation: none; } }
 
 /* ── Device strip ── */
 .devices-strip { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 26px 24px; text-align: center; }
-.devices-strip-label { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.devices-strip-label { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-bottom: 18px; }
 .device-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .device-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--fill); border-radius: var(--r-full); padding: 9px 18px; font-size: .95rem; font-weight: 500; color: var(--text); white-space: nowrap; }
 .device-badge:hover { background: var(--card-2); }
@@ -556,8 +606,8 @@ html.menu-open { overflow: hidden; }
 .prose img { border-radius: var(--r); margin: 26px 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 1rem; }
 .prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-.prose th { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-.article-meta { font-family: var(--font-label); color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 10px; }
+.prose th { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.article-meta { font-family: var(--font-label); color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: 0; margin-bottom: 10px; }
 .article-cta { max-width: 720px; margin: 52px auto 0; background: var(--card); border-radius: var(--r-lg); padding: 32px; text-align: center; }
 
 /* ── Blog index cards ── */
@@ -569,7 +619,7 @@ html.menu-open { overflow: hidden; }
   transition: transform .25s var(--ease), background .25s var(--ease);
 }
 .post-card:hover { transform: translateY(-3px); background: var(--card-2); }
-.post-card .tag { font-family: var(--font-label); font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.post-card .tag { font-family: var(--font-label); font-size: .75rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .post-card h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; color: var(--text); margin: 12px 0 9px; }
 .post-card p { font-size: .96rem; color: var(--muted); line-height: 1.55; }
 
@@ -591,10 +641,10 @@ html.menu-open { overflow: hidden; }
 footer.site-footer { border-top: 1px solid var(--border); padding: clamp(48px, 6vw, 64px) 0 36px; }
 .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 32px; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; } }
-.footer-brand { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-weight: 700; color: var(--text); font-size: 1.17rem; line-height: 1; letter-spacing: -0.01em; margin-bottom: 14px; }
+.footer-brand { display: flex; align-items: center; gap: 7px; font-family: var(--font-brand); font-weight: 700; color: var(--text); font-size: 1.17rem; line-height: 1; letter-spacing: -0.01em; margin-bottom: 14px; }
 .footer-brand img { width: 24px; height: 24px; }
 .footer-about { color: var(--muted); font-size: .96rem; line-height: 1.6; max-width: 290px; }
-.footer-col h3, .footer-col h4 { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.footer-col h3, .footer-col h4 { font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: 0; color: var(--muted); margin-bottom: 16px; }
 .footer-col a { display: block; color: var(--text); font-size: .98rem; margin-bottom: 11px; transition: color .2s var(--ease), transform .22s var(--ease); }
 .footer-col a:hover { color: var(--muted); transform: translateX(3px); }
 .footer-bottom { max-width: var(--maxw); margin: 40px auto 0; padding: 22px clamp(20px,5vw,28px) 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: .9rem; }
@@ -626,8 +676,8 @@ html.js [data-reveal].in > :nth-child(7) { transition-delay: .42s; }
 html.js [data-reveal].in > :nth-child(n+8) { transition-delay: .49s; }
 
 /* Eyebrow rules draw in as their section reveals */
-html.js [data-reveal] .eyebrow::before { width: 0; transition: width .5s var(--ease) .1s; }
-html.js [data-reveal].in .eyebrow::before { width: 22px; }
+html.js [data-reveal] .eyebrow::before { transform: scale(0); transition: transform .5s var(--ease-out) .15s; }
+html.js [data-reveal].in .eyebrow::before { transform: none; }
 
 /* Showcase/coach phones tilt gently toward the cursor side */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -655,7 +705,7 @@ html.js [data-reveal].in .eyebrow::before { width: 22px; }
   html.js [data-reveal], html.js [data-reveal] > * {
     opacity: 1 !important; transform: none !important; transition: none !important;
   }
-  html.js [data-reveal] .eyebrow::before { width: 22px; transition: none; }
+  html.js [data-reveal] .eyebrow::before { transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
 
@@ -696,7 +746,7 @@ html.js [data-reveal].in .eyebrow::before { width: 22px; }
   background: var(--surface); color: var(--text);
   border: 0; border-radius: var(--r-full);
   padding: 8px 14px; font-family: inherit; font-size: .9rem; font-weight: 500;
-  -webkit-appearance: none; appearance: none; transition: background .2s var(--ease);
+  -webkit-appearance: none; appearance: none; transition: background .2s var(--ease), color .2s var(--ease);
 }
 .lang-select:hover { background: var(--card-2); }
 .lang-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -714,3 +764,255 @@ html.js [data-reveal].in .eyebrow::before { width: 22px; }
 [dir="rtl"] .feature-list li::before { left: auto; right: 0; }
 [dir="rtl"] .center, [dir="rtl"] .center .lede, [dir="rtl"] .center .section-sub { text-align: center; }
 [dir="rtl"] .compare th, [dir="rtl"] .compare td { text-align: right; }
+
+
+/* ==========================================================================
+   Home — shared pieces (waitlist, meta row, membership, trust, compare)
+   ========================================================================== */
+/* ── Homepage hero ── */
+/* Grid blowout koruması: iframe'li çocuklar (GIS butonu) track'i viewport'tan
+geniş zorlamasın. */
+.g-signin iframe { max-width: 100%; }
+@media (max-width: 560px) { .waitlist-form input[type=email] { min-width: 0; } }
+/* Input as in the app: grey fill, tile radius, no border until focused */
+.waitlist-form { display:flex; gap:10px; flex-wrap:wrap; max-width:500px; }
+.waitlist-form input[type=email]{ flex:1; min-width:210px; min-height:var(--btn-h); padding:0 18px; border-radius:var(--r-sm); border:1.5px solid transparent; background:var(--fill); color:var(--text); font-size:1.02rem; font-family:inherit; transition:border-color .15s; }
+.waitlist-form input[type=email]::placeholder{ color:var(--muted); }
+.waitlist-form input[type=email]:focus{ outline:none; border-color:var(--primary); }
+.waitlist-form .btn-primary{ white-space:nowrap; }
+.waitlist-msg{ flex-basis:100%; font-size:.92rem; margin:4px 0 0; min-height:1.1em; }
+.waitlist-msg.ok{ color:var(--text); font-weight:600; }
+.waitlist-msg.err{ color:var(--danger); }
+.waitlist-note{ font-size:.9rem; color:var(--muted); margin-top:16px; }
+.waitlist-note a{ color:var(--text); font-weight:600; }
+/* "or" divider + Google button (GIS renders an iframe into .g-signin) */
+.waitlist-or { display:flex; align-items:center; gap:12px; max-width:500px; margin:16px 0 12px;
+font-family:var(--font-label); font-size:.88rem; font-weight:500; letter-spacing:0; color:var(--muted); }
+.waitlist-or::before, .waitlist-or::after { content:''; height:1px; flex:1; background:var(--border); }
+.g-signin { min-height:44px; }
+.g-signin:empty { display:none; }
+.g-signin:empty + .waitlist-note { margin-top:16px; }
+.waitlist-or:has(+ .g-signin:empty) { display:none; }
+.waitlist-or-center { margin-left:auto; margin-right:auto; }
+.g-signin-center { display:flex; justify-content:center; }
+/* hero meta row — divider-separated */
+.hero-meta { display:flex; gap:26px; margin-top:34px; flex-wrap:wrap; }
+.hero-meta > div { display:flex; flex-direction:column; gap:6px; padding-left:18px; border-left:1px solid var(--border); }
+.hero-meta > div:first-child { padding-left:0; border-left:0; }
+.hero-meta b { font-family:var(--font-display); font-size:1.75rem; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; }
+.hero-meta span { font-family:var(--font-label); font-size:.88rem; font-weight:500; letter-spacing:0; color:var(--muted); }
+/* ── Feature splits (screenshot phone + copy) ── */
+.feature-band { border-top:1px solid var(--border); }
+.feature-band.alt { background:var(--surface); border-top-color:transparent; }
+.feature-band.alt + .feature-band { border-top-color:transparent; }
+.metric-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
+.metric-chip { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:var(--r-full);
+background:var(--fill); color:var(--text);
+font-size:.95rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.metric-chip span { color:var(--muted); font-weight:500; }
+/* ── Membership band — the page's one dark card, as on the app's home ── */
+.membership-card { max-width:640px; margin:44px auto 0; background:var(--card-dark); color:var(--on-card-dark);
+border-radius:var(--r-lg); padding:40px 32px; text-align:center; }
+.membership-card .mono-label { color:var(--on-card-dark-muted); }
+.membership-price { font-family:var(--font-display); font-size:3.2rem; font-weight:700; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; margin:10px 0 2px; }
+.membership-price small { font-size:1.05rem; font-weight:500; letter-spacing:0; color:var(--on-card-dark-muted); }
+.membership-sub { color:var(--on-card-dark-muted); font-size:.98rem; }
+.membership-list { list-style:none; margin:26px auto 30px; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; max-width:460px; text-align:left; }
+@media (max-width:560px){ .membership-list { grid-template-columns:1fr; } }
+.membership-list li { display:flex; gap:9px; font-size:1rem; color:var(--on-card-dark); }
+.membership-list li::before { content:'✓'; color:var(--on-card-dark); font-weight:700; }
+.membership-card .btn-primary { background:var(--bg); color:var(--text); }
+.membership-card .btn-primary:hover { background:var(--border); }
+/* ── Trust band ── */
+.trust-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:820px){ .trust-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:460px){ .trust-grid{ grid-template-columns:1fr; } }
+.trust-cell { background:var(--card); border-radius:var(--r); padding:24px 22px; }
+.trust-ico { display:inline-flex; align-items:center; justify-content:center; width:var(--touch); height:var(--touch); border-radius:50%;
+background:var(--fill-on-card); color:var(--text); margin-bottom:16px; }
+@media (max-width:700px){
+/* Divider rows instead of cards (styles.css); restated here because this block loads later */
+.trust-cell { background:none; border-radius:0; padding:18px 2px; }
+.trust-ico { background:var(--fill); }
+}
+.trust-ico svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.trust-cell h3 { font-size:1.12rem; font-weight:600; letter-spacing:-0.012em; margin-bottom:8px; }
+.trust-cell p { font-size:.96rem; color:var(--muted); line-height:1.55; }
+.trust-cell p a { color:var(--text); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--border-strong); }
+/* ── Competitor table — our column sits on a grey band ── */
+.compare caption { caption-side:bottom; text-align:left; font-size:.82rem; color:var(--muted); line-height:1.5; padding:16px 18px 0; }
+.compare .partial { color:var(--muted); font-weight:500; }
+.compare .us { background:var(--card); }
+.compare thead th.us { border-radius:var(--r) var(--r) 0 0; }
+.compare tbody tr:last-child td.us { border-radius:0 0 var(--r) var(--r); }
+.compare .price-cell { font-variant-numeric:tabular-nums; }
+.compare-links { text-align:center; margin-top:20px; font-size:.95rem; color:var(--muted); }
+.compare-links a { color:var(--text); font-weight:600; }
+.compare-links .sep { color:var(--faint); margin:0 10px; }
+
+/* ==========================================================================
+   Stage — the black bands (hero, watch, final call). Dark in both
+   appearances, like the app's hero card; the phones on it still follow
+   the visitor's appearance.
+   ========================================================================== */
+.stage {
+  position: relative; overflow: hidden; background: var(--stage); color: #fff; color-scheme: dark;
+  --bg: #050505; --surface: #1C1C1E; --card: #1C1C1E; --card-2: #242426; --fill: #1C1C1E; --fill-on-card: #2C2C2E;
+  --text: #FFFFFF; --text-2: #9C9C9C; --muted: #9C9C9C; --faint: #5C5C5C;
+  --border: #2C2C2E; --border-soft: #222224; --border-strong: #3A3A3C;
+  --primary: #FFFFFF; --primary-hover: #E5E5E5; --on-primary: #111111;
+  --live: #34D399; --caution: #F2B54B; --c-protein: #5EEAD4; --c-training: #FDBA74; --c-liked: #FB8A9E;
+}
+.cta.stage { background: var(--stage); border-top: 0; }
+.stage .feature-list li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-4.9' stroke='%23FFFFFF' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* The logo is drawn in ink: white wherever the page is dark */
+@media (prefers-color-scheme: dark) { .nav-logo img, .footer-brand img { filter: invert(1); } }
+.site-nav.over-dark .nav-logo img { filter: invert(1); }
+/* Over the black hero the bar turns dark with it */
+.site-nav { transition: border-color .3s var(--ease), background-color .35s var(--ease); }
+.site-nav.over-dark {
+  --bg: #050505; --text: #FFFFFF; --muted: #9C9C9C; --primary: #FFFFFF; --primary-hover: #E5E5E5; --on-primary: #111111;
+  --surface: #1C1C1E; --card-2: #2C2C2E; color-scheme: dark; border-bottom-color: transparent !important;
+}
+
+/* ── Hero: copy on the left, the app running on the right ── */
+.hero2 { min-height: calc(100svh - 68px); display: flex; align-items: center; padding: clamp(40px, 6vw, 72px) 0 clamp(72px, 8vw, 104px); }
+.hero2-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; width: 100%; position: relative; z-index: 1; }
+.hero2-grid > * { min-width: 0; }
+.hero2 .g-signin iframe { max-width: 100%; }
+.hero2 h1 { font-size: clamp(2.9rem, 1.1rem + 5.4vw, 5.6rem); font-weight: 700; line-height: .98; letter-spacing: -0.045em; margin-bottom: 24px; }
+.hero2 h1 .grad { display: block; background: linear-gradient(90deg, #9C9C9C, #5C5C5C); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.hero2 .lede { font-size: 1.18rem; color: var(--muted); line-height: 1.55; max-width: 520px; margin-bottom: 30px; }
+.hero2-copy > * { opacity: 0; animation: heroIn .8s var(--ease-out) forwards; }
+.hero2-copy > :nth-child(1) { animation-delay: .05s } .hero2-copy > :nth-child(2) { animation-delay: .12s }
+.hero2-copy > :nth-child(3) { animation-delay: .2s } .hero2-copy > :nth-child(4) { animation-delay: .27s }
+.hero2-copy > :nth-child(5) { animation-delay: .32s } .hero2-copy > :nth-child(6) { animation-delay: .36s }
+.hero2-copy > :nth-child(n+7) { animation-delay: .42s }
+@keyframes heroIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Devices: tilted in 3D, leaning toward the cursor (motion.js sets --mx/--my) */
+.hero2-devices { position: relative; display: flex; justify-content: center; align-items: center; min-height: 620px; perspective: 1600px; }
+.hero2-devices .iphone {
+  --z: .64; z-index: 2;
+  transform: rotateY(calc(-16deg + var(--mx, 0) * 8deg)) rotateX(calc(5deg - var(--my, 0) * 6deg)) rotateZ(1.5deg);
+  transition: transform .9s var(--ease-out);
+  animation: deviceIn 1.3s var(--ease-out) .25s both;
+}
+.hero2-devices .watch {
+  --wz: .7; position: absolute; z-index: 3; left: 4%; bottom: 4%;
+  transform: rotateY(calc(-10deg + var(--mx, 0) * 12deg)) rotateX(calc(4deg - var(--my, 0) * 8deg)) rotateZ(-7deg);
+  transition: transform .9s var(--ease-out);
+  animation: watchIn 1.3s var(--ease-out) .6s both;
+}
+@keyframes deviceIn { from { opacity: 0; translate: 0 90px; scale: .92; } }
+@keyframes watchIn { from { opacity: 0; translate: -60px 60px; scale: .9; } }
+.hero2-glow { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.hero2-glow::before, .hero2-glow::after { content: ''; position: absolute; border-radius: 50%; filter: blur(30px); }
+.hero2-glow::before { width: 760px; height: 760px; right: -6%; top: 50%; margin-top: -380px;
+  background: radial-gradient(closest-side, rgba(52,211,153,.26), rgba(52,211,153,.07) 55%, transparent); animation: glowA 11s ease-in-out infinite alternate; }
+.hero2-glow::after { width: 520px; height: 520px; right: 24%; top: 8%;
+  background: radial-gradient(closest-side, rgba(196,181,253,.16), transparent); animation: glowB 13s ease-in-out infinite alternate; }
+@keyframes glowA { to { transform: translate(-60px, 40px) scale(1.12); } }
+@keyframes glowB { to { transform: translate(80px, 120px) scale(.9); } }
+/* "scroll" cue */
+.hero2-scroll { position: absolute; z-index: 2; left: 50%; bottom: 26px; width: 26px; height: 40px; margin-left: -13px; border-radius: 13px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.hero2-scroll span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 1.8s var(--ease-out) infinite; }
+@keyframes cue { 0% { opacity: 0; transform: translateY(-4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+.hero2 .hero-meta { margin-top: 36px; }
+@media (max-width: 900px) {
+  .hero2 { min-height: 0; padding: 36px 0 64px; }
+  .hero2-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero2 .lede, .hero2 .waitlist-form, .hero2 .waitlist-or { margin-left: auto; margin-right: auto; }
+  .hero2 .waitlist-form, .hero2 .hero-meta { justify-content: center; }
+  .hero2 .g-signin { display: flex; justify-content: center; }
+  .hero2-devices { min-height: 0; margin-top: 12px; padding: 10px 0 20px; }
+  .hero2-devices .iphone { --z: .56; }
+  .hero2-devices .watch { --wz: .58; left: max(0px, calc(50% - 250px)); bottom: 2%; }
+  .hero2-scroll { display: none; }
+}
+@media (max-width: 700px) {
+  .hero2 h1 { font-size: clamp(2.5rem, 11vw, 3.3rem); }
+  .hero2 .lede { font-size: 1.04rem; }
+  .hero2 .hero-meta { display: none; }
+  .hero2-devices .iphone { --z: .5; transform: rotateY(-8deg) rotateX(3deg); }
+  .hero2-devices .watch { --wz: .5; left: 2%; }
+}
+
+/* ── Ticker: everything, on a slow loop ── */
+.ticker { padding: 20px 0; }
+.ticker-inner { gap: 34px; animation-duration: 48s; }
+.ticker-item { font-size: 1rem; font-weight: 500; color: var(--text); gap: 12px; }
+.ticker-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--live); flex-shrink: 0; }
+.ticker-item:nth-child(3n+2)::before { background: var(--c-sleep); }
+.ticker-item:nth-child(3n)::before { background: var(--c-training); }
+
+/* ── Tour: the phone holds still, the app changes as you read ── */
+.tour { padding: 0; }
+.tour-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.tour-stage { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding-top: 40px; }
+.tour-stage .iphone { --z: .62; }
+@media (max-height: 820px) { .tour-stage .iphone { --z: .55; } }
+@media (max-height: 700px) { .tour-stage .iphone { --z: .48; } }
+.tour-count { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; font-size: .95rem; }
+.tour-count b { color: var(--text); font-size: 1.1rem; }
+.tour-steps { grid-column: 1; grid-row: 1; padding: 12vh 0 30vh; }
+.tour-step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .5s var(--ease); }
+.tour.live .tour-step:not(.on) { opacity: .18; }
+.tour-step .section-sub { max-width: 480px; }
+.tour-step .feature-list a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+@media (max-width: 900px) {
+  .tour-grid { grid-template-columns: 1fr; gap: 0; }
+  /* The phone sticks under the header; each step's text scrolls up beneath it */
+  .tour-stage { grid-column: 1; grid-row: auto; top: 64px; z-index: 2; height: auto; padding: 8px 0 30px; gap: 8px;
+    background: linear-gradient(var(--bg) calc(100% - 30px), color-mix(in srgb, var(--bg) 0%, transparent)); }
+  .tour-stage .iphone { --z: .44; }
+  .tour-steps { grid-column: 1; grid-row: auto; padding: 4px 0 30svh; position: relative; z-index: 1; }
+  .tour-step { min-height: 72svh; justify-content: flex-start; padding-top: 8px; }
+  .tour-count { display: none; }
+}
+/* Shorter screens get a smaller phone so a whole step still fits under it */
+@media (max-width: 900px) and (max-height: 800px) { .tour-stage .iphone { --z: .38; } }
+@media (max-width: 900px) and (max-height: 700px) { .tour-stage .iphone { --z: .33; } .tour-step h2 { font-size: 1.7rem; } }
+@media (max-width: 900px) and (max-height: 600px) { .tour-stage .iphone { --z: .29; } }
+
+/* ── Apple Watch band ── */
+.watch2 { padding: clamp(96px, 11vw, 150px) 0; }
+.watch2::before { content: ''; position: absolute; left: -10%; top: 50%; width: 700px; height: 700px; margin-top: -350px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(84,217,166,.18), transparent); filter: blur(20px); }
+.watch2-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+.watch2-grid > * { min-width: 0; }
+.watch2-devices { position: relative; display: flex; justify-content: center; align-items: center; min-height: 520px; }
+.watch2-devices .watch-big { --wz: 1.12; z-index: 2; }
+.watch2-devices .watch-small { --wz: .66; z-index: 3; margin: 260px 0 0 -30px; }
+@media (max-width: 900px) {
+  .watch2-grid { grid-template-columns: 1fr; }
+  .watch2-devices { min-height: 0; padding: 120px 0 130px; order: 2; }
+  .watch2-devices .watch-big { --wz: .9; }
+  .watch2-devices .watch-small { --wz: .54; margin: 200px 0 0 -46px; }
+}
+
+/* ── And the rest: cards in a row, sideways ── */
+.extras { overflow: hidden; }
+.more-track-wrap { margin-top: 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 0 max(20px, calc((100vw - var(--maxw)) / 2 + 28px)); scroll-padding: 0 max(20px, calc((100vw - var(--maxw)) / 2 + 28px)); }
+.more-track-wrap::-webkit-scrollbar { display: none; }
+.more-track { display: flex; gap: 12px; width: max-content; }
+.more-card { width: 270px; min-height: 230px; background: var(--card); border-radius: var(--r); padding: 24px; scroll-snap-align: start; display: flex; flex-direction: column;
+  transition: transform .3s var(--ease), background .3s var(--ease); }
+.more-card:hover { transform: translateY(-4px); background: var(--card-2); }
+.mc-ic { width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); display: flex; align-items: center; justify-content: center; }
+.mc-ic svg { width: 22px; height: 22px; }
+.mc-t { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; margin: auto 0 6px; padding-top: 36px; }
+.mc-d { color: var(--muted); font-size: .96rem; line-height: 1.5; }
+html.more-pinned .more-track-wrap { overflow: visible; }
+
+/* Membership card: the page's black card; on a dark page it gets a hairline */
+.membership-card { background: #050505; color: #fff; --on-card-dark: #fff; --on-card-dark-muted: #9C9C9C; }
+.membership-card .btn-primary { background: #fff; color: #111; }
+.membership-card .btn-primary:hover { background: #E5E5E5; }
+@media (prefers-color-scheme: dark) { .membership-card { box-shadow: inset 0 0 0 1px #2C2C2E; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero2-copy > *, .hero2-devices .iphone, .hero2-devices .watch { animation: none !important; opacity: 1 !important; }
+  .hero2-glow::before, .hero2-glow::after, .hero2-scroll span { animation: none; }
+  .ticker-inner { animation: none; }
+}

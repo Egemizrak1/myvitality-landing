@@ -4,16 +4,17 @@
   <script>document.documentElement.className += ' js';</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>All-in-One Fitness &amp; Recovery App for iPhone — MyVitality</title>
-  <meta name="description" content="Recovery, sleep intelligence, training strain, route discovery, nutrition and an AI coach — one iPhone app instead of Strava + Whoop + MyFitnessPal. Join the free iOS beta.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <title>MyVitality — Workouts, Food, Recovery &amp; Friends on iPhone and Apple Watch</title>
+  <meta name="description" content="Record 60 sports on iPhone and Apple Watch, replay routes in 3D, log food down to the exact brand, read recovery, sleep and vitals against your own normal, and train with friends. Join the free iOS beta.">
   <link rel="canonical" href="https://myvitality.fit/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=4">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myvitality.fit/">
-  <meta property="og:title" content="All-in-One Fitness &amp; Recovery App for iPhone — MyVitality">
-  <meta property="og:description" content="Recovery, sleep intelligence, training strain, route discovery, nutrition and an AI coach grounded in your data — in one iPhone app. Join the free iOS beta waitlist.">
+  <meta property="og:title" content="MyVitality — Workouts, Food, Recovery &amp; Friends on iPhone and Apple Watch">
+  <meta property="og:description" content="Record 60 sports on iPhone and Apple Watch, replay routes in 3D, log food down to the exact brand, read recovery, sleep and vitals against your own normal, and train with friends. Join the free iOS beta.">
   <meta property="og:image" content="https://myvitality.fit/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,19 +24,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
-  <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ui.css">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "MyVitality",
-    "operatingSystem": "iOS 14.0 or later",
+    "operatingSystem": "iOS 26.0 or later, watchOS 10 or later",
     "applicationCategory": "HealthApplication",
-    "description": "MyVitality is a fitness and health app for iPhone and Apple Watch. Get a daily recovery score, sleep stages and sleep intelligence, personalized heart-rate zones and training strain, GPS workouts with route discovery, meal and barcode scanning, an AI coach grounded in your data, and a fitness community.",
+    "description": "MyVitality is a fitness app for iPhone and Apple Watch. Record 60 sports with GPS and live heart rate, replay routes as a 3D flyover, follow a weekly training plan, log food by brand, barcode, label photo or AI estimate, see recovery, sleep and vitals against your own normal range, and train with friends through a feed, stories, challenges and badges.",
     "url": "https://myvitality.fit/",
     "image": "https://myvitality.fit/assets/og-image.png",
-    "screenshot": "https://myvitality.fit/assets/fitness-tracking-app-dashboard.webp",
     "offers": { "@type": "Offer", "price": "9.99", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" },
     "publisher": { "@type": "Organization", "name": "MyVitality", "url": "https://myvitality.fit/" }
   }
@@ -45,177 +46,18 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "How much does MyVitality cost?", "acceptedAnswer": { "@type": "Answer", "text": "Joining the beta waitlist is free. At launch MyVitality is one simple subscription, planned at $9.99 per month and shown in your local currency, starting with a free trial. It covers workouts, recovery, sleep, nutrition, the AI coach and community, with no ads. The trial is risk-free — cancel anytime before it ends and you won't be charged. Beta members get early-access pricing." } },
+      { "@type": "Question", "name": "How much does MyVitality cost?", "acceptedAnswer": { "@type": "Answer", "text": "Joining the beta waitlist is free. At launch MyVitality is one simple subscription, planned at $9.99 per month and shown in your local currency, starting with a free trial. It covers everything in the app and on the watch, with no ads. Cancel any time before the trial ends and you won't be charged. Beta members get early-access pricing." } },
+      { "@type": "Question", "name": "Is there an Apple Watch app?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Start 21 kinds of workout on the watch. It records the GPS route, heart rate and calories itself and saves straight to your account over Wi-Fi or cellular, or later through your iPhone. Your strain, recovery and sleep also show on the watch face." } },
       { "@type": "Question", "name": "Does it work on iPhone and Android?", "acceptedAnswer": { "@type": "Answer", "text": "MyVitality launches first on iPhone and Apple Watch. An Android version is on the roadmap." } },
-      { "@type": "Question", "name": "Can I track workouts manually?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can record a GPS workout in real time or add a workout manually with distance, duration and activity type." } },
       { "@type": "Question", "name": "Does it connect to Apple Health?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. MyVitality reads heart rate, HRV, sleep, steps and more from Apple Health, so any device that syncs to Apple Health works automatically." } },
-      { "@type": "Question", "name": "Can I use it without a wearable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can track GPS workouts with just your iPhone and log nutrition and weight manually. A smartwatch adds recovery, HRV and sleep data." } },
+      { "@type": "Question", "name": "Can I use it without a wearable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can record GPS workouts with just your iPhone and log food, water and weight yourself. A watch adds heart rate, recovery and sleep." } },
       { "@type": "Question", "name": "Is my health data private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your health data is never sold, never shared with advertisers and never used for marketing. It is used only to power features inside the app." } },
-      { "@type": "Question", "name": "How is this different from Strava, Whoop or MyFitnessPal?", "acceptedAnswer": { "@type": "Answer", "text": "Strava tracks workouts, Whoop tracks recovery and MyFitnessPal tracks food. MyVitality combines GPS workouts, recovery and HRV, sleep, nutrition, an AI coach and community in one app — usually for less than any single one of them." } }
+      { "@type": "Question", "name": "How is this different from Strava, Whoop or MyFitnessPal?", "acceptedAnswer": { "@type": "Answer", "text": "Strava tracks workouts, Whoop tracks recovery and MyFitnessPal tracks food. MyVitality puts GPS workouts for 60 sports, recovery and sleep, food logging, an Apple Watch app and a community with challenges in one app, usually for less than any one of them." } }
     ]
   }
   </script>
-
-  <style>
-    /* ── Homepage hero ── */
-    .home-hero { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); }
-    .home-hero .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px,5vw,72px); align-items: center; position: relative; }
-    /* Grid blowout koruması: iframe'li çocuklar (GIS butonu) track'i viewport'tan
-       geniş zorlamasın. */
-    .home-hero .grid > * { min-width: 0; }
-    .g-signin iframe { max-width: 100%; }
-    @media (max-width: 560px) { .waitlist-form input[type=email] { min-width: 0; } }
-    .hero-copy > * { opacity: 0; animation: heroIn .7s var(--ease) forwards; }
-    .hero-copy > *:nth-child(1){animation-delay:.05s} .hero-copy > *:nth-child(2){animation-delay:.12s}
-    .hero-copy > *:nth-child(3){animation-delay:.19s} .hero-copy > *:nth-child(4){animation-delay:.26s}
-    .hero-copy > *:nth-child(5){animation-delay:.33s} .hero-copy > *:nth-child(6){animation-delay:.40s}
-    @keyframes heroIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
-    .home-hero h1 { font-size: clamp(2.6rem, 1.4rem + 4.2vw, 4.3rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 22px; }
-    .home-hero .lede { font-size: 1.18rem; color: var(--muted); line-height: 1.55; max-width: 500px; margin-bottom: 30px; }
-    /* Input as in the app: grey fill, tile radius, no border until focused */
-    .waitlist-form { display:flex; gap:10px; flex-wrap:wrap; max-width:500px; }
-    .waitlist-form input[type=email]{ flex:1; min-width:210px; min-height:var(--btn-h); padding:0 18px; border-radius:var(--r-sm); border:1.5px solid transparent; background:var(--fill); color:var(--text); font-size:1.02rem; font-family:inherit; transition:border-color .15s; }
-    .waitlist-form input[type=email]::placeholder{ color:var(--muted); }
-    .waitlist-form input[type=email]:focus{ outline:none; border-color:var(--primary); }
-    .waitlist-form .btn-primary{ white-space:nowrap; }
-    .waitlist-msg{ flex-basis:100%; font-size:.92rem; margin:4px 0 0; min-height:1.1em; }
-    .waitlist-msg.ok{ color:var(--text); font-weight:600; }
-    .waitlist-msg.err{ color:var(--danger); }
-    .waitlist-note{ font-size:.9rem; color:var(--muted); margin-top:16px; }
-    .waitlist-note a{ color:var(--text); font-weight:600; }
-    /* "or" divider + Google button (GIS renders an iframe into .g-signin) */
-    .waitlist-or { display:flex; align-items:center; gap:12px; max-width:500px; margin:16px 0 12px;
-      font-family:var(--font-label); font-size:.75rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
-    .waitlist-or::before, .waitlist-or::after { content:''; height:1px; flex:1; background:var(--border); }
-    .g-signin { min-height:44px; }
-    .g-signin:empty { display:none; }
-    .g-signin:empty + .waitlist-note { margin-top:16px; }
-    .waitlist-or:has(+ .g-signin:empty) { display:none; }
-    .waitlist-or-center { margin-left:auto; margin-right:auto; }
-    .g-signin-center { display:flex; justify-content:center; }
-    /* hero meta row — divider-separated */
-    .hero-meta { display:flex; gap:26px; margin-top:34px; flex-wrap:wrap; }
-    .hero-meta > div { display:flex; flex-direction:column; gap:6px; padding-left:18px; border-left:1px solid var(--border); }
-    .hero-meta > div:first-child { padding-left:0; border-left:0; }
-    .hero-meta b { font-family:var(--font-display); font-size:1.75rem; font-weight:700; letter-spacing:-0.02em; line-height:1; font-variant-numeric:tabular-nums; }
-    .hero-meta span { font-family:var(--font-label); font-size:.75rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
-
-    /* ── Hero device mockup + floating data cards (above the fold) ──
-       Flat grey cards like the app's tiles: no blur, no shadow, no border. */
-    .hero-visual { position: relative; display:flex; justify-content:center; align-items:center; min-height: 540px;
-      opacity:0; animation: heroIn .9s var(--ease) .28s forwards; }
-    .hero-visual .big-phone { position:relative; z-index:2; }
-    .float-card { position:absolute; z-index:3; display:flex; align-items:center; gap:12px;
-      background: var(--surface); border-radius:var(--r); padding:14px 18px 14px 14px; }
-    .float-readiness { top: 7%; right: -4%; animation: floatY 6.5s ease-in-out infinite; }
-    .float-hrv { bottom: 9%; left: -6%; flex-direction:column; align-items:stretch; gap:10px; padding:16px 18px; animation: floatY 7.5s ease-in-out .4s infinite; }
-    @media (prefers-reduced-motion: reduce) { .float-card { animation:none !important; } }
-    .mini-ring { position:relative; width:56px; height:56px; flex-shrink:0; }
-    .mini-ring svg { width:100%; height:100%; transform: rotate(-90deg); }
-    .mini-ring .ring-track { fill:none; stroke: var(--track); stroke-width: 16; }
-    .mini-ring .ring-prog { fill:none; stroke: var(--primary); stroke-width: 16; stroke-linecap: round;
-      stroke-dasharray: 653.45; stroke-dashoffset: 143.7; }
-    .mini-ring-num { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-      font-family: var(--font-display); font-size:1.2rem; font-weight:700; letter-spacing:-0.015em; font-variant-numeric:tabular-nums; }
-    .fc-label { font-family:var(--font-label); font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:2px; }
-    .fc-val { font-family:var(--font-display); font-size:1.12rem; font-weight:600; letter-spacing:-0.012em; color:var(--text); }
-    .fc-row { display:flex; align-items:center; gap:9px; }
-    .fc-dot { width:6px; height:6px; border-radius:50%; background:var(--faint); flex-shrink:0; }
-    .fc-dot.up { background:var(--text); }
-    .fc-k { font-family:var(--font-label); font-size:.7rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); min-width:46px; }
-    .fc-v { font-family:var(--font-display); font-size:1rem; font-weight:600; letter-spacing:-0.012em; margin-left:auto; font-variant-numeric:tabular-nums; }
-    .fc-v.up { color:var(--text); }
-    /* On phones the floating cards drop into a centred row under the device —
-       absolute overlap is a desktop flourish that risks clipping when narrow. */
-    @media (max-width: 900px) {
-      .home-hero .grid { grid-template-columns: 1fr; text-align: center; }
-      .home-hero .lede { margin-left:auto; margin-right:auto; }
-      .home-hero .waitlist-form, .home-hero .hero-meta { justify-content: center; margin-left:auto; margin-right:auto; }
-      .home-hero .waitlist-or { margin-left:auto; margin-right:auto; }
-      .home-hero .g-signin { display:flex; justify-content:center; }
-      /* Mobil hiyerarşi: başlık → metin → CTA → görsel (görsel EN SONDA). */
-      .hero-visual { min-height:0; margin:20px auto 0; flex-direction:column; gap:12px; }
-      .float-card { position:static; animation:none; width:max-content; max-width:92%; }
-      .float-readiness, .float-hrv { animation:none; }
-      .float-hrv { min-width:200px; }
-    }
-    @media (max-width: 700px) {
-      /* Telefonda ilk ekran sade: yüzen metrik kartları ve stat satırı yok. */
-      .float-card, .hero-meta { display:none; }
-      .home-hero { padding: 40px 0 56px; }
-      .home-hero h1 { font-size: clamp(2.2rem, 9.4vw, 2.8rem); }
-      .home-hero .lede { font-size: 1.06rem; }
-    }
-
-    /* ── Feature splits (screenshot phone + copy) ── */
-    .feature-band { border-top:1px solid var(--border); }
-    .feature-band.alt { background:var(--surface); border-top-color:transparent; }
-    .feature-band.alt + .feature-band { border-top-color:transparent; }
-    .metric-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
-    .metric-chip { display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:var(--r-full);
-      background:var(--fill); color:var(--text);
-      font-size:.95rem; font-weight:600; font-variant-numeric:tabular-nums; }
-    .metric-chip span { color:var(--muted); font-weight:500; }
-
-    /* ── AI coach chat mockup — the app's chat, light ── */
-    .chat-screen { position:absolute; inset:5px; border-radius:39px; overflow:hidden; padding-top:34px; background: var(--bg); display:flex; flex-direction:column; }
-    .chat-head { display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid var(--border); }
-    .chat-ava { width:32px; height:32px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:var(--on-primary); }
-    .chat-ava svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; }
-    .chat-name { font-size:.92rem; font-weight:600; color:var(--text); }
-    .chat-status { font-family:var(--font-label); font-size:.62rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
-    .chat-body { flex:1; padding:16px 14px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
-    .bubble { max-width:84%; padding:10px 13px; font-size:.84rem; line-height:1.4; border-radius:18px; }
-    .bubble.user { align-self:flex-end; background:var(--primary); color:var(--on-primary); border-bottom-right-radius:6px; font-weight:500; }
-    .bubble.coach { align-self:flex-start; background:var(--surface); color:var(--text); border-bottom-left-radius:6px; }
-    .bubble.coach b { color:var(--text); font-weight:600; }
-    .data-pills { display:flex; gap:6px; margin:9px 0 1px; flex-wrap:wrap; }
-    .data-pill { font-size:.68rem; font-weight:600; padding:3px 9px; border-radius:var(--r-full); background:var(--bg); color:var(--text); font-variant-numeric:tabular-nums; }
-
-    /* ── Membership band — the page's one dark card, as on the app's home ── */
-    .membership-card { max-width:640px; margin:44px auto 0; background:var(--card-dark); color:var(--on-card-dark);
-      border-radius:var(--r-lg); padding:40px 32px; text-align:center; }
-    .membership-card .mono-label { color:var(--on-card-dark-muted); }
-    .membership-price { font-family:var(--font-display); font-size:3.2rem; font-weight:700; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; margin:10px 0 2px; }
-    .membership-price small { font-size:1.05rem; font-weight:500; letter-spacing:0; color:var(--on-card-dark-muted); }
-    .membership-sub { color:var(--on-card-dark-muted); font-size:.98rem; }
-    .membership-list { list-style:none; margin:26px auto 30px; display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; max-width:460px; text-align:left; }
-    @media (max-width:560px){ .membership-list { grid-template-columns:1fr; } }
-    .membership-list li { display:flex; gap:9px; font-size:1rem; color:var(--on-card-dark); }
-    .membership-list li::before { content:'✓'; color:var(--on-card-dark); font-weight:700; }
-    .membership-card .btn-primary { background:var(--bg); color:var(--text); }
-    .membership-card .btn-primary:hover { background:var(--border); }
-
-    /* ── Trust band ── */
-    .trust-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    @media (max-width:820px){ .trust-grid{ grid-template-columns:1fr 1fr; } }
-    @media (max-width:460px){ .trust-grid{ grid-template-columns:1fr; } }
-    .trust-cell { background:var(--card); border-radius:var(--r); padding:24px 22px; }
-    .trust-ico { display:inline-flex; align-items:center; justify-content:center; width:var(--touch); height:var(--touch); border-radius:50%;
-      background:var(--fill-on-card); color:var(--text); margin-bottom:16px; }
-    @media (max-width:700px){
-      /* Divider rows instead of cards (styles.css); restated here because this block loads later */
-      .trust-cell { background:none; border-radius:0; padding:18px 2px; }
-      .trust-ico { background:var(--fill); }
-    }
-    .trust-ico svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-    .trust-cell h3 { font-size:1.12rem; font-weight:600; letter-spacing:-0.012em; margin-bottom:8px; }
-    .trust-cell p { font-size:.96rem; color:var(--muted); line-height:1.55; }
-    .trust-cell p a { color:var(--text); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--border-strong); }
-
-    /* ── Competitor table — our column sits on a grey band ── */
-    .compare caption { caption-side:bottom; text-align:left; font-size:.82rem; color:var(--muted); line-height:1.5; padding:16px 18px 0; }
-    .compare .partial { color:var(--muted); font-weight:500; }
-    .compare .us { background:var(--surface); }
-    .compare thead th.us { border-radius:var(--r) var(--r) 0 0; }
-    .compare tbody tr:last-child td.us { border-radius:0 0 var(--r) var(--r); }
-    .compare .price-cell { font-variant-numeric:tabular-nums; }
-    .compare-links { text-align:center; margin-top:20px; font-size:.95rem; color:var(--muted); }
-    .compare-links a { color:var(--text); font-weight:600; }
-    .compare-links .sep { color:var(--faint); margin:0 10px; }
-  </style>
 </head>
-<body>
+<body class="home">
 
 <!-- NAV -->
 <nav class="site-nav">
@@ -237,297 +79,187 @@
 
 <main id="main">
 
-<!-- HERO -->
-<header class="home-hero">
-  <div class="container">
-    <div class="grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Now in private beta · iOS first</span>
-        <h1>Understand your body. <span class="grad">Train smarter.</span></h1>
-        <p class="lede">MyVitality turns your sleep, heart data, workouts and meals into one clear picture — a daily recovery score, sleep intelligence and training strain that tell you what your body is ready for today.</p>
-        <form class="waitlist-form" data-source="home_hero">
-          <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
-          <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
-          <p class="waitlist-msg" role="status" aria-live="polite"></p>
-        </form>
-        <div class="waitlist-or"><span>or</span></div>
-        <div class="g-signin" data-source="home_hero"></div>
-        <p class="waitlist-note">Free trial at launch · One email when the beta opens, no spam. &nbsp;<a href="/features/">See all features →</a></p>
-        <div class="hero-meta">
-          <div><b data-count="20" data-suffix="+">20+</b><span>Metrics tracked</span></div>
-          <div><b>AI</b><span>Coach &amp; nutrition</span></div>
-          <div><b>0</b><span>Data sold</span></div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="big-phone phone-float">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/fitness-tracking-app-dashboard.webp" alt="MyVitality iPhone dashboard showing recovery, strain, sleep and daily activity" width="240" height="522">
-          </div>
-        </div>
-        <div class="float-card float-readiness" role="img" aria-label="Recovery 78 out of 100 — ready to train">
-          <div class="mini-ring">
-            <svg viewBox="0 0 240 240" aria-hidden="true">
-              <circle class="ring-track" cx="120" cy="120" r="104"></circle>
-              <circle class="ring-prog" cx="120" cy="120" r="104"></circle>
-            </svg>
-            <div class="mini-ring-num">78</div>
-          </div>
-          <div><span class="fc-label">Recovery</span><b class="fc-val">Ready to train</b></div>
-        </div>
-        <div class="float-card float-hrv" aria-hidden="true">
-          <div class="fc-row"><span class="fc-dot up"></span><span class="fc-k">Sleep</span><b class="fc-v up">8h 02m</b></div>
-          <div class="fc-row"><span class="fc-dot"></span><span class="fc-k">HRV</span><b class="fc-v">62 ms</b></div>
-        </div>
+<!-- HERO — the app running, on a black stage -->
+<header class="stage hero2">
+  <div class="hero2-glow" aria-hidden="true"></div>
+  <div class="container hero2-grid">
+    <div class="hero2-copy">
+      <span class="eyebrow">Now in private beta · iPhone and Apple Watch</span>
+      <h1>Train. Eat. Recover. <span class="grad">In one app.</span></h1>
+      <p class="lede">Record 60 sports on your iPhone and Apple Watch, log food down to the exact brand, and see your recovery, sleep and vitals against your own normal. With friends, challenges and badges to keep you going.</p>
+      <form class="waitlist-form" data-source="home_hero">
+        <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+        <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="waitlist-or"><span>or</span></div>
+      <div class="g-signin" data-source="home_hero"></div>
+      <p class="waitlist-note">Free trial at launch · One email when the beta opens, no spam.</p>
+      <div class="hero-meta">
+        <div><b data-count="60">60</b><span>Sports to record</span></div>
+        <div><b data-count="21">21</b><span>On your wrist</span></div>
+        <div><b>0</b><span>Data sold</span></div>
       </div>
     </div>
+    <div class="hero2-devices" aria-hidden="false">
+      <div class="iphone" data-phone="home,activity,nutrition,social,health,maps,profile" data-play="tour" aria-label="The MyVitality iPhone app moving through Home, Activities, Nutrition, Social, Health, Maps and Profile"></div>
+      <div class="watch" data-watch="demo"></div>
+    </div>
   </div>
+  <a class="hero2-scroll" href="#tour" aria-label="See the app"><span></span></a>
 </header>
 
-<!-- 01 · RECOVERY & HEALTH -->
-<section id="recovery" class="feature-band">
-  <div class="container">
-    <div class="split">
-      <div data-reveal>
-        <span class="eyebrow">01 — Recovery &amp; health</span>
-        <h2 class="section-title">Know when to push, and when to rest</h2>
-        <p class="section-sub">Every morning MyVitality reads your HRV, resting heart rate and sleep, and turns them into one recovery score with a plain-language recommendation for the day. Your health trends live right underneath it.</p>
+<!-- Everything the app does, on a slow loop -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">60 sports</span><span class="ticker-item">Live heart rate</span><span class="ticker-item">3D route flyover</span><span class="ticker-item">Story cards</span><span class="ticker-item">Training plans</span><span class="ticker-item">Barcode &amp; label scans</span><span class="ticker-item">AI meal estimates</span><span class="ticker-item">Stories &amp; groups</span><span class="ticker-item">Challenges &amp; duels</span><span class="ticker-item">Bronze, silver &amp; gold badges</span><span class="ticker-item">ECG &amp; VO₂ max</span><span class="ticker-item">Muscle map</span><span class="ticker-item">Cycle tracking</span><span class="ticker-item">Route discovery</span><span class="ticker-item">Apple Watch app</span>
+    <span class="ticker-item">60 sports</span><span class="ticker-item">Live heart rate</span><span class="ticker-item">3D route flyover</span><span class="ticker-item">Story cards</span><span class="ticker-item">Training plans</span><span class="ticker-item">Barcode &amp; label scans</span><span class="ticker-item">AI meal estimates</span><span class="ticker-item">Stories &amp; groups</span><span class="ticker-item">Challenges &amp; duels</span><span class="ticker-item">Bronze, silver &amp; gold badges</span><span class="ticker-item">ECG &amp; VO₂ max</span><span class="ticker-item">Muscle map</span><span class="ticker-item">Cycle tracking</span><span class="ticker-item">Route discovery</span><span class="ticker-item">Apple Watch app</span>
+  </div>
+</div>
+
+<!-- TOUR — the phone stays, the app changes as you read -->
+<section id="tour" class="tour">
+  <div class="container tour-grid">
+    <div class="tour-stage">
+      <div class="iphone" data-phone="home,activity,record,fly,story,nutrition,add,social,badges,health,maps" data-play="scroll" aria-label="The MyVitality app, changing with each part of the tour"></div>
+      <div class="tour-count" aria-hidden="true"><b>01</b><span>/ 08</span></div>
+    </div>
+    <div class="tour-steps">
+      <article class="tour-step" data-screen="home" style="--dot:var(--live)">
+        <span class="eyebrow">01 — Today</span>
+        <h2 class="section-title">Your day, at a glance</h2>
+        <p class="section-sub">Open the app and the day is already there: steps, strain, recovery and sleep, what today is good for, and the gym days that got you here.</p>
         <ul class="feature-list">
-          <li><strong>Personalized recovery score</strong> built from your own baselines, not population averages</li>
-          <li><strong>HRV, resting heart rate &amp; sleep</strong> — with trends against your recent normal</li>
-          <li class="m-hide"><strong>Daily strain target</strong> that matches training to how recovered you are</li>
-          <li><strong>Early-warning alerts</strong> when your training load climbs faster than your body adapts</li>
+          <li><strong>Strain, recovery and sleep scores</strong>, with today's strain target range</li>
+          <li><strong>A suggestion for the day</strong> (push, steady, easy or rest) worked out from your own numbers</li>
+          <li class="m-hide"><strong>Trend alerts</strong> when resting heart rate, HRV or breathing stay off for several days</li>
         </ul>
-        <a class="more" href="/recovery-tracker/" style="display:inline-block;margin-top:20px;color:var(--accent);font-weight:600;font-size:.9rem">Explore recovery →</a>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone" data-shot="recovery">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/recovery-sleep-hrv-tracker-screen.webp" alt="MyVitality Health screen with recovery score 78, HRV, resting heart rate, sleep and activity strain" loading="lazy" width="240" height="522">
-          </div>
-        </div>
-      </div>
+      </article>
+      <article class="tour-step" data-screen="activity,record" style="--dot:var(--c-training)">
+        <span class="eyebrow">02 — Record</span>
+        <h2 class="section-title">Record any of 60 sports</h2>
+        <p class="section-sub">Each sport gets the readings that matter to it: pace for a run, speed for a ride, the split per 500 m on a rower, lengths in the pool, sets and rest in the gym.</p>
+        <ul class="feature-list">
+          <li><strong>Live heart rate</strong> from Apple Watch or a Bluetooth sensor</li>
+          <li><strong>GPS route, climb and calories</strong> while you move</li>
+          <li class="m-hide"><strong>A weekly training plan</strong>: Push / Pull / Legs, Upper / Lower, Full body or your own</li>
+        </ul>
+      </article>
+      <article class="tour-step" data-screen="fly,story" style="--dot:var(--c-protein)">
+        <span class="eyebrow">03 — Relive</span>
+        <h2 class="section-title">Fly over the route. Then share it.</h2>
+        <p class="section-sub">Play a run or ride back as a 3D flyover, the camera following your line over satellite terrain. One more tap turns it into a story card for Instagram.</p>
+        <ul class="feature-list">
+          <li><strong>Pace colours on the map</strong>: where you were faster or slower than usual</li>
+          <li><strong>Medals for your best times</strong>, from 1K to the marathon</li>
+          <li class="m-hide"><strong>Your photo or your route</strong> under the numbers, ready for Stories</li>
+        </ul>
+      </article>
+      <article class="tour-step" data-screen="nutrition,add" style="--dot:var(--c-protein)">
+        <span class="eyebrow">04 — Eat</span>
+        <h2 class="section-title">Log food the way it really is</h2>
+        <p class="section-sub">Search for the exact brand and variant, scan a barcode or a nutrition label, take a photo of the plate, or just describe the meal and let AI work it out.</p>
+        <ul class="feature-list">
+          <li><strong>Calories and macros</strong> against goals you set, with presets</li>
+          <li><strong>Water</strong> with your own daily goal, one tap per glass</li>
+          <li class="m-hide"><strong>Repeat yesterday's breakfast</strong> in one tap; save foods and whole meals</li>
+        </ul>
+      </article>
+      <article class="tour-step" data-screen="social" style="--dot:var(--c-liked)">
+        <span class="eyebrow">05 — Social</span>
+        <h2 class="section-title">Training is better with people</h2>
+        <p class="section-sub">A feed of photos and workouts with their maps, stories, groups, and messages with the people who follow you.</p>
+        <ul class="feature-list">
+          <li><strong>Likes, comments and saves</strong>, and the place you trained</li>
+          <li class="m-hide"><strong>Private accounts</strong> with follow requests</li>
+          <li><strong>A moderated space</strong>: public posts are checked against our <a href="/guidelines/">community guidelines</a></li>
+        </ul>
+      </article>
+      <article class="tour-step" data-screen="badges" style="--dot:var(--caution)">
+        <span class="eyebrow">06 — Challenges</span>
+        <h2 class="section-title">Earn it, week after week</h2>
+        <p class="section-sub">Set a personal goal, start a team challenge or duel a friend. Records and totals earn bronze, silver and gold badges, and your consistency level rises every week you show up.</p>
+        <ul class="feature-list">
+          <li><strong>Ready-made goal ideas</strong>, from a 1-day push to a month-long haul</li>
+          <li><strong>A weekly level you can lose</strong>: miss a week and it drops</li>
+          <li class="m-hide"><strong>Cheers and a season leaderboard</strong> with your friends</li>
+        </ul>
+      </article>
+      <article class="tour-step" data-screen="health" style="--dot:var(--c-low)">
+        <span class="eyebrow">07 — Health</span>
+        <h2 class="section-title">Your body, against your own normal</h2>
+        <p class="section-sub">Vitals are compared with your own 30-day range, not a population average. Sleep, ECG and VO₂ max from Apple Watch sit beside a map of the muscles you trained.</p>
+        <ul class="feature-list">
+          <li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li>
+          <li><strong>Muscle map</strong> from your strength sets of the last 7 days, and your weight trend</li>
+          <li class="m-hide"><strong>Cycle tracking</strong> with period logging and reminders</li>
+        </ul>
+      </article>
+      <article class="tour-step" data-screen="maps" style="--dot:var(--c-hydration)">
+        <span class="eyebrow">08 — Explore</span>
+        <h2 class="section-title">Find the next route</h2>
+        <p class="section-sub">Discover routes and segments around you, filter by length and difficulty, or ask for a loop of exactly the distance you want.</p>
+        <ul class="feature-list">
+          <li><strong>Leaderboards and personal records</strong> on segments</li>
+          <li><strong>Save a route</strong> and follow it while you record</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 02 · SLEEP INTELLIGENCE -->
-<section id="sleep" class="feature-band alt">
-  <div class="container">
-    <div class="split reverse">
-      <div data-reveal>
-        <span class="eyebrow">02 — Sleep intelligence</span>
-        <h2 class="section-title">See how you really slept</h2>
-        <p class="section-sub">MyVitality builds a full picture of every night: a confidence-weighted sleep score, your stages through the night, and how tonight compares to what your body actually needs.</p>
-        <ul class="feature-list">
-          <li><strong>Sleep score</strong> from duration, efficiency, timing and restfulness — honest about limited data</li>
-          <li><strong>REM, Deep, Light &amp; Awake</strong> on an interactive stage timeline</li>
-          <li class="m-hide"><strong>Sleep timing</strong> — in bed, asleep, wake and sleep latency, detected from your night</li>
-          <li><strong>Personal sleep need &amp; sleep debt</strong> that adapt to you and decay as you catch up</li>
-          <li class="m-hide"><strong>Consistency tracking</strong> — how steady your bed and wake times really are</li>
-        </ul>
-        <div class="metric-chips">
-          <div class="metric-chip">8h 02m <span>slept</span></div>
-          <div class="metric-chip m-hide">1h 46m <span>deep</span></div>
-          <div class="metric-chip m-hide">1h 04m <span>REM</span></div>
-          <div class="metric-chip">86 <span>score</span></div>
-        </div>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/sleep-stages-hypnogram-screen.webp" alt="MyVitality Sleep Details screen with sleep score 86, hypnogram of REM, light and deep stages, and timing breakdown" loading="lazy" width="240" height="522">
-          </div>
-        </div>
-      </div>
+<!-- APPLE WATCH -->
+<section id="watch" class="stage watch2">
+  <div class="container watch2-grid">
+    <div class="watch2-devices" data-reveal>
+      <div class="watch watch-big" data-watch="demo" aria-label="MyVitality on Apple Watch: starting a run, live pace and heart rate, then the summary"></div>
+      <div class="watch watch-small" data-watch="today"></div>
+    </div>
+    <div class="watch2-copy" data-reveal>
+      <span class="eyebrow" style="--dot:#54D9A6">Apple Watch</span>
+      <h2 class="section-title">Leave the phone at home</h2>
+      <p class="section-sub">Start 21 kinds of workout on your wrist. The watch records the GPS route, heart rate and calories itself, and saves straight to MyVitality over Wi‑Fi or cellular.</p>
+      <ul class="feature-list">
+        <li><strong>Average pace, distance and your heart-rate zone</strong>, always on screen</li>
+        <li><strong>A tap on the wrist and a split</strong> at every kilometre or mile</li>
+        <li><strong>Zone alerts and auto-pause</strong></li>
+        <li class="m-hide"><strong>Strength mode</strong> with a one-tap set counter and a rest timer</li>
+        <li class="m-hide"><strong>Pool lengths</strong> for your pool size, with water lock on by itself</li>
+        <li><strong>Strain, recovery and sleep</strong> on your watch face</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- 03 · ACTIVITY & STRAIN -->
-<section id="activity" class="feature-band">
-  <div class="container">
-    <div class="split">
-      <div data-reveal>
-        <span class="eyebrow">03 — Activity &amp; strain</span>
-        <h2 class="section-title">Every workout, properly analyzed</h2>
-        <p class="section-sub">Track with GPS or sync from your watch — either way, MyVitality analyzes each session with heart-rate zones personalized to you and a strain score on the same scale as your day, so training and recovery finally speak the same language.</p>
-        <ul class="feature-list">
-          <li><strong>Personal heart-rate zones</strong> computed from your resting and max heart rate — editable if you know better</li>
-          <li><strong>Activity Strain</strong> with a full heart-rate timeline and time-in-zone breakdown</li>
-          <li><strong>Automatic workout detection</strong> — forgot to record? MyVitality spots runs, walks and rides from your wearable data and asks to save them</li>
-          <li class="m-hide"><strong>Live zones while you train</strong> — real-time zone and strain in the GPS tracker</li>
-          <li class="m-hide"><strong>Honest insights</strong> — pace vs your recent average, how this session compares to your typical</li>
-        </ul>
-        <a class="more" href="/workout-tracker/" style="display:inline-block;margin-top:20px;color:var(--accent);font-weight:600;font-size:.9rem">Explore workout tracking →</a>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/workout-hr-zones-strain-analysis.webp" alt="MyVitality workout analysis with activity strain 10.7, heart-rate timeline and personalized zone breakdown" loading="lazy" width="240" height="522">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 · MAPS & ROUTES -->
-<section id="maps" class="feature-band alt">
-  <div class="container">
-    <div class="split reverse">
-      <div data-reveal>
-        <span class="eyebrow">04 — Maps &amp; routes</span>
-        <h2 class="section-title">Discover routes around you</h2>
-        <p class="section-sub">Open the map and MyVitality surfaces real runnable and rideable routes wherever you are — ranked for you, drawn on beautiful maps, ready to follow.</p>
-        <ul class="feature-list">
-          <li><strong>For You, Popular &amp; Nearby</strong> route feeds for running, walking and cycling</li>
-          <li><strong>Route generation</strong> — pick a style and distance, get a route built from real paths, parks and waterfronts</li>
-          <li><strong>Search this area</strong> — pan anywhere in the world and discover routes there</li>
-          <li class="m-hide"><strong>Inspired by legendary routes</strong> — designs echo famous runs and climbs from around the world</li>
-          <li class="m-hide"><strong>Your heatmap</strong> — every workout you've done, layered on one map</li>
-        </ul>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/route-discovery-map-screen.webp" alt="MyVitality Maps screen discovering running routes in Istanbul with Discover, Plan and Heatmap modes" loading="lazy" width="240" height="522">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 · NUTRITION -->
-<section id="nutrition" class="feature-band">
-  <div class="container">
-    <div class="split">
-      <div data-reveal>
-        <span class="eyebrow">05 — Nutrition</span>
-        <h2 class="section-title">Track meals in seconds</h2>
-        <p class="section-sub">Photograph your plate or scan a barcode. MyVitality recognizes the food, sizes the portions and does the math from verified nutrition data — you just confirm and go.</p>
-        <ul class="feature-list">
-          <li><strong>Scan a meal</strong> — AI recognizes the foods and portions, nutrition comes from a verified food database</li>
-          <li><strong>Scan a barcode</strong> — packaged foods pull real product nutrition data</li>
-          <li><strong>Calories, protein, carbs &amp; fat</strong> against your own goals, plus water and micronutrients</li>
-          <li class="m-hide"><strong>Net calories</strong> — what you eat minus what you burn, in one number</li>
-          <li class="m-hide"><strong>Everything editable</strong> — estimates are a starting point, you stay in control</li>
-        </ul>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/ai-nutrition-calorie-tracker-screen.webp" alt="MyVitality nutrition screen with calories left ring, protein, carbs, fat and water tracking" loading="lazy" width="240" height="522">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 · AI COACH -->
-<section id="coach" class="feature-band alt">
-  <div class="container">
-    <div class="split">
-      <div data-reveal>
-        <span class="eyebrow">06 — AI coach</span>
-        <h2 class="section-title">A coach that reads your data first</h2>
-        <p class="section-sub">Ask anything. Before it answers, the coach looks at your actual recovery, sleep, training load, nutrition and goals — then explains what they mean in plain language.</p>
-        <ul class="feature-list">
-          <li><strong>"Should I train hard today?"</strong> — answered with your recovery and sleep, not generic tips</li>
-          <li class="m-hide"><strong>"How did yesterday's run affect me?"</strong> — connects strain, resting heart rate and readiness</li>
-          <li class="m-hide"><strong>Race predictions &amp; taper guidance</strong> for your next event, from your real training</li>
-          <li><strong>One intelligence layer</strong> across sleep, recovery, training and nutrition</li>
-        </ul>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="chat-screen">
-            <div class="chat-head">
-              <div class="chat-ava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5L19 9.7l-5.3 1.6L12 17l-1.7-5.7L5 9.7 10.3 8z"/></svg></div>
-              <div><div class="chat-name">AI Coach</div><div class="chat-status">● Online</div></div>
-            </div>
-            <div class="chat-body">
-              <div class="bubble user">Should I train hard today?</div>
-              <div class="bubble coach">
-                You slept <b>8h 02m</b> of your 8h 11m need and your HRV is steady at <b>62 ms</b>. Recovery is <b>78</b> — a quality tempo session fits well today; save all-out intervals for a greener day.
-                <div class="data-pills"><span class="data-pill">Recovery 78</span><span class="data-pill">Sleep 8h 02m</span><span class="data-pill">HRV 62 ms</span></div>
-              </div>
-              <div class="bubble user m-hide">How did yesterday's run affect me?</div>
-              <div class="bubble coach m-hide">Your 8.4K added <b>10.7 strain</b> — above your recent typical. Resting HR held at <b>44 bpm</b> overnight, so you absorbed it well.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 07 · COMMUNITY -->
-<section id="community" class="feature-band">
-  <div class="container">
-    <div class="split reverse">
-      <div data-reveal>
-        <span class="eyebrow">07 — Community</span>
-        <h2 class="section-title">Train with people, not alone</h2>
-        <p class="section-sub">Share workouts and routes, cheer your friends on, and keep each other consistent — in a community that's actively moderated to stay about fitness.</p>
-        <ul class="feature-list">
-          <li><strong>Activity posts</strong> with your route, stats and photos — kudos and comments included</li>
-          <li class="m-hide"><strong>Save &amp; run friends' routes</strong> straight from the feed</li>
-          <li><strong>Challenges &amp; groups</strong> to compete and stay accountable</li>
-          <li class="m-hide"><strong>Private by choice</strong> — private accounts with follow requests, and per-post visibility</li>
-          <li><strong>A moderated space</strong> — every public post is checked against our <a href="/guidelines/" style="color:var(--accent)">community guidelines</a> before it goes live</li>
-        </ul>
-        <a class="more" href="/community/" style="display:inline-block;margin-top:20px;color:var(--accent);font-weight:600;font-size:.9rem">Explore community →</a>
-      </div>
-      <div class="phone-wrap" data-reveal>
-        <div class="feature-phone" data-shot="community">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen">
-            <img src="/assets/fitness-community-activity-feed.webp" alt="MyVitality social feed with friends' run and ride posts, kudos and route cards" loading="lazy" width="240" height="522">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 08 · WEARABLES -->
-<section id="devices" class="feature-band alt">
+<!-- AND THE REST — sideways -->
+<section id="more" class="extras">
   <div class="container center" data-reveal>
-    <span class="eyebrow">08 — Works with your watch</span>
-    <h2 class="section-title">Bring your health data together</h2>
-    <p class="section-sub">MyVitality syncs through Apple Health, so any wearable that writes there — Apple Watch, Garmin, Whoop, Oura, Polar, Fitbit and more — feeds your recovery, sleep and training analysis automatically.</p>
+    <span class="eyebrow">And the rest</span>
+    <h2 class="section-title">The small things add up</h2>
   </div>
-  <div class="container" style="margin-top:40px">
-    <div class="device-badges" data-reveal>
-      <span class="device-badge">Apple Watch</span>
-      <span class="device-badge">Garmin</span>
-      <span class="device-badge">Polar</span>
-      <span class="device-badge">Fitbit</span>
-      <span class="device-badge">Whoop</span>
-      <span class="device-badge">Oura Ring</span>
-      <span class="device-badge">Samsung Galaxy Watch</span>
-      <span class="device-badge">COROS</span>
+  <div class="more-track-wrap">
+    <div class="more-track">
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-training)" data-ic="lift"></span><h3 class="mc-t">Training plans</h3><p class="mc-d">Push / Pull / Legs, Upper / Lower, Full body, or a week you build yourself.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-protein)" data-ic="scale"></span><h3 class="mc-t">Label photos</h3><p class="mc-d">Photograph a nutrition label and the exact values are read for you.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="sparkle"></span><h3 class="mc-t">Describe a meal</h3><p class="mc-d">Write what you ate, in any language. AI works out the nutrition for you to check.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="heart"></span><h3 class="mc-t">Live heart rate</h3><p class="mc-d">From Apple Watch, Apple Health or a Bluetooth chest strap.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="grid"></span><h3 class="mc-t">Gym days</h3><p class="mc-d">Fifteen weeks of training on one heat map.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-sleep)" data-ic="bed"></span><h3 class="mc-t">Morning brief</h3><p class="mc-d">Last night's sleep and today's recovery, in one notification.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--caution)" data-ic="medal"></span><h3 class="mc-t">Running records</h3><p class="mc-d">Your fastest 1K, 5K, 10K, half and full marathon, kept for you.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="comment"></span><h3 class="mc-t">Messages</h3><p class="mc-d">Talk to the people who follow you, inside the app.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--c-fat)" data-ic="wave"></span><h3 class="mc-t">Weekly review</h3><p class="mc-d">This week against last week, right on Home.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="heart"></span><h3 class="mc-t">Apple Health</h3><p class="mc-d">Reads what your other devices write there, with your permission.</p></div>
+      <div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="gauge"></span><h3 class="mc-t">Light and dark</h3><p class="mc-d">Follows your iPhone's appearance, like this page does.</p></div>
     </div>
-    <p class="device-badge-note" style="text-align:center">Garmin, Fitbit, Whoop, Oura and others work <strong>as long as they sync to Apple Health</strong> — MyVitality reads the data from there. Direct device integrations are on the roadmap.</p>
   </div>
 </section>
 
-<!-- 09 · MEMBERSHIP -->
-<section id="membership" class="feature-band">
+<!-- MEMBERSHIP -->
+<section id="membership" class="feature-band alt">
   <div class="container center" data-reveal>
-    <span class="eyebrow">09 — Membership</span>
+    <span class="eyebrow">Membership</span>
     <h2 class="section-title">One membership. Everything included.</h2>
-    <p class="section-sub">No feature tiers, no locked screens, no ads. Recovery, sleep intelligence, strain, routes, nutrition, the AI coach and community — all in one plan.</p>
+    <p class="section-sub">No feature tiers, no locked screens, no ads. The iPhone app, the watch app and the community, all in one plan.</p>
   </div>
   <div class="container" data-reveal>
     <div class="membership-card">
@@ -535,13 +267,13 @@
       <div class="membership-price"><span data-price="amount">$9.99</span><small>/month</small></div>
       <p class="membership-sub">Planned launch price, shown in your local currency · starts with a free trial</p>
       <ul class="membership-list">
-        <li>Daily recovery score</li>
-        <li>Sleep intelligence</li>
-        <li>Workout analysis &amp; strain</li>
-        <li>Route discovery &amp; generation</li>
-        <li>Meal &amp; barcode scanning</li>
-        <li>AI coach</li>
-        <li>Challenges &amp; community</li>
+        <li>60 sports with GPS</li>
+        <li>Apple Watch app</li>
+        <li>Training plans</li>
+        <li>Food search, scans &amp; AI</li>
+        <li>Recovery, sleep &amp; vitals</li>
+        <li>Challenges &amp; badges</li>
+        <li>Feed, stories &amp; messages</li>
         <li>No ads, ever</li>
       </ul>
       <a href="/pricing/" class="btn-primary">See pricing details →</a>
@@ -549,7 +281,7 @@
   </div>
   <div class="container center" style="margin-top:72px" data-reveal>
     <h2 class="section-title" style="font-size:clamp(1.5rem,1rem+1.8vw,2.2rem)">One app instead of three subscriptions</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto">Strava tracks workouts. Whoop tracks recovery. MyFitnessPal tracks food. MyVitality brings all three together — for less than any one of them.</p>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto">Strava tracks workouts. Whoop tracks recovery. MyFitnessPal tracks food. MyVitality brings all three together, for less than any one of them.</p>
   </div>
   <div class="container" style="margin-top:40px;max-width:900px">
     <div class="compare-wrap" data-reveal>
@@ -561,10 +293,9 @@
         <tbody>
           <tr><td>GPS workouts &amp; route maps</td><td class="yes">Yes</td><td class="no">—</td><td class="no">—</td><td class="yes us">Yes</td></tr>
           <tr><td>Recovery, HRV &amp; readiness</td><td class="no">—</td><td class="yes">Yes</td><td class="no">—</td><td class="yes us">Yes</td></tr>
-          <tr><td>Sleep stages &amp; sleep debt</td><td class="no">—</td><td class="yes">Yes</td><td class="no">—</td><td class="yes us">Yes</td></tr>
+          <tr><td>Sleep stages &amp; sleep score</td><td class="no">—</td><td class="yes">Yes</td><td class="no">—</td><td class="yes us">Yes</td></tr>
           <tr><td>Nutrition &amp; calorie tracking</td><td class="no">—</td><td class="no">—</td><td class="yes">Yes</td><td class="yes us">Yes</td></tr>
           <tr><td>Route discovery &amp; generation</td><td class="partial">Routes</td><td class="no">—</td><td class="no">—</td><td class="yes us">Yes</td></tr>
-          <tr><td>AI coach grounded in your data</td><td class="no">—</td><td class="partial">Coach</td><td class="no">—</td><td class="yes us">Yes</td></tr>
           <tr><td>Works without buying hardware</td><td class="yes">Yes</td><td class="partial">Band needed</td><td class="yes">Yes</td><td class="yes us">Yes</td></tr>
           <tr><td>Training, recovery &amp; food in one app</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes us">Yes</td></tr>
           <tr><td>Price per month</td><td class="price-cell">from $11.99</td><td class="price-cell">from $30*</td><td class="price-cell">from $19.99</td><td class="price-cell yes us">from <span data-price="amount">$9.99</span></td></tr>
@@ -575,12 +306,12 @@
   </div>
 </section>
 
-<!-- 10 · TRUST -->
-<section id="privacy" class="feature-band alt">
+<!-- TRUST -->
+<section id="privacy" class="feature-band">
   <div class="container center" data-reveal>
-    <span class="eyebrow">10 — Built on trust</span>
+    <span class="eyebrow">Built on trust</span>
     <h2 class="section-title">Your health data stays yours</h2>
-    <p class="section-sub">A fitness app sees your most personal data. We treat it that way — no ads, no data brokers, no fine print.</p>
+    <p class="section-sub">A fitness app sees your most personal data. We treat it that way: no ads, no data brokers, no fine print.</p>
   </div>
   <div class="container" style="margin-top:48px">
     <div class="trust-grid" data-reveal>
@@ -608,12 +339,12 @@
   </div>
 </section>
 
-<!-- 11 · FROM THE BLOG -->
-<section id="learn">
+<!-- FROM THE BLOG -->
+<section id="learn" class="feature-band alt">
   <div class="container center" data-reveal>
-    <span class="eyebrow">11 — From the blog</span>
+    <span class="eyebrow">From the blog</span>
     <h2 class="section-title">Learn the metrics that matter</h2>
-    <p class="section-sub">Plain-English guides to recovery, HRV and training — so the numbers in the app actually mean something.</p>
+    <p class="section-sub">Plain-English guides to recovery, HRV and training, so the numbers in the app actually mean something.</p>
   </div>
   <div class="container" style="margin-top:48px;max-width:980px">
     <div class="post-grid" data-reveal>
@@ -633,33 +364,32 @@
         <p>Skip the vanity numbers. These are the few metrics worth checking every week to actually improve.</p>
       </a>
     </div>
-    <p class="beta-note" style="text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px"><a href="/blog/" style="color:var(--accent);font-weight:600">Read all guides on the blog →</a></p>
+    <p class="beta-note" style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px"><a href="/blog/" style="color:var(--text);font-weight:600">Read all guides on the blog →</a></p>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="feature-band alt">
+<section id="faq" class="feature-band">
   <div class="container center" data-reveal>
     <span class="eyebrow">FAQ</span>
     <h2 class="section-title">Frequently asked questions</h2>
   </div>
   <div class="faq" style="margin-top:40px" data-reveal>
-    <details open><summary>How much does MyVitality cost?</summary><p>MyVitality is free to start with a trial — no payment to join the beta waitlist. At launch it's one simple subscription (planned at $9.99/month, shown in your local currency), with no ads. The trial is risk-free — cancel anytime before it ends and you won't be charged. Beta members get early-access pricing. See the <a href="/pricing/">pricing page</a> for details.</p></details>
+    <details open><summary>How much does MyVitality cost?</summary><p>Joining the beta waitlist is free. At launch it's one simple subscription (planned at $9.99/month, shown in your local currency) that covers everything in the app and on the watch, with no ads. Cancel any time before the free trial ends and you won't be charged. Beta members get early-access pricing. See the <a href="/pricing/">pricing page</a> for details.</p></details>
+    <details><summary>Is there an Apple Watch app?</summary><p>Yes. Start 21 kinds of workout on the watch. It records the GPS route, heart rate and calories itself and saves straight to your account over Wi‑Fi or cellular, or later through your iPhone. Your strain, recovery and sleep also show on the watch face.</p></details>
     <details><summary>Does it work on iPhone and Android?</summary><p>MyVitality launches first on iPhone and Apple Watch. An Android version is on the roadmap — <a href="mailto:egemizrak@icloud.com?subject=MyVitality%20Android">let us know</a> if you'd like to be notified.</p></details>
-    <details><summary>Can I track workouts manually?</summary><p>Yes. You can record a GPS workout in real time or add one manually with distance, duration and activity type. Learn more on the <a href="/workout-tracker/">workout tracker page</a>.</p></details>
     <details><summary>Does it connect to Apple Health?</summary><p>Yes. MyVitality reads heart rate, HRV, sleep, steps and more from Apple Health, so any device that syncs to Apple Health works automatically.</p></details>
-    <details><summary>Can I use it without a wearable?</summary><p>Yes. You can track GPS workouts with just your iPhone and log nutrition and weight manually. A smartwatch adds recovery, HRV and <a href="/sleep-tracker/">sleep</a> data.</p></details>
-    <details><summary>What fitness metrics should I track?</summary><p>Start simple: workouts, sleep and a weekly check on <a href="/recovery-tracker/">recovery</a>. Our blog covers <a href="/blog/best-fitness-metrics-to-track/">the best fitness metrics to track every week</a>.</p></details>
+    <details><summary>Can I use it without a wearable?</summary><p>Yes. You can record GPS workouts with just your iPhone and log food, water and weight yourself. A watch adds heart rate, recovery and <a href="/sleep-tracker/">sleep</a>.</p></details>
     <details><summary>Is my health data private?</summary><p>Yes. Your health data is never sold, never shared with advertisers and never used for marketing. Read the full <a href="/privacy-policy/">privacy policy</a>.</p></details>
-    <details><summary>How is this different from Strava, Whoop or MyFitnessPal?</summary><p>Strava tracks workouts, Whoop tracks recovery and MyFitnessPal tracks food. MyVitality combines GPS workouts, recovery and HRV, sleep, nutrition, an AI coach and community in one app — usually for less than any single one of them. See the <a href="/blog/strava-alternative-all-in-one/">full comparison</a>.</p></details>
+    <details><summary>How is this different from Strava, Whoop or MyFitnessPal?</summary><p>Strava tracks workouts, Whoop tracks recovery and MyFitnessPal tracks food. MyVitality puts GPS workouts for 60 sports, recovery and sleep, food logging, an Apple Watch app and a community with challenges in one app, usually for less than any one of them. See the <a href="/blog/strava-alternative-all-in-one/">full comparison</a>.</p></details>
   </div>
 </section>
 
 <!-- CTA -->
-<section class="cta" id="download">
+<section class="cta stage" id="download">
   <div class="container">
     <h2>Be first on the <span class="grad">iOS beta.</span></h2>
-    <p>MyVitality launches on iPhone with a free trial. Join the waitlist and you'll be first in when the beta opens — with early-access pricing for founding members.</p>
+    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens, with early-access pricing for founding members.</p>
     <form class="waitlist-form" data-source="home_cta" style="margin:24px auto 0;justify-content:center">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
       <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
@@ -710,6 +440,8 @@
   </div>
 </footer>
 
+<script src="/mvui.js" defer></script>
+<script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
 </body>

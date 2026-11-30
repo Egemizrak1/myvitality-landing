@@ -1,0 +1,314 @@
+/* MyVitality — the app and the watch app, drawn in HTML.
+ *
+ * Pages hold empty devices:
+ *   <div class="iphone" data-phone="home,activity,..." data-play="tour"></div>
+ *   <div class="watch" data-watch="demo"></div>
+ * and this file fills them with screens copied from ios-native
+ * (MyVitality/Features, MyVitalityWatch). The copy inside the devices is
+ * the app's own English UI, so i18n.js leaves it alone (no shared classes).
+ *
+ * Players:
+ *   data-play="tour"   the phone walks through its screens on a timer,
+ *                      the glass tab bar following (hero).
+ *   data-play="scroll" the page's .tour section drives the screen (see
+ *                      initTour) — one chapter per screen.
+ *   data-watch="demo"  start a run from the wrist and finish it, on a loop.
+ * Players run only while their device is on screen, and not at all under
+ * reduced motion (the first screen stays). */
+(function () {
+  'use strict';
+  var d = document;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── Icons (original line drawings, 24×24, currentColor) ── */
+  var S = function (body, fill) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" ' + (fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + '>' + body + '</svg>';
+  };
+  var I = {
+    run: S('<circle cx="15" cy="4.2" r="2.1" fill="currentColor" stroke="none"/><path d="M13.6 7.6 10 11l2.8 2.6-1.6 5.9M10 11l-3.6-.9M12.9 13.8l3.6 1.6 1.9 4.1M13.9 8.3l2.4 2.6 3.1.4"/>'),
+    walk: S('<circle cx="13" cy="4.2" r="2.1" fill="currentColor" stroke="none"/><path d="M12.2 7.6 10.6 13l2.4 3 .8 4.5M10.6 13l-1.8 7.5M11.7 9.2 8 11.2v3M12.3 9.4l2.5 2.4 2.6.6"/>'),
+    ride: S('<circle cx="6" cy="16.5" r="3.6"/><circle cx="18" cy="16.5" r="3.6"/><path d="M6 16.5 9.8 9h5.6l2.6 7.5M9.8 9l3 7.5h-6.8M14 6h2.4"/>'),
+    lift: S('<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>'),
+    swim: S('<path d="M3 17c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><circle cx="16" cy="7" r="2" fill="currentColor" stroke="none"/><path d="M5 13.5 9.5 9l3 2.5 3-1"/>'),
+    heart: S('<path d="M12 20.6s-7.6-4.7-9.6-9.3C.9 7.9 3.1 4.2 6.7 4.2c2.2 0 3.7 1.3 5.3 3 1.6-1.7 3.1-3 5.3-3 3.6 0 5.8 3.7 4.3 7.1-2 4.6-9.6 9.3-9.6 9.3z"/>', true),
+    drop: S('<path d="M12 2.6S5.6 9.6 5.6 14.3a6.4 6.4 0 0 0 12.8 0C18.4 9.6 12 2.6 12 2.6z"/>', true),
+    timer: S('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.6M9.5 2.8h5"/>'),
+    play: S('<path d="M7.2 4.6v14.8L19.6 12z"/>', true),
+    pause: S('<path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/>', true),
+    stop: S('<rect x="6" y="6" width="12" height="12" rx="2.5"/>', true),
+    check: S('<path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm-1.4 13.6-3.9-3.9 1.5-1.5 2.4 2.4 5.3-5.4 1.5 1.5z"/>', true),
+    arrow: S('<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>'),
+    chev: S('<path d="m9.5 6 6 6-6 6"/>'),
+    back: S('<path d="m14.5 6-6 6 6 6"/>'),
+    bed: S('<path d="M3 18.5V6.5M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="11" r="1.8"/>'),
+    flame: S('<path d="M12 21.5c-3.9 0-6.6-2.7-6.6-6.3 0-3.8 3.3-5.6 3.9-9.7 2.6 1.4 4 3.7 4.3 6.2.9-.6 1.5-1.6 1.7-2.8 1.9 1.6 3.3 3.8 3.3 6.3 0 3.6-2.7 6.3-6.6 6.3z"/>', true),
+    steps: S('<path d="M8.6 3.5c1.8 0 2.7 1.9 2.7 4.4 0 2.2-.8 3.6-1.4 5.2H6.4c-.4-1.7-.9-2.9-.9-4.7 0-2.6 1.3-4.9 3.1-4.9zM6.6 14.6h3.3v1.8a1.7 1.7 0 0 1-3.3 0zM15.4 7c1.8 0 3.1 2.3 3.1 4.9 0 1.8-.5 3-.9 4.7h-3.5c-.6-1.6-1.4-3-1.4-5.2 0-2.5.9-4.4 2.7-4.4zM14.1 18.1h3.3v1.8a1.7 1.7 0 0 1-3.3 0z"/>', true),
+    wave: S('<path d="M2.5 12h4l2-5 3.5 10 2.5-7 1.5 2h5.5"/>'),
+    gauge: S('<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/>'),
+    /* tab bar */
+    grid: S('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
+    stopwatch: S('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.8h4M18.4 6.4l1.3-1.3"/>'),
+    carrot: S('<path d="M14.6 9.4c-2.3-2.3-6.2-1.6-7.6 1.6L3.6 20.4l9.4-3.4c3.2-1.4 3.9-5.3 1.6-7.6z"/><path d="M14.6 9.4 17.8 6.2M14.6 9.4l5.2-.9M14.6 9.4l.9-5.2M9 13.6l1.8 1.8M7.3 17.2l1.4 1.4"/>'),
+    people: S('<circle cx="9" cy="8" r="3.3"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.7M18 14.6c1.6.7 2.6 2.2 3 4.4"/>'),
+    map: S('<path d="m9 4.5-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2zM9 4.5v13M15 6.5v13"/>'),
+    person: S('<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.9-4 3.8-6 7.5-6s6.6 2 7.5 6"/>'),
+    plus: S('<path d="M12 5v14M5 12h14"/>'),
+    bell: S('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4"/>'),
+    search: S('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>'),
+    barcode: S('<path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12"/>'),
+    camera: S('<path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10.5H4z"/><circle cx="12" cy="13.5" r="3.3"/>'),
+    sparkle: S('<path d="M12 3.5 13.7 9l5.3 1.7-5.3 1.8L12 18l-1.7-5.5L5 10.7 10.3 9z"/>', true),
+    comment: S('<path d="M20 11.5c0 4-3.6 7-8 7-1.2 0-2.3-.2-3.3-.6L4 19.5l1.4-3.6C4.5 14.6 4 13.1 4 11.5c0-4 3.6-7 8-7s8 3 8 7z"/>'),
+    share: S('<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v7h14v-7"/>'),
+    location: S('<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+    lock: S('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+    medal: S('<circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10 6 3.5h4.2L12 8M15.5 10 18 3.5h-4.2"/>'),
+    cube: S('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/>'),
+    scale: S('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0M12 9.5l1.4-2"/>')
+  };
+  window.mvIcons = I;
+
+  var esc = function (s) { return String(s); };
+
+  /* ======================================================================
+     Apple Watch — MyVitalityWatch/WatchScreens.swift
+     ====================================================================== */
+  var Z = { 1: '#8CC2FA', 2: '#33D499', 3: '#FFDE5C', 4: '#FCB061', 5: '#FA6B85' };
+  var W = {};
+  W.home = function () {
+    return '<div class="w-page" data-w="home">' +
+      '<div class="w-title">MyVitality</div>' +
+      '<div class="w-pill" data-tap>' + I.run + 'Start workout<span class="w-arrow">' + I.arrow + '</span></div>' +
+      '<div class="w-card"><div><div class="k">Recovery</div><div class="v">High</div></div><div class="big">78%</div></div>' +
+      '<div class="w-tiles"><div class="w-tile"><span style="color:var(--w-heart)">' + I.heart + '</span>Heart rate</div>' +
+      '<div class="w-tile"><span style="color:var(--w-calm)">' + I.drop + '</span>Water</div></div>' +
+      '</div>';
+  };
+  W.workouts = function () {
+    var row = function (ic, name, sel) {
+      return '<div class="w-row' + (sel ? ' sel" data-tap' : '"') + '>' + I[ic] + name + '<span class="play">' + I.play + '</span></div>';
+    };
+    return '<div class="w-page" data-w="workouts"><div class="w-title">Workouts</div>' +
+      row('run', 'Run', 1) + row('walk', 'Walk') + row('ride', 'Ride') + row('lift', 'Strength') + '</div>';
+  };
+  W.count = function () {
+    return '<div class="w-page" data-w="count"><div class="w-count"><b data-count>3</b><span>Run · Tap to cancel</span></div></div>';
+  };
+  W.numbers = function () {
+    return '<div class="w-page" data-w="numbers" style="--zc:' + Z[3] + '">' +
+      '<div class="w-top">' + I.run + 'Run<span class="w-zone" data-zone>Z3</span></div>' +
+      '<div class="w-label">Avg pace /km</div>' +
+      '<div class="w-head" data-pace>5:12</div>' +
+      '<div class="w-mid"><span>' + I.timer + '<b data-time>26:48</b></span><span class="hr">' + I.heart + '<b data-hr>147</b>&nbsp;BPM</span></div>' +
+      '<div class="w-div"></div>' +
+      '<div class="w-stats"><span><b data-km>5.16</b><small>KM</small></span><span><b data-kcal>368</b><small>KCAL</small></span></div>' +
+      '<div class="w-banner">KM 5 · 5:09</div>' +
+      '</div>';
+  };
+  W.hr = function () {
+    var bar = [1, 2, 3, 4, 5].map(function (z) { return '<i style="--c:' + Z[z] + '"' + (z === 3 ? ' class="on"' : '') + '></i>'; }).join('');
+    return '<div class="w-page w-hrpage" data-w="hr" style="--zc:' + Z[3] + '">' +
+      '<div class="w-label" style="margin-top:0">Heart rate</div>' +
+      '<div class="z">Zone 3</div><div style="font-size:13px;color:#cfd6d3">Steady</div>' +
+      '<div class="w-zbar">' + bar + '</div>' +
+      '<div class="w-cols"><div><b data-hr2>148</b><small>NOW</small></div><div><b>145</b><small>AVG</small></div><div><b>171</b><small>MAX</small></div></div>' +
+      '</div>';
+  };
+  W.summary = function () {
+    var r = function (k, v) { return '<div><span>' + k + '</span><b>' + v + '</b></div>'; };
+    return '<div class="w-page" data-w="summary">' +
+      '<div class="w-sum-h">' + I.check + 'Run</div>' +
+      '<div class="w-sum">' + r('Time', '27:02') + r('Distance', '5.20 km') + r('Avg heart rate', '145 bpm') + r('Active', '372 kcal') + r('Climb', '38 m') + '</div>' +
+      '<div class="w-done">Done</div></div>';
+  };
+  W.today = function () {
+    var ring = function (c, v, frac) {
+      return '<div class="w-ring" style="--c:' + c + ';--off:' + (150.8 * (1 - frac)).toFixed(1) + '"><svg viewBox="0 0 56 56"><circle class="t" cx="28" cy="28" r="24"/><circle class="p" cx="28" cy="28" r="24"/></svg><b>' + v + '</b></div>';
+    };
+    return '<div class="w-page" data-w="today">' +
+      '<div class="w-title" style="color:#fff">Today</div>' +
+      '<div class="w-rings">' + ring('#FCB061', '12', 12 / 21) + ring('#33D499', '78', .78) + ring('#C4B5FC', '86', .86) + '</div>' +
+      '<div class="w-ring-l"><span>Strain</span><span>Recovery</span><span>Sleep</span></div>' +
+      '<div class="w-detail"><div><span style="color:#C4B5FC">' + I.bed + '</span>Sleep<b>7h 12m</b></div>' +
+      '<div><span style="color:#FA6B85">' + I.heart + '</span>Resting HR<b>52 bpm</b></div>' +
+      '<div><span style="color:#54D9A6">' + I.steps + '</span>Steps<b>8,412</b></div></div>' +
+      '</div>';
+  };
+
+  function renderWatch(el) {
+    var mode = el.getAttribute('data-watch');
+    var pages = mode === 'today' ? ['today'] : ['home', 'workouts', 'count', 'numbers', 'hr', 'summary'];
+    el.innerHTML = '<div class="band top"></div><div class="band bottom"></div><div class="crown"></div><div class="side-btn"></div>' +
+      '<div class="case"><div class="glass"><div class="w-ui"><div class="w-clock">9:41</div>' +
+      pages.map(function (p) { return W[p](); }).join('') + '<div class="w-tap"></div></div></div></div>';
+    el.setAttribute('role', 'img');
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', mode === 'today' ? 'MyVitality on Apple Watch: today’s strain, recovery and sleep rings' : 'MyVitality on Apple Watch: starting a run, live pace and heart rate, then the summary');
+    var first = el.querySelector('.w-page');
+    first.classList.add('on');
+    if (mode === 'demo' && !reduce) watchDemo(el);
+  }
+
+  /* The run, start to finish (~17 s), then again */
+  function watchDemo(el) {
+    var ui = el.querySelector('.w-ui'), crown = el.querySelector('.crown'), tap = el.querySelector('.w-tap');
+    var page = function (n) { return ui.querySelector('[data-w="' + n + '"]'); };
+    var cur = page('home'), timers = [], ticking = null, crownPos = 0;
+    var show = function (n) {
+      var next = page(n);
+      if (next === cur) return;
+      cur.classList.remove('on'); cur.classList.add('out');
+      var old = cur; setTimeout(function () { old.classList.remove('out'); }, 450);
+      next.classList.add('on'); cur = next;
+    };
+    var turnCrown = function () { crownPos += 12; crown.style.backgroundPosition = '0 ' + crownPos + 'px'; };
+    var tapOn = function (sel) {
+      var t = cur.querySelector(sel); if (!t) return;
+      var r = t.getBoundingClientRect(), u = ui.getBoundingClientRect();
+      var k = u.width / 208; /* zoom: rects come back scaled */
+      tap.style.left = ((r.left - u.left + r.width * .62) / k) + 'px';
+      tap.style.top = ((r.top - u.top + r.height / 2) / k) + 'px';
+      tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
+      t.classList.add('tap'); setTimeout(function () { t.classList.remove('tap'); }, 260);
+    };
+    var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+    var live = function () {
+      var sec = 26 * 60 + 48, km = 5.16, kcal = 368, n = 0;
+      var q = function (s) { return ui.querySelectorAll(s); };
+      ticking = setInterval(function () {
+        sec += 1; n++;
+        if (n % 2 === 0) { km += .01; kcal += 1; }
+        var hr = 146 + Math.round(Math.random() * 4);
+        q('[data-time]')[0].textContent = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2);
+        q('[data-km]')[0].textContent = km.toFixed(2);
+        q('[data-kcal]')[0].textContent = kcal;
+        q('[data-hr]')[0].textContent = hr;
+        q('[data-hr2]')[0].textContent = hr;
+      }, 1000);
+    };
+    var run = function () {
+      var c = page('count').querySelector('[data-count]');
+      at(1500, function () { tapOn('[data-tap]'); });
+      at(1900, function () { show('workouts'); });
+      at(3100, function () { tapOn('[data-tap]'); });
+      at(3500, function () { c.textContent = '3'; show('count'); });
+      at(4300, function () { c.textContent = '2'; });
+      at(5100, function () { c.textContent = '1'; });
+      at(5900, function () { show('numbers'); live(); });
+      at(8600, function () { page('numbers').classList.add('banner'); });
+      at(11000, function () { page('numbers').classList.remove('banner'); });
+      at(11800, function () { turnCrown(); show('hr'); });
+      at(14600, function () { turnCrown(); clearInterval(ticking); show('summary'); });
+      at(17600, function () { show('home'); });
+      at(18600, run);
+    };
+    var playing = false;
+    var stopAll = function () { timers.forEach(clearTimeout); timers = []; clearInterval(ticking); };
+    var reset = function () {
+      stopAll();
+      [].forEach.call(ui.querySelectorAll('.w-page'), function (p) { p.classList.remove('on', 'out', 'banner'); });
+      cur = page('home'); cur.classList.add('on');
+    };
+    onScreen(el, function (vis) {
+      if (vis && !playing) { playing = true; reset(); run(); }
+      else if (!vis && playing) { playing = false; reset(); }
+    });
+  }
+
+  /* ── Helpers ── */
+  function onScreen(el, cb) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting); }); }, { threshold: .25 }).observe(el);
+  }
+  window.mvOnScreen = onScreen;
+
+
+  /* ======================================================================
+     Page behaviour around the devices
+     ====================================================================== */
+
+  /* The tour: the step crossing the reading line picks the phone's screen;
+   * how far you are through a step scrolls the screen's content (and, for a
+   * step with two screens, switches to the second one past 45 %). */
+  function initTour() {
+    var tour = d.querySelector('.tour');
+    if (!tour) return;
+    var phone = tour.querySelector('.iphone'), count = tour.querySelector('.tour-count b'), stage = tour.querySelector('.tour-stage');
+    var steps = [].slice.call(tour.querySelectorAll('.tour-step'));
+    if (!phone || !phone.mv || !steps.length) return;
+    var narrow = window.matchMedia('(max-width: 900px)');
+    var active = -1, curKey = null, queued = false;
+    tour.classList.add('live');
+    /* The active step is the one whose text sits closest to the reading
+     * line (screen centre; lower on phones, below the sticky phone) */
+    var update = function () {
+      queued = false;
+      var vh = window.innerHeight, idx = 0, best = Infinity;
+      /* phones: the middle of the space left under the sticky phone */
+      var line = narrow.matches ? (stage.getBoundingClientRect().bottom + vh) / 2 : vh * .5;
+      var mids = steps.map(function (st) {
+        var a = st.firstElementChild.getBoundingClientRect(), b = st.lastElementChild.getBoundingClientRect();
+        return (a.top + b.bottom) / 2;
+      });
+      mids.forEach(function (m, i) { var dd = Math.abs(m - line); if (dd < best) { best = dd; idx = i; } });
+      var r = steps[idx].getBoundingClientRect();
+      /* 0 when the text is a half-step below the line, 1 a half-step above */
+      var p = Math.max(0, Math.min(1, .5 + (line - mids[idx]) / Math.max(1, r.height)));
+      if (idx !== active) {
+        steps.forEach(function (s, n) { s.classList.toggle('on', n === idx); });
+        if (count) count.textContent = ('0' + (idx + 1)).slice(-2);
+        active = idx;
+      }
+      var keys = steps[idx].getAttribute('data-screen').split(','), k = keys[0], sub = p;
+      if (keys.length > 1) { var cut = .45; k = p < cut ? keys[0] : keys[1]; sub = p < cut ? p / cut : (p - cut) / (1 - cut); }
+      if (k !== curKey) { phone.mv.show(k); curKey = k; }
+      if (!reduce) phone.mv.scrollTo(sub * 1.15);
+    };
+    var ask = function () { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+  }
+
+  /* The header goes dark while it sits over a black band */
+  function initNavTone() {
+    var nav = d.querySelector('.site-nav'), stages = [].slice.call(d.querySelectorAll('.stage'));
+    if (!nav || !stages.length) return;
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var h = nav.offsetHeight, over = stages.some(function (st) { var r = st.getBoundingClientRect(); return r.top <= h * .5 && r.bottom > h * .5; });
+      nav.classList.toggle('over-dark', over);
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  /* Hero devices lean toward the cursor (desktop) */
+  function initLean() {
+    var box = d.querySelector('.hero2-devices'), hero = d.querySelector('.hero2');
+    if (!box || reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var raf = 0, mx = 0, my = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; box.style.setProperty('--mx', mx.toFixed(3)); box.style.setProperty('--my', my.toFixed(3)); });
+    });
+    hero.addEventListener('pointerleave', function () { box.style.setProperty('--mx', 0); box.style.setProperty('--my', 0); });
+  }
+
+  function initIcons() {
+    [].forEach.call(d.querySelectorAll('[data-ic]'), function (el) { if (!el.firstChild) el.innerHTML = I[el.getAttribute('data-ic')] || ''; });
+  }
+
+  d.addEventListener('mv:phones', function () { initTour(); }, { once: true });
+
+  /* ── Boot ── */
+  function init() {
+    [].forEach.call(d.querySelectorAll('[data-watch]'), renderWatch);
+    initIcons(); initNavTone(); initLean();
+    window.mvUIReady = true;
+    if (window.mvPhones) window.mvPhones.init(); /* else screens.js runs it when it arrives */
+  }
+  window.mvUI = { I: I, onScreen: onScreen, reduce: reduce };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
+})();
