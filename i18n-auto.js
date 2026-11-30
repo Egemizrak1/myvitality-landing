@@ -34,22 +34,24 @@ const DEEPL_LANG = {
 // Leaf text elements worth translating — kept byte-for-byte in sync with the
 // SEL list in i18n.js so the keys we extract match the keys it looks up.
 const SEL = [
-  '.nav-links > a', '.eyebrow', '.section-title', '.section-sub', '.lede',
-  '.home-hero h1', '.page-hero h1', '.hero-meta span', '.crumbs span',
-  '.btn-primary', '.waitlist-note', '.waitlist-msg',
-  '.problem-card .x', '.problem-card p',
-  '.feat-title', '.feat-desc', '.more',
-  '.devices-strip-label', '.device-badge-note',
-  '.feature-list li', '.step-title', '.step-desc',
-  '.why-cell h3', '.why-cell p',
-  '.compare th', '.compare td', '.compare caption', '.compare-links', '.beta-note',
-  '.trust-cell h3', '.trust-cell p', '.fc-val',
-  '.faq summary', '.faq p', '.price-name', '.price-amount small',
-  '.cta h2', '.cta p', '.ring-cap', '.ring-cap-sub',
-  '.article-cta h2', '.article-cta p', '.article-meta',
-  '.prose p', '.prose h2', '.prose h3', '.prose li', '.prose blockquote',
-  '.post-card h3', '.post-card p', '.post-card .tag',
-  '.footer-about', '.footer-col h3', '.footer-col a', '.footer-bottom span'
+    '.nav-links > a', '.eyebrow', '.section-title', '.section-sub', '.lede',
+    '.home-hero h1', '.page-hero h1', '.hero-meta span', '.crumbs span',
+    '.btn-primary', '.waitlist-note', '.waitlist-msg',
+    '.problem-card .x', '.problem-card p',
+    '.feat-title', '.feat-desc', '.more', '.mc-t', '.mc-d', '.ticker-item',
+    '.hero2 h1', '.mono-label', '.membership-sub', '.membership-list li', '.membership-price small',
+    '.waitlist-or span', '.btn-secondary', '.crumbs a', '.mobile-menu-inner a',
+    '.devices-strip-label', '.device-badge-note',
+    '.feature-list li', '.step-title', '.step-desc',
+    '.why-cell h3', '.why-cell p',
+    '.compare th', '.compare td', '.compare caption', '.compare-links', '.beta-note',
+    '.trust-cell h3', '.trust-cell p', '.fc-val',
+    '.faq summary', '.faq p', '.price-name', '.price-amount small',
+    '.cta h2', '.cta p', '.ring-cap', '.ring-cap-sub',
+    '.article-cta h2', '.article-cta p', '.article-meta',
+    '.prose p', '.prose h2', '.prose h3', '.prose li', '.prose blockquote',
+    '.post-card h3', '.post-card p', '.post-card .tag',
+    '.footer-about', '.footer-col h3', '.footer-col a', '.footer-bottom span'
 ].join(',');
 
 const norm = (s) => (s || '').replace(/\s+/g, ' ').trim();

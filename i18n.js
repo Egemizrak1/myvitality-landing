@@ -25,6 +25,8 @@
     '.btn-primary', '.waitlist-note', '.waitlist-msg',
     '.problem-card .x', '.problem-card p',
     '.feat-title', '.feat-desc', '.more', '.mc-t', '.mc-d', '.ticker-item',
+    '.hero2 h1', '.mono-label', '.membership-sub', '.membership-list li', '.membership-price small',
+    '.waitlist-or span', '.btn-secondary', '.crumbs a', '.mobile-menu-inner a',
     '.devices-strip-label', '.device-badge-note',
     '.feature-list li', '.step-title', '.step-desc',
     '.why-cell h3', '.why-cell p',
