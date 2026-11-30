@@ -123,14 +123,13 @@
   }
 }
 
-/* ── Page transitions — cross-document View Transitions ──
-   An iOS-style sheet, as in the app: the page being left sinks back into
-   a black stage (scales down, dims, corners round) while the new page
-   slides up over it from the bottom. The header holds still: its own
-   group, swapped without a fade. A home section's phone that is also on
-   the page it links to morphs into it: app.js names the one being left
-   (only when on screen), [data-shot-dest] names the one arriving; a phone
-   without a partner leaves and arrives with its page. Browsers without
+/* ── Page transitions ──
+   Cross-document View Transitions, same-origin. vt.js (blocking, in
+   <head>) sets html[data-vt] to the way the page moves: forward / back
+   along the menu's order (push and pop, as in the app), home (zoom back in)
+   or nothing (the new page rises over the old one). It also names the
+   hero phone and watch so they fly to the next page. The header holds
+   still: its own group, swapped without a fade. Browsers without
    cross-document transitions get .no-vt (inline script in <head>) and a
    short fade-in of <main>; with no JS, nothing is ever hidden. Reduced
    motion: none of it. */
@@ -143,15 +142,24 @@ nav.site-nav { view-transition-name: site-header; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
 
-::view-transition { background: var(--card-dark); }
+::view-transition { background: #050505; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+/* Default (first load, reload, unknown): the new page rises over the old,
+   which sinks back into the dark */
 ::view-transition-old(root) { animation: pageBack .9s var(--ease-page) both; }
 ::view-transition-new(root) { animation: pageUp .9s var(--ease-page) both; }
-/* Separate rules: a selector the browser lacks must not drop the root's.
-   A lone phone arriving rides up with its page (100vh = the page's 100%);
-   one leaving fades before the new page covers it (groups paint on top). */
-::view-transition-old(*.shot):only-child { animation: shotOut .35s ease-out both; }
-::view-transition-new(*.shot):only-child { animation: shotUp .9s var(--ease-page) both; }
+/* Further along the menu: the new page pushes in from the right, the old
+   one slides a third of the way left, shrinks and dims behind it (as a
+   pushed screen in the app) */
+:root[data-vt="forward"]::view-transition-old(root) { animation: pushOld .8s cubic-bezier(.32,.72,0,1) both; }
+:root[data-vt="forward"]::view-transition-new(root) { animation: pushNew .8s cubic-bezier(.32,.72,0,1) both; }
+/* Back along the menu: the old page is popped off to the right, on top,
+   and the new one comes forward from behind it */
+:root[data-vt="back"]::view-transition-old(root) { animation: popOld .75s cubic-bezier(.32,.72,0,1) both; z-index: 2; }
+:root[data-vt="back"]::view-transition-new(root) { animation: popNew .75s cubic-bezier(.32,.72,0,1) both; z-index: 1; }
+/* Home: the page falls away and home zooms in out of a blur */
+:root[data-vt="home"]::view-transition-old(root) { animation: homeOld .85s var(--ease-page) both; }
+:root[data-vt="home"]::view-transition-new(root) { animation: homeNew .95s cubic-bezier(.22,1,.36,1) .1s both; }
 @keyframes pageBack {
   from { clip-path: inset(0 round 0); }
   to { transform: scale(.88); opacity: .45; clip-path: inset(0 round 32px); }
@@ -160,19 +168,35 @@ nav.site-nav { view-transition-name: site-header; }
   from { transform: translateY(100%); clip-path: inset(0 round 32px 32px 0 0); }
   to { transform: none; clip-path: inset(0 round 0); }
 }
-@keyframes shotUp { from { transform: translateY(100vh); } }
-@keyframes shotOut { to { opacity: 0; transform: scale(.88); } }
+@keyframes pushOld { to { transform: translateX(-32%) scale(.9); filter: brightness(.45) blur(4px); clip-path: inset(0 round 36px); } }
+@keyframes pushNew {
+  from { transform: translateX(100%); clip-path: inset(0 round 36px); filter: brightness(1.15); }
+  to { transform: none; clip-path: inset(0 round 0); filter: none; }
+}
+@keyframes popOld {
+  from { clip-path: inset(0 round 0); }
+  to { transform: translateX(100%) rotate(2deg); clip-path: inset(0 round 36px); }
+}
+@keyframes popNew { from { transform: translateX(-32%) scale(.9); filter: brightness(.45) blur(4px); clip-path: inset(0 round 36px); } }
+@keyframes homeOld { to { transform: scale(.8) translateY(6%); opacity: 0; filter: blur(8px); clip-path: inset(0 round 44px); } }
+@keyframes homeNew { from { transform: scale(1.12); opacity: 0; filter: blur(14px); } }
 @keyframes mainIn { from { opacity: 0; } }
 
-[data-shot], [data-shot-dest] { view-transition-class: shot; }
-/* Two-column layouts only: stacked (≤900px) the arriving phone sits a
-   screen below the fold, so the morph would fly it out of view. Same
-   breakpoint as app.js. */
-@media (min-width: 901px) {
-  [data-shot-dest="recovery"] { view-transition-name: shot-recovery; }
-  [data-shot-dest="community"] { view-transition-name: shot-community; }
-}
-::view-transition-group(*.shot) { animation-duration: .9s; animation-timing-function: var(--ease-page); }
+/* The hero phone and watch fly between pages (vt.js names them when both
+   pages show them). In flight they lift towards you and come back down. */
+::view-transition-group(hero-phone), ::view-transition-group(hero-watch) { animation-duration: .95s; animation-timing-function: cubic-bezier(.32,.72,0,1); z-index: 3; }
+::view-transition-group(hero-watch) { animation-delay: .05s; }
+::view-transition-image-pair(hero-phone), ::view-transition-image-pair(hero-watch) { animation: devLift .95s cubic-bezier(.32,.72,0,1) both; }
+::view-transition-old(hero-phone), ::view-transition-old(hero-watch) { animation: devFadeOut .45s ease both; }
+::view-transition-new(hero-phone), ::view-transition-new(hero-watch) { animation: devFadeIn .5s ease .25s both; }
+/* A device only one page has rides with its page instead */
+::view-transition-old(hero-phone):only-child, ::view-transition-old(hero-watch):only-child { animation: devAway .5s ease both; }
+::view-transition-new(hero-phone):only-child, ::view-transition-new(hero-watch):only-child { animation: devArrive .9s cubic-bezier(.22,1,.36,1) .2s both; }
+@keyframes devLift { 45% { transform: scale(1.08) translateY(-3%); filter: drop-shadow(0 50px 60px rgba(0,0,0,.55)); } }
+@keyframes devFadeOut { to { opacity: 0; } }
+@keyframes devFadeIn { from { opacity: 0; } }
+@keyframes devAway { to { opacity: 0; transform: translateY(12%) scale(.9); } }
+@keyframes devArrive { from { opacity: 0; transform: translateY(18%) scale(.88) rotate(-4deg); } }
 
 /* ── Scroll motion (motion.js) ──
    A waiting heading is split into lines, each a mask its text rises out

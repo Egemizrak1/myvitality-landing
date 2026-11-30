@@ -68,29 +68,7 @@
     else if (consent === null) ready(consentBar);
   }
 
-  /* ── Page transitions: shared phone ──
-   * Navigation itself is untouched (cross-document View Transitions in
-   * styles.css). A home section's phone that is also on the page it links
-   * to ([data-shot] → [data-shot-dest]) morphs into it. It is named only on
-   * the way out and only while on screen, so a phone scrolled out of view
-   * never flies in from off-screen. */
-  var SHOT_DEST = { '/recovery-tracker/': 'recovery', '/community/': 'community' };
-  var clearShots = function () {
-    d.querySelectorAll('[data-shot]').forEach(function (el) { el.style.viewTransitionName = ''; });
-  };
-  window.addEventListener('pageswap', function (e) {
-    clearShots();
-    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
-    var key;
-    try { key = SHOT_DEST[new URL(e.activation.entry.url).pathname]; } catch (err) { return; }
-    var el = key && d.querySelector('[data-shot="' + key + '"]');
-    /* two-column layouts only, as [data-shot-dest] in styles.css */
-    if (!el || !window.matchMedia('(min-width: 901px)').matches) return;
-    var r = el.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < window.innerHeight) el.style.viewTransitionName = 'shot-' + key;
-  });
-  /* back/forward cache: never come back with a phone still named */
-  window.addEventListener('pageshow', function (e) { if (e.persisted) clearShots(); });
+  /* Page transitions: vt.js (loaded in <head>) and styles.css */
 
   function ready(fn) {
     if (d.readyState !== 'loading') fn();

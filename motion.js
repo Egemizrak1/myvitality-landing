@@ -226,12 +226,55 @@
     });
   }
 
-  /* Inner pages: each split's phone drifts against the scroll, a little turned */
-  gsap.utils.toArray('.split-dev .iphone').forEach(function (ph) {
-    var sec = ph.closest('.fsplit'), flip = sec.classList.contains('flip');
-    gsap.fromTo(ph, { y: 80, rotateY: flip ? 10 : -10 }, { y: -80, rotateY: 0, ease: 'none',
+  /* ── Dark bands open up: they arrive as a rounded card inset from the
+   * edges and widen to the full page as they reach the middle ── */
+  all('.stage:not(.hero2)').forEach(function (band) {
+    gsap.fromTo(band, { clipPath: 'inset(0% 5% 0% 5% round 44px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+      scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 30%', scrub: .6 }
+    });
+  });
+
+  /* ── Inner pages: phone + copy sections ── */
+  all('.fsplit').forEach(function (sec) {
+    var flip = sec.classList.contains('flip'), dev = sec.querySelector('.split-dev');
+    var ph = dev && dev.querySelector('.iphone'), lis = all('.feature-list li', sec);
+    if (!dev) return;
+    var waiting = below(sec);
+    /* the device arrives from below, tilted back, and stands up */
+    if (waiting) {
+      gsap.set(dev, { y: 140, scale: .84, rotateX: 22, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 100%' });
+      gsap.set(lis, { opacity: 0, x: flip ? 24 : -24 });
+      ScrollTrigger.create({
+        trigger: sec, start: 'clamp(top 78%)', once: true,
+        onEnter: function () {
+          gsap.to(dev, { y: 0, scale: 1, rotateX: 0, opacity: 1, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' });
+          gsap.to(lis, { opacity: 1, x: 0, duration: .8, ease: 'power3.out', stagger: .09, delay: .45, clearProps: 'opacity,transform' });
+        }
+      });
+    }
+    /* then the phone drifts against the scroll, turning to face you */
+    if (ph) gsap.fromTo(ph, { y: 70, rotateY: flip ? 14 : -14 }, { y: -70, rotateY: flip ? -4 : 4, ease: 'none',
       scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: .8 } });
   });
+
+  /* ── Cards tip forward into place, a few at a time ── */
+  all('.mc-grid').forEach(function (g) { g.removeAttribute('data-reveal'); });
+  var cards = all('.mc-grid .more-card').filter(below);
+  if (cards.length) {
+    gsap.set(cards, { opacity: 0, y: 70, rotateX: -28, transformPerspective: 900, transformOrigin: '50% 0%' });
+    ScrollTrigger.batch(cards, {
+      start: 'top 92%', once: true,
+      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, rotateX: 0, duration: 1, ease: 'expo.out', stagger: .08, clearProps: 'opacity,transform' }); }
+    });
+  }
+
+  /* ── The closing call grows into place as it rises ── */
+  all('.cta h2').forEach(function (h) {
+    gsap.fromTo(h, { scale: .82 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'top 45%', scrub: .6 } });
+  });
+
+  /* ── Watches on inner pages turn in ── */
   gsap.utils.toArray('.split-dev .watch').forEach(function (w) {
     gsap.from(w, { y: 60, rotateY: 30, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: w, start: 'top 85%', once: true } });
   });
