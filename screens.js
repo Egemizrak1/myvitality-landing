@@ -17,9 +17,10 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Which tab each view belongs to (lens position); covers hide the bar */
-  var TAB = { home: 0, activity: 1, plan: 1, nutrition: 2, social: 3, badges: 3, health: 4, maps: 5, profile: 6 };
+  var TAB = { home: 0, activity: 1, plan: 1, nutrition: 2, social: 3, badges: 3, chat: 3, health: 4, sleep: 4, recovery: 4, strain: 4, maps: 5, profile: 6 };
   var COVER = { record: 1, fly: 1, story: 1, add: 1 };
-  var PUSH = { badges: 1 };
+  var PUSH = { badges: 1, sleep: 1, recovery: 1, strain: 1, chat: 1 };
+  var NOBAR = { add: 1, chat: 1 };
   var DARK = { record: 1, fly: 1 };
 
   /* ── Shared bits ── */
@@ -301,6 +302,67 @@
       '</div>';
   };
 
+  /* Sleep — HealthSleepView.swift: score, stages, breakdown, tonight's need */
+  V.sleep = function () {
+    var ST = [['Awake', '#F2B54B', '18m'], ['REM', '#7DD3FC', '1h 42m'], ['Core', '#60A5FA', '3h 58m'], ['Deep', '#A78BFA', '1h 44m']];
+    var segs = [[2,0,18],[3,18,62],[2,62,110],[1,110,128],[2,128,170],[3,170,212],[2,212,250],[0,250,256],[1,256,288],[2,288,330],[3,330,348],[2,348,380],[1,380,412],[0,412,418],[2,418,436],[1,436,456],[0,456,462]];
+    var W = 330, hyp = '<svg class="sl-hyp" viewBox="0 0 ' + W + ' 112">' + [0, 1, 2, 3].map(function (r) { return '<line x1="0" x2="' + W + '" y1="' + (r * 28 + 14) + '" y2="' + (r * 28 + 14) + '"/>'; }).join('') +
+      segs.map(function (s, k) { return '<rect style="--k:' + k + '" x="' + (s[1] / 462 * W).toFixed(1) + '" y="' + (s[0] * 28 + 5) + '" width="' + ((s[2] - s[1]) / 462 * W).toFixed(1) + '" height="18" rx="4" fill="' + ST[s[0]][1] + '"/>'; }).join('') + '</svg>';
+    var part = function (nm, v) { return '<div class="sl-part"><span>' + nm + '</span><b>' + v + '/100</b><div class="h-bar"><i style="--w:' + v + '%;--bc:#A78BFA"></i></div></div>'; };
+    var kv = function (k, v) { return '<div class="sl-kv"><span>' + k + '</span><b>' + v + '</b></div>'; };
+    return '<div class="a-scroll"><div class="nav-bar"><span>' + I('back') + '</span>Sleep<span></span></div>' +
+      '<div class="a-card a-hero he-sleep"><div class="a-sp"><span class="a-h">' + I('bed') + 'Sleep</span><div class="v">7h 24m</div><div class="a-sm">Sat, Nov 29 · Good</div></div>' + ring(84, 6, '#C4B5FD', .82, '<b style="font-size:26px;font-weight:600;color:#fff">' + num(82) + '</b>', 'rgba(255,255,255,.18)') + '</div>' +
+      '<div class="sl-times"><div class="a-card"><span class="a-cap">Bedtime</span><b>23:06</b></div><div class="a-card"><span class="a-cap">Woke up</span><b>6:48</b></div></div>' +
+      '<div class="a-card"><div class="a-h">Sleep stages</div>' + hyp + '<div class="sl-legend">' + ST.map(function (s) { return '<div><i style="background:' + s[1] + '"></i>' + s[0] + '<b>' + s[2] + '</b></div>'; }).join('') + '</div></div>' +
+      '<div class="a-card"><div class="a-h">Score breakdown</div><div class="a-sm">Sleep need: 8h 05m</div>' +
+        part('Sleep duration', 88) + part('Efficiency', 94) + part('Deep sleep', 81) + part('REM sleep', 85) + part('Consistency', 72) + part('Restfulness', 76) + '</div>' +
+      '<div class="a-card"><div class="a-h">Tonight’s sleep need</div><div class="a-t2" style="margin:6px 0 8px">8h 05m</div>' + kv('Baseline', '7h 30m') + kv('Training', '20m') + kv('Recent shortfall', '15m') + '</div>' +
+      '</div>';
+  };
+
+  var days14 = function (vals, color) {
+    return '<div class="rc-bars">' + vals.map(function (v, k) { return '<i style="--h:' + v + '%;--k:' + k + ';--bc:' + color + '"></i>'; }).join('') + '</div>';
+  };
+
+  /* Recovery — RecoveryHealthView.swift: today's score and the last 14 days */
+  V.recovery = function () {
+    return '<div class="a-scroll"><div class="nav-bar"><span>' + I('back') + '</span>Recovery<span></span></div>' +
+      '<div class="a-card rc-top">' + ring(172, 14, 'var(--a-accent)', .78, '<b class="rc-v">' + num(78) + '</b><span class="a-cap">of 100</span>') +
+        '<div class="he-st" style="justify-content:center;margin-top:12px">' + I('check') + 'Good</div><div class="a-sm" style="text-align:center;margin-top:4px">From last night’s sleep, HRV and resting heart rate</div></div>' +
+      '<div class="a-card"><div class="a-row"><span class="a-h a-sp">Last 14 days</span><span class="a-sm">Average 71</span></div>' +
+        days14([62, 70, 58, 81, 76, 66, 49, 72, 85, 74, 63, 69, 80, 78], 'var(--a-accent)') + '</div>' +
+      '<div class="he-vitals">' +
+        '<div class="a-card he-vt"><div class="tp"><span style="color:var(--a-accent)">' + I('wave') + '</span></div><b>Heart rate variability</b><div class="a-metric">61<span class="a-unit">ms</span></div><div class="he-st">' + I('check') + 'In range</div><div class="a-cap">Usual 52–68 ms</div></div>' +
+        '<div class="a-card he-vt"><div class="tp"><span style="color:var(--a-liked)">' + I('heart') + '</span></div><b>Resting heart rate</b><div class="a-metric">52<span class="a-unit">bpm</span></div><div class="he-st">' + I('check') + 'In range</div><div class="a-cap">Usual 50–56 bpm</div></div>' +
+      '</div></div>';
+  };
+
+  /* Strain — Strain.swift: 0–21, how far to push today, the last 14 days */
+  V.strain = function () {
+    var wk = function (ic, c, nm, sub, pc) { return '<div class="ac-row"><span class="a-tile" style="color:' + c + '">' + I(ic) + '</span><div class="a-sp"><b>' + nm + '</b><span class="a-cap">' + sub + '</span></div><span class="a-sm">' + pc + '% of the load</span></div>'; };
+    return '<div class="a-scroll"><div class="nav-bar"><span>' + I('back') + '</span>Strain<span></span></div>' +
+      '<div class="a-card"><span class="a-h" style="color:var(--a-training)">' + I('flame') + '<span style="color:var(--a-text)">Strain</span></span><div class="st-v">' + num(12.4, 1) + '</div>' +
+        '<div class="st-scale"><i class="rg" style="left:' + (14 / 21 * 100).toFixed(1) + '%;width:' + (4 / 21 * 100).toFixed(1) + '%"></i><i class="mk" style="--x:' + (12.4 / 21 * 100).toFixed(1) + '%"></i></div>' +
+        '<div class="st-ends"><span>0</span><span>21</span></div></div>' +
+      '<div class="a-card"><div class="a-h">How far to push today</div><div class="a-t2" style="margin:6px 0 2px">14–18</div><div class="a-sm">Recovery is 78 (good).</div></div>' +
+      '<div class="a-card"><div class="a-row"><span class="a-h a-sp">Last 14 days</span><span class="a-sm">7-day average 10.8</span></div>' +
+        days14([40, 62, 0, 55, 71, 30, 0, 48, 66, 58, 0, 74, 52, 59], 'var(--a-training)') + '<div class="a-cap" style="margin-top:8px">Tap a day to see its workouts.</div></div>' +
+      '<div class="a-card" style="padding:4px 16px">' + wk('run', 'var(--a-training)', 'Morning Tempo', 'Running · 28:03', 62) + wk('lift', 'var(--a-sleep)', 'Pull day', 'Strength · 52:10', 38) + '</div>' +
+      '</div>';
+  };
+
+  /* Messages — MessagesViews.swift: a conversation with someone who follows you */
+  V.chat = function () {
+    var b = function (mine, t, k) { return '<div class="ch-b' + (mine ? ' me' : '') + '" style="--k:' + k + '">' + t + '</div>'; };
+    return '<div class="ch"><div class="nav-bar ch-top"><span>' + I('back') + '</span><span class="ch-who"><span class="a-ava">JO</span>jonas</span><span>•••</span></div>' +
+      '<div class="ch-list"><div class="ch-day">Today</div>' +
+        b(0, 'Saw your tempo run. 5:21 a km?', 0) + b(1, 'Negative splits too. Legs felt great', 1) +
+        b(0, 'Sunday loop again? 8am at the gate', 2) + b(1, 'I’m in. Bringing Sara', 3) +
+        '<div class="ch-typing" data-typing><i></i><i></i><i></i></div>' +
+        '<div class="ch-b ch-new" data-new>See you there</div></div>' +
+      '<div class="ch-bar"><span class="ch-in">Message</span><span class="ch-send">' + I('arrow') + '</span></div></div>';
+  };
+
   /* Maps — MapsView.swift */
   V.maps = function () {
     var pins = [[70, 90], [330, 70], [250, 380], [60, 330], [360, 250]];
@@ -404,6 +466,13 @@
     return function () { ts.forEach(clearTimeout); var p = v.querySelector('[data-pick]'); p.classList.remove('ok'); p.innerHTML = I('plus'); el.textContent = txt; };
   };
 
+  LIVE.chat = function (v) {
+    var ty = v.querySelector('[data-typing]'), nw = v.querySelector('[data-new]'), ts = [];
+    ts.push(setTimeout(function () { ty.classList.add('on'); }, 1400));
+    ts.push(setTimeout(function () { ty.classList.remove('on'); nw.classList.add('on'); }, 3200));
+    return function () { ts.forEach(clearTimeout); ty.classList.remove('on'); nw.classList.remove('on'); };
+  };
+
   /* Numbers count up when a view arrives (1 s, as the app's) */
   function countUp(v) {
     [].forEach.call(v.querySelectorAll('[data-n]'), function (el) {
@@ -431,7 +500,7 @@
     return '<span class="a-tab"><span class="o">' + o + '</span><span class="f">' + f + '</span></span>';
   }).join('') + '<span class="a-tab"><span class="ava">MC</span></span></div>';
 
-  var CLS = { record: 'rec', fly: 'fly', story: 'story-v', add: 'sheet-v', social: 'so-v' };
+  var CLS = { record: 'rec', fly: 'fly', story: 'story-v', add: 'sheet-v', social: 'so-v', chat: 'ch-v' };
 
   function renderPhone(el) {
     var keys = el.getAttribute('data-phone').split(',');
@@ -489,10 +558,12 @@
       cur = k;
       setTab(COVER[k] ? null : k);
       if (COVER[k] && k !== 'add') bar.classList.add('hide');
-      if (k === 'add') bar.classList.add('hide');
+      if (NOBAR[k]) bar.classList.add('hide');
       screen.classList.toggle('dark-top', !!DARK[k]);
-      if (!reduce) { countUp(next); if (LIVE[k]) stopLive = LIVE[k](next); }
+      if (!reduce && !opts.quiet) { countUp(next); if (LIVE[k]) stopLive = LIVE[k](next); }
     }
+    function replay() { var v = view(cur); stop(); if (!reduce && v) { countUp(v); if (LIVE[cur]) stopLive = LIVE[cur](v); } }
+    function stop() { if (stopLive) { stopLive(); stopLive = null; } }
     function resetScroll(v) { var s = scrollEl(v); if (s) { s.style.transition = 'none'; s.style.transform = ''; } }
     /* Scroll the current view's content: 0 = top, 1 = as far as it goes */
     function scrollTo(frac, smooth) {
@@ -502,9 +573,11 @@
       s.style.transition = smooth ? 'transform 2.8s cubic-bezier(.45,0,.25,1)' : 'none';
       s.style.transform = 'translateY(' + (-max * Math.max(0, Math.min(1, frac))).toFixed(1) + 'px)';
     }
-    el.mv = { show: show, scrollTo: scrollTo, keys: keys, current: function () { return cur; } };
-    show(el.getAttribute('data-start') || keys[0], { instant: true });
-    if (el.getAttribute('data-play') === 'tour' && !reduce) autoTour(el);
+    el.mv = { show: show, scrollTo: scrollTo, replay: replay, stop: stop, keys: keys, current: function () { return cur; } };
+    var play = el.getAttribute('data-play');
+    show(el.getAttribute('data-start') || keys[0], { instant: true, quiet: play === 'seen' });
+    if (play === 'tour' && !reduce) autoTour(el);
+    if (play === 'seen' && !reduce) whenSeen(el);
   }
 
   /* Hero: a walk through the tabs, each one browsed a little */
@@ -519,6 +592,25 @@
     window.mvOnScreen(el, function (vis) {
       if (vis && !playing) { playing = true; t = setTimeout(step, 2600); }
       else if (!vis && playing) { playing = false; clearTimeout(t); clearTimeout(s); }
+    });
+  }
+
+
+  /* Inner pages: a phone plays only while it is on screen. One screen replays
+   * its moment and browses down a little; several screens take turns. */
+  function whenSeen(el) {
+    var keys = el.mv.keys, i = 0, t = [], on = false, hold = +(el.getAttribute('data-hold') || 5600);
+    var peek = el.hasAttribute('data-peek') ? +el.getAttribute('data-peek') : 0;
+    var clear = function () { t.forEach(clearTimeout); t = []; };
+    var cycle = function () {
+      var k = keys[i]; i = (i + 1) % keys.length;
+      if (k === el.mv.current()) el.mv.replay(); else el.mv.show(k);
+      if (peek) { t.push(setTimeout(function () { el.mv.scrollTo(peek, true); }, 1300)); t.push(setTimeout(function () { el.mv.scrollTo(0, true); }, hold - 1500)); }
+      if (keys.length > 1 || el.hasAttribute('data-loop')) t.push(setTimeout(cycle, hold));
+    };
+    window.mvOnScreen(el, function (vis) {
+      if (vis && !on) { on = true; if (keys.length > 1) i = 0; cycle(); }
+      else if (!vis && on) { on = false; clear(); el.mv.stop(); }
     });
   }
 

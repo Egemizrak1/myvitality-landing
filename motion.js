@@ -225,4 +225,14 @@
       scrollTrigger: { trigger: more, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: .8, invalidateOnRefresh: true }
     });
   }
+
+  /* Inner pages: each split's phone drifts against the scroll, a little turned */
+  gsap.utils.toArray('.split-dev .iphone').forEach(function (ph) {
+    var sec = ph.closest('.fsplit'), flip = sec.classList.contains('flip');
+    gsap.fromTo(ph, { y: 80, rotateY: flip ? 10 : -10 }, { y: -80, rotateY: 0, ease: 'none',
+      scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: .8 } });
+  });
+  gsap.utils.toArray('.split-dev .watch').forEach(function (w) {
+    gsap.from(w, { y: 60, rotateY: 30, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: w, start: 'top 85%', once: true } });
+  });
 })();

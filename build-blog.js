@@ -33,7 +33,7 @@ function nav(active) {
       ${item('/community/', 'Community')}
       ${item('/pricing/', 'Pricing')}
       ${item('/blog/', 'Blog')}
-      <a href="/#download" class="nav-cta">Get the app</a>
+      <a href="/#download" class="nav-cta">Join the beta</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <select id="langSelect" class="lang-select" aria-label="Choose language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ar">العربية</option></select>
@@ -64,7 +64,8 @@ function head({ title, description, url, schema = '' }) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">

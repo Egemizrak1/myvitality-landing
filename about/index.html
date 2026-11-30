@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
   <title>About MyVitality — The Story Behind the All-in-One App</title>
-  <meta name="description" content="MyVitality is an independent fitness app built to replace five disconnected tools with one. Learn our mission, our approach to your data and how to reach us.">
+  <meta name="description" content="MyVitality is an independent fitness app for iPhone and Apple Watch, built to replace several disconnected apps with one. Our mission, our approach to your data and how to reach us.">
   <link rel="canonical" href="https://myvitality.fit/about/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=4">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myvitality.fit/about/">
   <meta property="og:title" content="About MyVitality — The Story Behind the All-in-One App">
-  <meta property="og:description" content="An independent fitness app built to replace five disconnected tools with one.">
+  <meta property="og:description" content="An independent fitness app for iPhone and Apple Watch.">
   <meta property="og:image" content="https://myvitality.fit/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,6 +25,7 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ui.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -45,7 +48,7 @@
       <a href="/community/">Community</a>
       <a href="/pricing/">Pricing</a>
       <a href="/blog/">Blog</a>
-      <a href="/#download" class="nav-cta">Get the app</a>
+      <a href="/#download" class="nav-cta">Join the beta</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <select id="langSelect" class="lang-select" aria-label="Choose language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ar">العربية</option></select>
@@ -54,39 +57,57 @@
 
 <main id="main">
 
-<header class="page-hero">
-  <div class="container">
-    <div class="crumbs"><a href="/">Home</a> / <span>About</span></div>
-    <span class="eyebrow">About</span>
-    <h1>One app, instead of five</h1>
-    <p class="lede">MyVitality is an independent fitness app built around a simple frustration: your training, recovery, sleep and nutrition all affect each other, but they live in apps that never talk.</p>
+<header class="stage hero2 sub">
+  <div class="hero2-glow" aria-hidden="true"></div>
+  <div class="container hero2-grid">
+    <div class="hero2-copy">
+      <div class="crumbs"><a href="/">Home</a> / <span>About</span></div>
+      <span class="eyebrow">About</span>
+      <h1>One app, <span class="grad">instead of five.</span></h1>
+      <p class="lede">MyVitality is an independent fitness app for iPhone and Apple Watch, built around a simple frustration: training, recovery, sleep and food all affect each other, but they live in apps that never talk.</p>
+      
+    </div>
+    <div class="hero2-devices" aria-hidden="false">
+      <div class="iphone" data-phone="home" data-play="seen" aria-label="The Home tab"></div>
+      <div class="watch" data-watch="today"></div>
+    </div>
   </div>
 </header>
 
-<section>
-  <div class="prose">
-    <h2>Our mission</h2>
-    <p>We want to make understanding your body simple. Not more dashboards and more numbers — fewer, clearer signals that actually help you decide what to do today. Train or rest? Push the pace or hold back? Eat more or less? MyVitality brings the data together so the answer is obvious.</p>
+<section class="prose-wrap">
+<div class="prose" data-reveal>
+<h2>Our mission</h2>
+<p>We want to make understanding your body simple. Not more dashboards and more numbers, but fewer, clearer signals that help you decide what to do today. Train or rest? Push the pace or hold back? Eat more or less? MyVitality brings the data together so the answer is obvious.</p>
 
-    <h2>Why we built it</h2>
-    <p>Like a lot of people, we were paying for one app to track runs, another for recovery, a third for food, and stitching it together in our heads. The insight was always in the gaps between apps — the way a bad night's sleep shows up in tomorrow's run, or how a hard training block quietly raises your resting heart rate. So we built the app we wanted: everything in one place, on a clean design, with an AI coach that reads all of it.</p>
+<h2>Why we built it</h2>
+<p>Like a lot of people, we were paying for one app to track runs, another for recovery, a third for food, and stitching it together in our heads. The insight was always in the gaps between apps: the way a bad night’s sleep shows up in tomorrow’s run, or how a hard training block quietly raises your resting heart rate. So we built the app we wanted, with everything in one place.</p>
 
-    <h2>How we treat your data</h2>
-    <p>Health data is personal, and we treat it that way. Your data is <strong>never sold</strong>, <strong>never shared with advertisers</strong> and <strong>never used for marketing</strong>. It exists to power features inside the app — nothing else. You can read the details in our <a href="/privacy-policy/">privacy policy</a>, and you can revoke Health access any time from your iPhone settings.</p>
+<h2>Built for iPhone and Apple Watch</h2>
+<p>MyVitality is a native app for iPhone and Apple Watch. The watch app records workouts on its own, with GPS and heart rate, and saves them straight to your account. An Android version is on the roadmap.</p>
 
-    <h2>Independent and focused</h2>
-    <p>MyVitality is built by a small independent team, not a venture-backed data business. That means we answer to the people who use the app, not to advertisers. It also means we move fast — the app is in active beta and shaped directly by early users.</p>
+<h2>How we treat your data</h2>
+<p>Health data is personal, and we treat it that way. Your data is <strong>never sold</strong>, <strong>never shared with advertisers</strong> and <strong>never used for marketing</strong>. It exists to power features inside the app, nothing else. You can read the details in our <a href="/privacy-policy/">privacy policy</a>, and you can revoke Health access any time from your iPhone settings.</p>
 
-    <h2>Get in touch</h2>
-    <p>Questions, feedback or want to join the beta? Email us at <a href="mailto:egemizrak@icloud.com">egemizrak@icloud.com</a>. We read everything.</p>
-  </div>
+<h2>Independent and focused</h2>
+<p>MyVitality is built by a small independent team, not a venture-backed data business. That means we answer to the people who use the app, not to advertisers. It also means we move fast: the app is in beta and shaped directly by early users.</p>
+
+<h2>Get in touch</h2>
+<p>Questions, feedback or want to join the beta? Email us at <a href="mailto:egemizrak@icloud.com">egemizrak@icloud.com</a>. We read everything.</p>
+</div>
 </section>
 
-<section class="cta">
+<section class="cta stage" id="download">
   <div class="container">
-    <h2>Join us <span class="grad">early</span></h2>
-    <p>Free trial, then $9.99/month in your local currency — launching on iOS soon.</p>
-    <p style="position:relative"><a href="mailto:egemizrak@icloud.com?subject=MyVitality%20beta" class="btn-primary" style="display:inline-flex">Join the beta →</a></p>
+    <h2>Join us <span class="grad">early.</span></h2>
+    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+    <form class="waitlist-form" data-source="about_cta" style="margin:24px auto 0;justify-content:center">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
+    </form>
+    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+    <div class="g-signin g-signin-center" data-source="about_cta"></div>
+    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
   </div>
 </section>
 
@@ -99,16 +120,37 @@
         <a href="/" class="footer-brand"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
         <p class="footer-about">Fitness, recovery and community in one app. Track workouts, understand your body and stay consistent — built for everyday athletes.</p>
       </div>
-      <div class="footer-col"><h3>Product</h3>
-        <a href="/features/">Features</a><a href="/workout-tracker/">Workout tracker</a><a href="/recovery-tracker/">Recovery tracker</a><a href="/sleep-tracker/">Sleep tracker</a><a href="/community/">Community</a><a href="/pricing/">Pricing</a>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/features/">Features</a>
+        <a href="/workout-tracker/">Workout tracker</a>
+        <a href="/recovery-tracker/">Recovery tracker</a>
+        <a href="/sleep-tracker/">Sleep tracker</a>
+        <a href="/community/">Community</a>
+        <a href="/pricing/">Pricing</a>
       </div>
-      <div class="footer-col"><h3>Company</h3><a href="/about/">About</a><a href="/blog/">Blog</a><a href="mailto:egemizrak@icloud.com">Contact</a></div>
-      <div class="footer-col"><h3>Legal</h3><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="mailto:egemizrak@icloud.com">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/guidelines/">Community Guidelines</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© 2026 MyVitality. All rights reserved.</span><span><a href="https://myvitality.fit">myvitality.fit</a></span></div>
+  <div class="footer-bottom">
+    <span>© 2026 MyVitality. All rights reserved.</span>
+    <span><a href="https://myvitality.fit">myvitality.fit</a></span>
+  </div>
 </footer>
 
+<script src="/mvui.js" defer></script>
+<script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
 </body>

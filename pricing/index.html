@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
   <title>Pricing — MyVitality | Free trial, then $9.99/month</title>
-  <meta name="description" content="MyVitality pricing: free trial, then $9.99/month in your local currency. One subscription for workouts, recovery, sleep, nutrition, AI coach and community.">
+  <meta name="description" content="MyVitality pricing: a free trial, then a planned $9.99/month in your local currency. One membership for the iPhone app, the Apple Watch app and the community. No ads, no data selling.">
   <link rel="canonical" href="https://myvitality.fit/pricing/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=4">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myvitality.fit/pricing/">
   <meta property="og:title" content="Pricing — MyVitality | Free trial, then $9.99/month">
-  <meta property="og:description" content="Free trial, then $9.99/month in your local currency. One subscription, no ads.">
+  <meta property="og:description" content="A free trial, then one membership for everything.">
   <meta property="og:image" content="https://myvitality.fit/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,6 +25,7 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ui.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -30,15 +33,16 @@
   ]}
   </script>
   <script type="application/ld+json">
-  { "@context":"https://schema.org","@type":"Product","name":"MyVitality","description":"Fitness, recovery, sleep, nutrition, AI coach and community in one app.",
+  { "@context":"https://schema.org","@type":"Product","name":"MyVitality","description":"Workouts for 60 sports, an Apple Watch app, nutrition, recovery, sleep and community in one app.",
     "offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/PreOrder"} }
   </script>
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"How much does MyVitality cost?","acceptedAnswer":{"@type":"Answer","text":"MyVitality starts with a free trial, then $9.99 per month. The price is shown in your local currency — for example £9.99 in the UK, €9.99 in Europe and ₺430 in Turkey."}},
-    {"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can try MyVitality free before any payment. Cancel anytime during the trial and you won't be charged."}},
-    {"@type":"Question","name":"Will there be ads?","acceptedAnswer":{"@type":"Answer","text":"No. MyVitality does not show ads and never sells your data."}},
-    {"@type":"Question","name":"Can I cancel anytime?","acceptedAnswer":{"@type":"Answer","text":"Yes. The subscription renews monthly and you can cancel anytime from your App Store account — there is no lock-in."}}
+    {"@type":"Question","name":"How much does MyVitality cost?","acceptedAnswer":{"@type":"Answer","text":"MyVitality starts with a free trial, then a planned $9.99 per month. The price is shown in your local currency, for example £9.99 in the UK, €9.99 in Europe and ₺430 in Turkey."}},
+    {"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can try MyVitality free before any payment. Cancel during the trial and you won’t be charged."}},
+    {"@type":"Question","name":"Will there be ads?","acceptedAnswer":{"@type":"Answer","text":"No. MyVitality does not show ads and never sells your data. Read the privacy policy."}},
+    {"@type":"Question","name":"Can I cancel anytime?","acceptedAnswer":{"@type":"Answer","text":"Yes. The subscription renews monthly and you can cancel anytime from your App Store account. There is no lock-in."}},
+    {"@type":"Question","name":"What’s included in the subscription?","acceptedAnswer":{"@type":"Answer","text":"Everything: workouts for 60 sports, the Apple Watch app, training plans, nutrition, recovery, sleep, vitals, challenges, badges and the community. One plan unlocks the whole app."}}
   ]}
   </script>
 </head>
@@ -54,7 +58,7 @@
       <a href="/community/">Community</a>
       <a href="/pricing/" aria-current="page">Pricing</a>
       <a href="/blog/">Blog</a>
-      <a href="/#download" class="nav-cta">Get the app</a>
+      <a href="/#download" class="nav-cta">Join the beta</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <select id="langSelect" class="lang-select" aria-label="Choose language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ar">العربية</option></select>
@@ -63,55 +67,77 @@
 
 <main id="main">
 
-<header class="page-hero">
-  <div class="container center">
-    <div class="crumbs" style="display:inline-block"><a href="/">Home</a> / <span>Pricing</span></div>
-    <span class="eyebrow" style="margin-top:6px">Pricing</span>
-    <h1 style="margin-left:auto;margin-right:auto">One plan. Start with a free trial</h1>
-    <p class="lede" style="margin-left:auto;margin-right:auto">Try MyVitality free, then $9.99/month — billed in your local currency. One subscription unlocks everything, with no ads and no data selling.</p>
+<header class="stage hero2 sub">
+  <div class="hero2-glow" aria-hidden="true"></div>
+  <div class="container hero2-grid">
+    <div class="hero2-copy">
+      <div class="crumbs"><a href="/">Home</a> / <span>Pricing</span></div>
+      <span class="eyebrow">Pricing</span>
+      <h1>One membership. <span class="grad">Everything included.</span></h1>
+      <p class="lede">No feature tiers, no locked screens, no ads. A free trial first, then one plan for the iPhone app, the watch app and the community.</p>
+      
+    </div>
+    <div class="membership-card" data-reveal>
+        <div class="mono-label">MyVitality Membership</div>
+        <div class="membership-price"><span data-price="amount">$9.99</span><small>/month</small></div>
+        <p class="membership-sub">Planned launch price, shown in your local currency · starts with a free trial</p>
+        <ul class="membership-list">
+          <li>60 sports with GPS</li>
+          <li>Apple Watch app</li>
+          <li>Training plans</li>
+          <li>Food search, scans &amp; AI</li>
+          <li>Recovery, sleep &amp; vitals</li>
+          <li>Challenges &amp; badges</li>
+          <li>Feed, stories &amp; messages</li>
+          <li>No ads, ever</li>
+        </ul>
+        <a href="/#download" class="btn-primary">Join the iOS beta waitlist →</a>
+      </div>
   </div>
 </header>
 
-<section>
-  <div class="container">
-    <div class="price-grid" data-reveal style="grid-template-columns:1fr;max-width:460px">
-      <div class="price-card featured">
-        <div class="price-name">Premium · free trial</div>
-        <div class="price-amount"><span data-price="amount">$9.99</span><small> / month after your free trial</small></div>
-        <p class="center section-sub" style="margin:4px auto 0">Cancel anytime.</p>
-        <ul style="margin-top:20px">
-          <li>GPS workout tracking &amp; route maps</li>
-          <li>Recovery &amp; HRV readiness score</li>
-          <li>Sleep stages &amp; trends</li>
-          <li>AI nutrition &amp; water tracking</li>
-          <li>AI coach (with your own data)</li>
-          <li>Community, challenges &amp; sharing</li>
-          <li>Works with any Apple Health device</li>
-          <li>No ads, no data selling</li>
-        </ul>
-        <div style="margin-top:26px"><a href="/#download" class="btn-primary" style="width:100%;justify-content:center">Coming soon to iOS</a></div>
-      </div>
-    </div>
-    <p class="center section-sub" style="margin:26px auto 0">Everything is included in one subscription — no add-ons, no upsells. Your free trial starts when MyVitality launches on iOS.</p>
+<section class="feature-band">
+  <div class="container center" data-reveal>
+    <span class="eyebrow">What you get</span>
+    <h2 class="section-title">Every part of the app, in one plan</h2>
+    <p class="section-sub">No add-ons and no upsells. Your free trial starts when MyVitality launches on iOS.</p>
   </div>
+  <div class="container"><div class="mc-grid" data-reveal>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-training)" data-ic="run"></span><h3 class="mc-t">Workouts</h3><p class="mc-d">60 sports with GPS, live heart rate, flyovers, story cards and a weekly plan.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:#54D9A6" data-ic="stopwatch"></span><h3 class="mc-t">Apple Watch</h3><p class="mc-d">21 workouts on the wrist, with GPS, heart rate and calories saved on their own.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-protein)" data-ic="carrot"></span><h3 class="mc-t">Nutrition</h3><p class="mc-d">Food search by brand, barcodes, label and plate photos, AI from a description, water.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="gauge"></span><h3 class="mc-t">Recovery</h3><p class="mc-d">A score each morning, today’s strain range and vitals against your own normal.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-sleep)" data-ic="bed"></span><h3 class="mc-t">Sleep</h3><p class="mc-d">A score for every night, stages, and tonight’s sleep need.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="people"></span><h3 class="mc-t">Community</h3><p class="mc-d">Feed, stories, groups, messages, challenges and badges.</p></div>
+  </div></div>
 </section>
 
-<section id="faq" class="band-alt">
-  <div class="container center"><span class="eyebrow">FAQ</span><h2 class="section-title">Pricing questions</h2></div>
-  <div class="faq" data-reveal style="margin-top:36px">
-    <details open><summary>How much does MyVitality cost?</summary><p>MyVitality starts with a free trial, then $9.99 per month. The price is shown in your local currency — for example £9.99 in the UK, €9.99 in Europe and ₺430 in Turkey.</p></details>
-    <details><summary>Is there a free trial?</summary><p>Yes. You can try MyVitality free before any payment. Cancel anytime during the trial and you won't be charged.</p></details>
+<section id="faq" class="feature-band">
+  <div class="container center" data-reveal>
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title">Pricing questions</h2>
+  </div>
+  <div class="faq" style="margin-top:40px" data-reveal>
+    <details open><summary>How much does MyVitality cost?</summary><p>MyVitality starts with a free trial, then a planned $9.99 per month. The price is shown in your local currency, for example £9.99 in the UK, €9.99 in Europe and ₺430 in Turkey.</p></details>
+    <details><summary>Is there a free trial?</summary><p>Yes. You can try MyVitality free before any payment. Cancel during the trial and you won’t be charged.</p></details>
     <details><summary>Will there be ads?</summary><p>No. MyVitality does not show ads and never sells your data. Read the <a href="/privacy-policy/">privacy policy</a>.</p></details>
-    <details><summary>Can I cancel anytime?</summary><p>Yes. The subscription renews monthly and you can cancel anytime from your App Store account — there's no lock-in.</p></details>
-    <details><summary>What's included in the subscription?</summary><p>Everything: GPS workout tracking, recovery and HRV readiness, sleep stages, AI nutrition logging, the AI coach, community and challenges. There are no add-ons or upsells — one plan unlocks the whole app.</p></details>
+    <details><summary>Can I cancel anytime?</summary><p>Yes. The subscription renews monthly and you can cancel anytime from your App Store account. There is no lock-in.</p></details>
+    <details><summary>What’s included in the subscription?</summary><p>Everything: workouts for 60 sports, the Apple Watch app, training plans, nutrition, recovery, sleep, vitals, challenges, badges and the community. One plan unlocks the whole app.</p></details>
   </div>
 </section>
 
-<section class="cta">
+<section class="cta stage" id="download">
   <div class="container">
-    <h2>Try it <span class="grad">free</span></h2>
-    <p>Free trial, then $9.99/month in your local currency — launching on iOS soon.</p>
-    <p style="position:relative"><a href="/#download" class="btn-primary" style="display:inline-flex">Get notified at launch →</a></p>
+    <h2>Try it <span class="grad">free.</span></h2>
+    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+    <form class="waitlist-form" data-source="pricing_cta" style="margin:24px auto 0;justify-content:center">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
+    </form>
+    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+    <div class="g-signin g-signin-center" data-source="pricing_cta"></div>
+    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
   </div>
 </section>
 
@@ -124,16 +150,37 @@
         <a href="/" class="footer-brand"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
         <p class="footer-about">Fitness, recovery and community in one app. Track workouts, understand your body and stay consistent — built for everyday athletes.</p>
       </div>
-      <div class="footer-col"><h3>Product</h3>
-        <a href="/features/">Features</a><a href="/workout-tracker/">Workout tracker</a><a href="/recovery-tracker/">Recovery tracker</a><a href="/sleep-tracker/">Sleep tracker</a><a href="/community/">Community</a><a href="/pricing/">Pricing</a>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/features/">Features</a>
+        <a href="/workout-tracker/">Workout tracker</a>
+        <a href="/recovery-tracker/">Recovery tracker</a>
+        <a href="/sleep-tracker/">Sleep tracker</a>
+        <a href="/community/">Community</a>
+        <a href="/pricing/">Pricing</a>
       </div>
-      <div class="footer-col"><h3>Company</h3><a href="/about/">About</a><a href="/blog/">Blog</a><a href="mailto:egemizrak@icloud.com">Contact</a></div>
-      <div class="footer-col"><h3>Legal</h3><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="mailto:egemizrak@icloud.com">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/guidelines/">Community Guidelines</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© 2026 MyVitality. All rights reserved.</span><span><a href="https://myvitality.fit">myvitality.fit</a></span></div>
+  <div class="footer-bottom">
+    <span>© 2026 MyVitality. All rights reserved.</span>
+    <span><a href="https://myvitality.fit">myvitality.fit</a></span>
+  </div>
 </footer>
 
+<script src="/mvui.js" defer></script>
+<script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
 </body>

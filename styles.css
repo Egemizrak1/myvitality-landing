@@ -1011,6 +1011,57 @@ html.more-pinned .more-track-wrap { overflow: visible; }
 .membership-card .btn-primary { background: #fff; color: #111; }
 .membership-card .btn-primary:hover { background: #E5E5E5; }
 @media (prefers-color-scheme: dark) { .membership-card { box-shadow: inset 0 0 0 1px #2C2C2E; } }
+/* ══ Inner pages: dark hero with the devices, then phone + copy splits ══ */
+.hero2.sub { min-height: 0; padding: clamp(48px, 7vw, 96px) 0 clamp(64px, 8vw, 110px); }
+.hero2.sub h1 { font-size: clamp(2.5rem, 1rem + 4.2vw, 4.6rem); }
+.hero2.sub .crumbs { margin-bottom: 18px; }
+.hero2.sub .crumbs a, .hero2.sub .crumbs { color: var(--muted); }
+.hero2-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero2.sub .hero2-devices { min-height: 600px; }
+.hero2.sub .hero2-devices.solo .iphone { transform: rotateY(calc(-12deg + var(--mx,0)*8deg)) rotateX(calc(4deg - var(--my,0)*6deg)); }
+.hero2-devices.watch-only { min-height: 520px; }
+.hero2-devices.watch-only .watch { position: relative; left: auto; bottom: auto; --wz: 1.05; }
+.fsplit { padding: clamp(80px, 10vw, 140px) 0; position: relative; overflow: clip; }
+.fsplit + .fsplit { padding-top: 0; }
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.split-grid > * { min-width: 0; }
+.fsplit.flip .split-dev { order: -1; }
+.split-dev { perspective: 1600px; position: relative; display: flex; justify-content: center; align-items: center; min-height: 620px; }
+.split-dev::before { content: ''; position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--dot, var(--live)) 16%, transparent) 0%, transparent 62%); }
+.split-dev .iphone { --z: .6; position: relative; }
+.split-dev .watch { --wz: .95; position: relative; }
+.split-dev .iphone + .watch { position: absolute; --wz: .62; left: max(0px, calc(50% - 250px)); bottom: 6%; z-index: 2; }
+.split-copy .section-sub { max-width: 500px; }
+.split-copy .feature-list { margin-top: 26px; }
+.mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 48px; }
+.mc-grid .more-card { width: auto; min-height: 0; }
+.prose-wrap { padding: clamp(64px, 8vw, 110px) 0; }
+.hero2 .membership-card { margin: 0 auto; width: 100%; max-width: 480px; background: #121212; border: 1px solid #2C2C2E; position: relative; z-index: 1; }
+/* A lock-screen style notification that drops onto the phone when it scrolls in */
+.split-dev .notif { position: absolute; z-index: 3; top: 12%; left: 50%; width: min(340px, 86%); margin-left: max(-170px, -43%); display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 22px; background: color-mix(in srgb, var(--raised) 78%, transparent); color: var(--text);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0 0 .5px var(--border), 0 18px 50px rgba(0,0,0,.22); font-size: .9rem; line-height: 1.35;
+  opacity: 0; transform: translateY(-40px) scale(.96); transition: opacity .5s var(--ease-out), transform .7s cubic-bezier(.34,1.3,.64,1); transition-delay: .9s; }
+.split-dev .notif img { width: 38px; height: 38px; border-radius: 10px; background: #fff; padding: 7px; flex-shrink: 0; box-shadow: 0 0 0 .5px rgba(0,0,0,.12); }
+.split-dev .notif .nt { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-bottom: 2px; }
+.split-dev .notif .nt b { font-weight: 600; color: var(--muted); }
+.split-dev .notif p { margin: 2px 0 0; color: var(--text); font-size: .88rem; }
+.split-copy.in ~ .split-dev .notif { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .split-dev .notif { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 900px) {
+  .hero2.sub .hero2-devices { min-height: 0; }
+  .split-grid { grid-template-columns: 1fr; gap: 36px; }
+  .fsplit.flip .split-dev { order: 0; }
+  .split-dev { min-height: 0; padding: 8px 0; }
+  .split-dev .iphone { --z: .5; }
+  .split-dev::before { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
+  .split-dev .iphone + .watch { --wz: .48; left: max(0px, calc(50% - 200px)); }
+  .hero2-devices.watch-only .watch { --wz: .8; }
+}
+@media (max-width: 700px) { .split-dev .iphone { --z: .46; } }
+
 @media (prefers-reduced-motion: reduce) {
   .hero2-copy > *, .hero2-devices .iphone, .hero2-devices .watch { animation: none !important; opacity: 1 !important; }
   .hero2-glow::before, .hero2-glow::after, .hero2-scroll span { animation: none; }

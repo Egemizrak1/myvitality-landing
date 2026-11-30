@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>Recovery Tracker App — HRV &amp; Readiness Score | MyVitality</title>
-  <meta name="description" content="Know when to push and when to rest. A recovery tracker app that turns your Apple Watch HRV, resting heart rate and sleep into a simple daily readiness score.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <title>Recovery Tracker App — Recovery Score, Strain &amp; HRV | MyVitality</title>
+  <meta name="description" content="A recovery score each morning from last night’s sleep, HRV and resting heart rate, compared with your own normal. Plus how far to push today, vitals against your 30-day range and a morning brief.">
   <link rel="canonical" href="https://myvitality.fit/recovery-tracker/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=4">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myvitality.fit/recovery-tracker/">
-  <meta property="og:title" content="Recovery Tracker App — HRV &amp; Readiness Score | MyVitality">
-  <meta property="og:description" content="Turn HRV, resting heart rate and sleep into a daily readiness score.">
+  <meta property="og:title" content="Recovery Tracker App — Recovery Score, Strain &amp; HRV | MyVitality">
+  <meta property="og:description" content="A recovery score each morning, and how far to push today.">
   <meta property="og:image" content="https://myvitality.fit/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,6 +25,7 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ui.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -31,9 +34,10 @@
   </script>
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"What is a recovery score?","acceptedAnswer":{"@type":"Answer","text":"A recovery (or readiness) score combines overnight heart rate variability, resting heart rate and sleep quality into a single number that tells you how ready your body is to train hard today."}},
-    {"@type":"Question","name":"Do I need an Apple Watch for recovery tracking?","acceptedAnswer":{"@type":"Answer","text":"You need a wearable that measures overnight HRV and heart rate and syncs to Apple Health — such as Apple Watch, Garmin, Whoop, Oura or Fitbit. MyVitality reads the data automatically."}},
-    {"@type":"Question","name":"How is recovery different from rest?","acceptedAnswer":{"@type":"Answer","text":"Rest is taking time off. Recovery is the measurable process of your body adapting and returning to baseline. A recovery tracker shows you how that process is actually going."}}
+    {"@type":"Question","name":"What is a recovery score?","acceptedAnswer":{"@type":"Answer","text":"A number from 0 to 100 that MyVitality works out each morning from last night’s sleep and your heart rate variability or resting heart rate, each compared with your own recent days. Higher means your body is readier for a hard day."}},
+    {"@type":"Question","name":"Do I need an Apple Watch for recovery tracking?","acceptedAnswer":{"@type":"Answer","text":"You need a device that writes sleep and HRV or resting heart rate to Apple Health. Apple Watch does, and so do many other watches and rings. MyVitality needs at least seven days of readings before the first score."}},
+    {"@type":"Question","name":"What is strain?","acceptedAnswer":{"@type":"Answer","text":"Strain is the load from your workouts on a scale from 0 to 21, worked out from how long each workout was and how hard. Your recovery sets a range for the day so you know how far to push."}},
+    {"@type":"Question","name":"Is this medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. MyVitality’s scores are estimates to help you plan training. They are not a diagnosis. Talk to a doctor about anything that worries you."}}
   ]}
   </script>
 </head>
@@ -49,7 +53,7 @@
       <a href="/community/">Community</a>
       <a href="/pricing/">Pricing</a>
       <a href="/blog/">Blog</a>
-      <a href="/#download" class="nav-cta">Get the app</a>
+      <a href="/#download" class="nav-cta">Join the beta</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <select id="langSelect" class="lang-select" aria-label="Choose language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ar">العربية</option></select>
@@ -58,87 +62,136 @@
 
 <main id="main">
 
-<header class="page-hero">
-  <div class="container">
-    <div class="crumbs"><a href="/">Home</a> / <span>Recovery Tracker</span></div>
-    <span class="eyebrow">Recovery Tracker</span>
-    <h1>Know when to push and when to rest</h1>
-    <p class="lede">Every morning, MyVitality turns your overnight HRV, resting heart rate and sleep into a single readiness score — so you can train hard on the right days and back off before you dig a hole.</p>
-    <div class="btn-row" style="margin-top:24px">
-      <a href="/#download" class="btn-primary">Coming soon to iOS</a>
-      <a href="/features/" class="btn-secondary">All features →</a>
+<header class="stage hero2 sub">
+  <div class="hero2-glow" aria-hidden="true"></div>
+  <div class="container hero2-grid">
+    <div class="hero2-copy">
+      <div class="crumbs"><a href="/">Home</a> / <span>Recovery tracker</span></div>
+      <span class="eyebrow" style="--dot:var(--live)">Recovery tracker</span>
+      <h1>Know when to push. <span class="grad">And when to rest.</span></h1>
+      <p class="lede">Each morning MyVitality turns last night’s sleep, your HRV and your resting heart rate into a recovery score, and tells you how hard today can be.</p>
+      <div class="hero2-actions"><a href="/#download" class="btn-primary">Join the iOS beta waitlist →</a><a href="/features/" class="btn-secondary">See every feature</a></div>
+    </div>
+    <div class="hero2-devices" aria-hidden="false">
+      <div class="iphone" data-phone="recovery,strain,home" data-play="seen" data-hold="5600" aria-label="Recovery, strain and the Home tab"></div>
+      <div class="watch" data-watch="today"></div>
     </div>
   </div>
 </header>
 
-<section>
+<section class="fsplit" style="--dot:var(--live)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Recovery</span>
+      <h2 class="section-title">A recovery score each morning</h2>
+      <p class="section-sub">A number from 0 to 100, worked out from last night’s sleep and your HRV or resting heart rate, each compared with your own recent days.</p>
+      <ul class="feature-list">
+        <li><strong>Your own baseline</strong>: it needs at least seven earlier days, so the score is about you</li>
+        <li><strong>The last 14 days</strong>, with your average</li>
+        <li><strong>Saved to your account</strong>, so the watch and the phone agree</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="recovery" data-play="seen" data-loop="1" data-hold="7000" aria-label="The recovery screen"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit flip" style="--dot:var(--c-training)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Strain</span>
+      <h2 class="section-title">How far to push today</h2>
+      <p class="section-sub">Strain runs from 0 to 21 and comes from your workouts: how long they were and how hard. Your recovery sets today’s range, so you know when to go and when to hold back.</p>
+      <ul class="feature-list">
+        <li><strong>Today’s range</strong>, from this morning’s recovery</li>
+        <li><strong>Each workout’s share</strong> of the load</li>
+        <li><strong>The last 14 days</strong> and your 7-day average</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="strain" data-play="seen" data-loop="1" data-hold="7000" aria-label="The strain screen"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit" style="--dot:var(--c-liked)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Vitals</span>
+      <h2 class="section-title">Against your own normal, not an average</h2>
+      <p class="section-sub">Every vital is compared with your own range: the mean of your last 30 days, plus or minus one standard deviation, once you have a week of readings.</p>
+      <ul class="feature-list">
+        <li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li>
+        <li><strong>Trend alerts</strong> when a vital leaves your usual range</li>
+        <li><strong>ECG and VO₂ max</strong> from Apple Watch, beside your other numbers</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="health" data-play="seen" data-peek=".4" data-loop="1" data-hold="7000" aria-label="The Health tab"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit flip" style="--dot:#54D9A6">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Morning brief</span>
+      <h2 class="section-title">Your morning, in one notification</h2>
+      <p class="section-sub">When you wake up, one notification tells you your recovery, how long you slept and how hard today can be.</p>
+      <ul class="feature-list">
+        <li><strong>Recovery and sleep</strong>, before you open the app</li>
+        <li><strong>A strain range for the day</strong>: ready for a hard day, a moderate day, or take it easy</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="home" data-play="seen" aria-label="The Home tab with the morning brief"></div><div class="notif" aria-hidden="true"><img src="/logo.svg" alt=""><div><div class="nt"><b>MyVitality</b><span>now</span></div><b>Recovery 78%</b><p>Slept 7h 24m. Ready for a hard day: aim for strain 14–18.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit" style="--dot:#54D9A6">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Apple Watch</span>
+      <h2 class="section-title">On your wrist, too</h2>
+      <p class="section-sub">Recovery, strain and sleep sit on the watch app and on your watch face, so you can check the day without your phone.</p>
+      <ul class="feature-list">
+        <li><strong>Today’s scores</strong> in the watch app</li>
+        <li><strong>Complications</strong> for your watch face</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="watch" data-watch="today" aria-label="MyVitality on Apple Watch: strain, recovery and sleep"></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="feature-band">
+  <div class="container center" data-reveal>
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title">Recovery tracker questions</h2>
+  </div>
+  <div class="faq" style="margin-top:40px" data-reveal>
+    <details open><summary>What is a recovery score?</summary><p>A number from 0 to 100 that MyVitality works out each morning from last night’s sleep and your heart rate variability or resting heart rate, each compared with your own recent days. Higher means your body is readier for a hard day.</p></details>
+    <details><summary>Do I need an Apple Watch for recovery tracking?</summary><p>You need a device that writes sleep and HRV or resting heart rate to Apple Health. Apple Watch does, and so do many other watches and rings. MyVitality needs at least seven days of readings before the first score.</p></details>
+    <details><summary>What is strain?</summary><p>Strain is the load from your workouts on a scale from 0 to 21, worked out from how long each workout was and how hard. Your recovery sets a range for the day so you know how far to push.</p></details>
+    <details><summary>Is this medical advice?</summary><p>No. MyVitality’s scores are estimates to help you plan training. They are not a diagnosis. Talk to a doctor about anything that worries you.</p></details>
+  </div>
+</section>
+
+<section class="cta stage" id="download">
   <div class="container">
-    <div class="split reverse">
-      <div>
-        <span class="eyebrow">Readiness score</span>
-        <h2 class="section-title">A daily readiness score you can act on</h2>
-        <p class="section-sub">Green means go, red means recover. MyVitality reads your overnight metrics from Apple Health and gives you one clear number — plus the trend behind it.</p>
-        <ul class="feature-list">
-          <li><strong>Daily readiness score</strong> from HRV, resting HR and sleep</li>
-          <li><strong>14-day HRV trend</strong> against your personal baseline</li>
-          <li><strong>Daily strain with a recommended range</strong> that matches how recovered you are</li>
-          <li><strong>Resting HR, SpO₂ &amp; respiratory rate</strong> synced automatically</li>
-          <li><strong>Early-warning alerts</strong> when your trend dips before you feel it</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="feature-phone" data-shot-dest="recovery">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen"><img src="/assets/recovery-sleep-hrv-tracker-screen.webp" alt="Recovery tracker app showing daily readiness score and 14-day HRV trend" loading="lazy" width="240" height="522"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band-alt">
-  <div class="container center">
-    <span class="eyebrow">Recovery intelligence</span>
-    <h2 class="section-title">Spot problems before they become injuries</h2>
-    <p class="section-sub">MyVitality watches the patterns most people miss and nudges you at the right moment.</p>
-  </div>
-  <div class="container" style="margin-top:48px">
-    <div class="cards-3" data-reveal>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.9 19.5a1 1 0 0 0 .9 1.5h16.4a1 1 0 0 0 .9-1.5z"/><path d="M12 10v4M12 17.5h.01"/></svg></div><div class="feat-title">Training-load balance</div><div class="feat-desc">An acute-to-chronic load ratio flags when you're ramping up too fast — the classic injury window.</div></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.6A7.8 7.8 0 1 1 11 3.5a6 6 0 0 0 9 9.1z"/><path d="M19 4l.5 1.5L21 6l-1.5.5L19 8l-.5-1.5L17 6l1.5-.5z"/></svg></div><div class="feat-title">Social jet-lag</div><div class="feat-desc">Detects when weekend sleep timing drifts from your weekdays and quietly drags your recovery down.</div></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5V6M12 3.5V6"/></svg></div><div class="feat-title">Habit insights</div><div class="feat-desc">Learns how late caffeine and other habits affect your sleep score, using your own data.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band-alt">
-  <div class="container center">
-    <h2 class="section-title">Recovery connects everything</h2>
-    <p class="section-sub">Your readiness only makes sense next to your training, sleep and an AI coach that reads all of it.</p>
-  </div>
-  <div class="container" style="margin-top:40px">
-    <div class="cards-3" data-reveal>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20l-5 2V6l5-2 6 2 5-2v16l-5 2-6-2z"/><path d="M9 4v16M15 6v16"/></svg></div><div class="feat-title">Train on the right days</div><div class="feat-desc">Pair readiness with your sessions to time hard efforts well.</div><a class="more" href="/workout-tracker/">Workout tracker →</a></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.6 6.6 0 0 0 21 12.8z"/></svg></div><div class="feat-title">Sleep is the foundation</div><div class="feat-desc">See the sleep stages driving your recovery each night.</div><a class="more" href="/sleep-tracker/">Sleep tracker →</a></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.7 5L19 9.7l-5.3 1.6L12 17l-1.7-5.7L5 9.7 10.3 8z"/><path d="M19 14.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"/></svg></div><div class="feat-title">Ask your AI coach</div><div class="feat-desc">"Am I recovered enough today?" — answered with your numbers.</div><a class="more" href="/#coach">AI coach →</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="container center"><span class="eyebrow">FAQ</span><h2 class="section-title">Recovery tracker questions</h2></div>
-  <div class="faq" data-reveal style="margin-top:36px">
-    <details open><summary>What is a recovery score?</summary><p>A recovery (or readiness) score combines overnight heart rate variability, resting heart rate and sleep quality into one number that tells you how ready your body is to train hard today.</p></details>
-    <details><summary>Do I need an Apple Watch?</summary><p>You need a wearable that measures overnight HRV and heart rate and syncs to Apple Health — Apple Watch, Garmin, Whoop, Oura or Fitbit all work. MyVitality reads the data automatically.</p></details>
-    <details><summary>How is recovery different from rest?</summary><p>Rest is taking time off; recovery is the measurable process of adapting and returning to baseline. We break it down further in <a href="/blog/recovery-vs-rest/">recovery vs rest</a>.</p></details>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="container">
-    <h2>Train with your body, <span class="grad">not against it</span></h2>
-    <p>Free trial, then $9.99/month in your local currency — launching on iOS soon.</p>
-    <p style="position:relative"><a href="/#download" class="btn-primary" style="display:inline-flex">Get notified at launch →</a></p>
+    <h2>Train with your body, <span class="grad">not against it.</span></h2>
+    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+    <form class="waitlist-form" data-source="recovery_cta" style="margin:24px auto 0;justify-content:center">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
+    </form>
+    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+    <div class="g-signin g-signin-center" data-source="recovery_cta"></div>
+    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
   </div>
 </section>
 
@@ -151,16 +204,37 @@
         <a href="/" class="footer-brand"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
         <p class="footer-about">Fitness, recovery and community in one app. Track workouts, understand your body and stay consistent — built for everyday athletes.</p>
       </div>
-      <div class="footer-col"><h3>Product</h3>
-        <a href="/features/">Features</a><a href="/workout-tracker/">Workout tracker</a><a href="/recovery-tracker/">Recovery tracker</a><a href="/sleep-tracker/">Sleep tracker</a><a href="/community/">Community</a><a href="/pricing/">Pricing</a>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/features/">Features</a>
+        <a href="/workout-tracker/">Workout tracker</a>
+        <a href="/recovery-tracker/">Recovery tracker</a>
+        <a href="/sleep-tracker/">Sleep tracker</a>
+        <a href="/community/">Community</a>
+        <a href="/pricing/">Pricing</a>
       </div>
-      <div class="footer-col"><h3>Company</h3><a href="/about/">About</a><a href="/blog/">Blog</a><a href="mailto:egemizrak@icloud.com">Contact</a></div>
-      <div class="footer-col"><h3>Legal</h3><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="mailto:egemizrak@icloud.com">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/guidelines/">Community Guidelines</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© 2026 MyVitality. All rights reserved.</span><span><a href="https://myvitality.fit">myvitality.fit</a></span></div>
+  <div class="footer-bottom">
+    <span>© 2026 MyVitality. All rights reserved.</span>
+    <span><a href="https://myvitality.fit">myvitality.fit</a></span>
+  </div>
 </footer>
 
+<script src="/mvui.js" defer></script>
+<script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
 </body>

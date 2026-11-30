@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>Fitness Community App — Challenges &amp; Friends | MyVitality</title>
-  <meta name="description" content="A fitness community app to follow friends, react to workouts, join challenges and share your route card in one tap. Stay motivated and accountable together.">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <title>Fitness Community App — Feed, Challenges &amp; Messages | MyVitality</title>
+  <meta name="description" content="Share workouts with their maps, post stories, join groups, message the people who follow you, take on solo and team challenges and earn badges. Private accounts and a moderated feed.">
   <link rel="canonical" href="https://myvitality.fit/community/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=4">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://myvitality.fit/community/">
-  <meta property="og:title" content="Fitness Community App — Challenges &amp; Friends | MyVitality">
-  <meta property="og:description" content="Follow friends, join challenges and share your workouts.">
+  <meta property="og:title" content="Fitness Community App — Feed, Challenges &amp; Messages | MyVitality">
+  <meta property="og:description" content="A feed, stories, groups, messages, challenges and badges.">
   <meta property="og:image" content="https://myvitality.fit/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,6 +25,7 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ui.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -31,9 +34,10 @@
   </script>
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"Is the fitness community public?","acceptedAnswer":{"@type":"Answer","text":"You choose. Follow friends and share with them, keep activities private, or post publicly. You control who sees each workout."}},
-    {"@type":"Question","name":"What are challenges?","acceptedAnswer":{"@type":"Answer","text":"Challenges are distance or activity goals you can do solo or as a team, with a live leaderboard to keep everyone motivated."}},
-    {"@type":"Question","name":"Can I share my workouts to Instagram?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every workout becomes a clean route card you can share to Instagram, WhatsApp or anywhere in one tap."}}
+    {"@type":"Question","name":"Is the fitness community public?","acceptedAnswer":{"@type":"Answer","text":"You choose. Keep your account private and only people you accept will see your posts, or keep it public. Read the community guidelines and our privacy policy."}},
+    {"@type":"Question","name":"What are challenges?","acceptedAnswer":{"@type":"Answer","text":"Goals for distance, time or number of workouts, with a deadline. You can take them on alone or as a team, and finishing them earns badges."}},
+    {"@type":"Question","name":"Can I share my workouts to Instagram?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any workout becomes a story card with your route or photo and the numbers, ready for Instagram Stories."}},
+    {"@type":"Question","name":"Who can message me?","acceptedAnswer":{"@type":"Answer","text":"People who follow you. If you block someone, they cannot message you and you will not see each other’s posts."}}
   ]}
   </script>
 </head>
@@ -49,7 +53,7 @@
       <a href="/community/" aria-current="page">Community</a>
       <a href="/pricing/">Pricing</a>
       <a href="/blog/">Blog</a>
-      <a href="/#download" class="nav-cta">Get the app</a>
+      <a href="/#download" class="nav-cta">Join the beta</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <select id="langSelect" class="lang-select" aria-label="Choose language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ar">العربية</option></select>
@@ -58,87 +62,147 @@
 
 <main id="main">
 
-<header class="page-hero">
-  <div class="container">
-    <div class="crumbs"><a href="/">Home</a> / <span>Community</span></div>
-    <span class="eyebrow">Community</span>
-    <h1>A fitness community that keeps you showing up</h1>
-    <p class="lede">Consistency is easier with people in your corner. Follow friends, cheer their workouts, join challenges and share your route card — the accountability that turns a few good weeks into a lasting habit.</p>
-    <div class="btn-row" style="margin-top:24px">
-      <a href="/#download" class="btn-primary">Coming soon to iOS</a>
-      <a href="/features/" class="btn-secondary">All features →</a>
+<header class="stage hero2 sub">
+  <div class="hero2-glow" aria-hidden="true"></div>
+  <div class="container hero2-grid">
+    <div class="hero2-copy">
+      <div class="crumbs"><a href="/">Home</a> / <span>Community</span></div>
+      <span class="eyebrow" style="--dot:var(--c-liked)">Community</span>
+      <h1>Training is better <span class="grad">with people.</span></h1>
+      <p class="lede">A feed of photos and workouts with their maps, stories, groups and messages, plus challenges and badges to keep everyone going.</p>
+      <div class="hero2-actions"><a href="/#download" class="btn-primary">Join the iOS beta waitlist →</a><a href="/features/" class="btn-secondary">See every feature</a></div>
+    </div>
+    <div class="hero2-devices solo" aria-hidden="false">
+      <div class="iphone" data-phone="social" data-play="seen" data-loop="1" data-hold="6000" aria-label="The social feed"></div>
     </div>
   </div>
 </header>
 
-<section>
+<section class="fsplit" style="--dot:var(--c-liked)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Feed</span>
+      <h2 class="section-title">Workouts, with their maps</h2>
+      <p class="section-sub">Post a photo or a workout. Workouts carry their route map, their numbers and the place you trained.</p>
+      <ul class="feature-list">
+        <li><strong>Likes, comments and saves</strong></li>
+        <li><strong>Stories</strong> that last a day</li>
+        <li><strong>Groups</strong> for your club or your friends</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="social" data-play="seen" data-loop="1" data-hold="6000" aria-label="The social feed"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit flip" style="--dot:var(--c-hydration)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Messages</span>
+      <h2 class="section-title">Talk to the people who follow you</h2>
+      <p class="section-sub">Plan the Sunday loop or say well run. You can message people who follow you, and block anyone you do not want to hear from.</p>
+      <ul class="feature-list">
+        <li><strong>One-to-one messages</strong>, inside the app</li>
+        <li><strong>Blocking</strong> stops messages and hides each other’s posts</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="chat" data-play="seen" data-loop="1" data-hold="6000" aria-label="A conversation in Messages"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit" style="--dot:var(--c-carbs)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Challenges</span>
+      <h2 class="section-title">Earn it, week after week</h2>
+      <p class="section-sub">Set a challenge for distance, time or workouts, alone or as a team. Badges come in bronze, silver and gold, and your consistency level climbs with every week you train.</p>
+      <ul class="feature-list">
+        <li><strong>Solo and team challenges</strong> with a deadline</li>
+        <li><strong>23 badges</strong> for records, all-time totals and challenges</li>
+        <li><strong>A consistency level</strong> that drops if you miss a week</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="badges" data-play="seen" data-loop="1" data-hold="6000" aria-label="Challenges and badges"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit flip" style="--dot:var(--live)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Profile</span>
+      <h2 class="section-title">Your training, on your profile</h2>
+      <p class="section-sub">Your posts, your workouts and your best badges in one place, with your consistency level at the top.</p>
+      <ul class="feature-list">
+        <li><strong>@username</strong>, a short bio and what you train for</li>
+        <li><strong>Private accounts</strong> with follow requests</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="profile" data-play="seen" aria-label="A profile"></div>
+    </div>
+  </div>
+</section>
+
+<section class="fsplit" style="--dot:var(--c-carbs)">
+  <div class="container split-grid">
+    <div class="split-copy" data-reveal>
+      <span class="eyebrow">Story card</span>
+      <h2 class="section-title">Share it outside the app, too</h2>
+      <p class="section-sub">Any workout becomes a story card for Instagram: the route or your photo, the numbers, and a medal for a best time.</p>
+      <ul class="feature-list">
+        <li><strong>Straight to Instagram Stories</strong></li>
+        <li><strong>Or save it</strong> to your photos</li>
+      </ul>
+    </div>
+    <div class="split-dev">
+      <div class="iphone" data-phone="story" data-play="seen" data-loop="1" data-hold="7000" aria-label="A workout story card"></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-band alt">
+  <div class="container center" data-reveal>
+    <span class="eyebrow">Safety</span>
+    <h2 class="section-title">A space you can trust</h2>
+  </div>
+  <div class="container"><div class="mc-grid" data-reveal>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="lock"></span><h3 class="mc-t">Private accounts</h3><p class="mc-d">Only people you accept see your posts and workouts.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="people"></span><h3 class="mc-t">Follow requests</h3><p class="mc-d">Approve or decline each one.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="bell"></span><h3 class="mc-t">Blocking</h3><p class="mc-d">Blocked people cannot message you or see your posts.</p></div>
+    <div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="check"></span><h3 class="mc-t">Moderation</h3><p class="mc-d">Public posts are checked against our <a href="/guidelines/">community guidelines</a>.</p></div>
+  </div></div>
+</section>
+
+<section id="faq" class="feature-band">
+  <div class="container center" data-reveal>
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title">Community questions</h2>
+  </div>
+  <div class="faq" style="margin-top:40px" data-reveal>
+    <details open><summary>Is the fitness community public?</summary><p>You choose. Keep your account private and only people you accept will see your posts, or keep it public. Read the <a href="/guidelines/">community guidelines</a> and our <a href="/privacy-policy/">privacy policy</a>.</p></details>
+    <details><summary>What are challenges?</summary><p>Goals for distance, time or number of workouts, with a deadline. You can take them on alone or as a team, and finishing them earns badges.</p></details>
+    <details><summary>Can I share my workouts to Instagram?</summary><p>Yes. Any workout becomes a story card with your route or photo and the numbers, ready for Instagram Stories.</p></details>
+    <details><summary>Who can message me?</summary><p>People who follow you. If you block someone, they cannot message you and you will not see each other’s posts.</p></details>
+  </div>
+</section>
+
+<section class="cta stage" id="download">
   <div class="container">
-    <div class="split reverse">
-      <div>
-        <span class="eyebrow">Activity feed</span>
-        <h2 class="section-title">Share the run, celebrate together</h2>
-        <p class="section-sub">A feed built around your training — not noise. See your friends' workouts, drop a cheer and share your own with a route card that actually looks good.</p>
-        <ul class="feature-list">
-          <li><strong>Follow friends</strong> and react to their workouts with kudos and comments</li>
-          <li><strong>Save &amp; run friends' routes</strong> straight from the feed</li>
-          <li><strong>Shareable route cards</strong> to Instagram or WhatsApp in one tap</li>
-          <li><strong>Solo &amp; team challenges</strong> with live leaderboards</li>
-          <li><strong>Private by choice</strong> — private accounts with follow requests, plus per-post visibility</li>
-          <li><strong>A moderated space</strong> — every public post is checked against our <a href="/guidelines/" style="color:var(--accent)">community guidelines</a> before it goes live</li>
-        </ul>
-      </div>
-      <div class="phone-wrap">
-        <div class="feature-phone" data-shot-dest="community">
-          <div class="phone-top"><div class="dynamic-island"></div></div>
-          <div class="phone-screen"><img src="/assets/fitness-community-activity-feed.webp" alt="Fitness community app activity feed showing friends' workouts and cheers" loading="lazy" width="240" height="522"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band-alt">
-  <div class="container center">
-    <span class="eyebrow">Stay motivated</span>
-    <h2 class="section-title">Accountability, built in</h2>
-    <p class="section-sub">The features that make it easy to keep going when motivation dips.</p>
-  </div>
-  <div class="container" style="margin-top:48px">
-    <div class="cards-3" data-reveal>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5c4.5-2.2 8.5 2 14 0v9.5c-5.5 2-9.5-2.2-14 0"/></svg></div><div class="feat-title">Challenges &amp; teams</div><div class="feat-desc">Create or join a distance challenge, solo or as a team, and watch the leaderboard climb.</div></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><div class="feat-title">Cheers</div><div class="feat-desc">Send and receive cheers mid-activity — a little encouragement right when it helps.</div></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg></div><div class="feat-title">Year in review</div><div class="feat-desc">A shareable story of your year — distance, elevation, PRs and your longest streaks.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band-alt">
-  <div class="container center">
-    <h2 class="section-title">Better together with the rest of MyVitality</h2>
-  </div>
-  <div class="container" style="margin-top:40px">
-    <div class="cards-3" data-reveal>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20l-5 2V6l5-2 6 2 5-2v16l-5 2-6-2z"/><path d="M9 4v16M15 6v16"/></svg></div><div class="feat-title">Share real workouts</div><div class="feat-desc">Every GPS session becomes a route card worth posting.</div><a class="more" href="/workout-tracker/">Workout tracker →</a></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3 1.072-2.143 2.224-3.095 3.5-3.5-.61 2.317.238 3.5 1.5 4.5C16.5 11.2 17 12.25 17 14a5 5 0 1 1-10 0c0-.145.005-.317.02-.5z"/></svg></div><div class="feat-title">Build the habit</div><div class="feat-desc">Consistency is the goal — here's how to make it stick.</div><a class="more" href="/blog/build-workout-consistency/">Read the guide →</a></div>
-      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.6-9.2-8.4C1.1 8.3 2.8 5 6 5c2 0 3.2 1.2 4 2 .8-.8 2-2 4-2 3.2 0 4.9 3.3 3.2 6.6C19 15.4 12 20 12 20z"/></svg></div><div class="feat-title">Train sustainably</div><div class="feat-desc">Push with friends, but recover smart too.</div><a class="more" href="/recovery-tracker/">Recovery tracker →</a></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="container center"><span class="eyebrow">FAQ</span><h2 class="section-title">Community questions</h2></div>
-  <div class="faq" data-reveal style="margin-top:36px">
-    <details open><summary>Is the fitness community public?</summary><p>You choose. Follow friends and share with them, keep activities private, or post publicly — you control who sees each workout. See our <a href="/privacy-policy/">privacy policy</a>.</p></details>
-    <details><summary>What are challenges?</summary><p>Distance or activity goals you can do solo or as a team, with a live leaderboard to keep everyone motivated.</p></details>
-    <details><summary>Can I share my workouts to Instagram?</summary><p>Yes. Every workout becomes a clean route card you can share to Instagram, WhatsApp or anywhere in one tap.</p></details>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="container">
-    <h2>Train together, <span class="grad">stay consistent</span></h2>
-    <p>Free trial, then $9.99/month in your local currency — launching on iOS soon.</p>
-    <p style="position:relative"><a href="/#download" class="btn-primary" style="display:inline-flex">Get notified at launch →</a></p>
+    <h2>Train together, <span class="grad">stay consistent.</span></h2>
+    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+    <form class="waitlist-form" data-source="community_cta" style="margin:24px auto 0;justify-content:center">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
+    </form>
+    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+    <div class="g-signin g-signin-center" data-source="community_cta"></div>
+    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
   </div>
 </section>
 
@@ -151,16 +215,37 @@
         <a href="/" class="footer-brand"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
         <p class="footer-about">Fitness, recovery and community in one app. Track workouts, understand your body and stay consistent — built for everyday athletes.</p>
       </div>
-      <div class="footer-col"><h3>Product</h3>
-        <a href="/features/">Features</a><a href="/workout-tracker/">Workout tracker</a><a href="/recovery-tracker/">Recovery tracker</a><a href="/sleep-tracker/">Sleep tracker</a><a href="/community/">Community</a><a href="/pricing/">Pricing</a>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/features/">Features</a>
+        <a href="/workout-tracker/">Workout tracker</a>
+        <a href="/recovery-tracker/">Recovery tracker</a>
+        <a href="/sleep-tracker/">Sleep tracker</a>
+        <a href="/community/">Community</a>
+        <a href="/pricing/">Pricing</a>
       </div>
-      <div class="footer-col"><h3>Company</h3><a href="/about/">About</a><a href="/blog/">Blog</a><a href="mailto:egemizrak@icloud.com">Contact</a></div>
-      <div class="footer-col"><h3>Legal</h3><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="mailto:egemizrak@icloud.com">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/guidelines/">Community Guidelines</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© 2026 MyVitality. All rights reserved.</span><span><a href="https://myvitality.fit">myvitality.fit</a></span></div>
+  <div class="footer-bottom">
+    <span>© 2026 MyVitality. All rights reserved.</span>
+    <span><a href="https://myvitality.fit">myvitality.fit</a></span>
+  </div>
 </footer>
 
+<script src="/mvui.js" defer></script>
+<script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
 </body>
