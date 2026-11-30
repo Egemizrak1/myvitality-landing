@@ -1,0 +1,11 @@
+Placeholder photography from Unsplash (Unsplash License: free for commercial use, no attribution required).
+Replace with MyVitality's own photos before launch.
+
+hero.jpg  https://images.unsplash.com/photo-1530143311094-34d807799e8f
+road.jpg  https://images.unsplash.com/photo-1486218119243-13883505764c
+ride.jpg  https://images.unsplash.com/photo-1541625602330-2277a4c46182
+food.jpg  https://images.unsplash.com/photo-1546069901-ba9599a7e63c
+sleep.jpg  https://images.unsplash.com/photo-1520206183501-b80df61043c2
+track.jpg  https://images.unsplash.com/photo-1502904550040-7534597429ae
+lift.jpg  https://images.unsplash.com/photo-1517963879433-6ad2b056d712
+core.jpg  https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b

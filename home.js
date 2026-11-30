@@ -1,12 +1,11 @@
-/* Home page, second design (v2.css). Draws the medals with the app's own
-   medal code (screens.js, window.mvParts), lights tiles under the pointer,
-   and runs each tile's live bit only while the tile is on screen: the
-   recording clock, the flyover's playback, the food search, a like.
-   Under reduced motion everything stays still at its final state. */
+/* Home page (home.css). Draws the medals with the app's own medal code
+   (screens.js, window.mvParts) and runs each row's live bit only while the
+   row is on screen: the ride's clock, the flyover's playback, the food
+   search, a like. Under reduced motion everything stays at its final state. */
 (function () {
   'use strict';
   var d = document;
-  if (!d.body.classList.contains('v2')) return;
+  if (!d.body.classList.contains('v3')) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var P = window.mvParts || {}, IC = window.mvIcons || {};
 
@@ -15,35 +14,26 @@
     if (P.medal) { el.innerHTML = P.medal(a[0], a[1], a[2], +a[3], +a[4]); el.style.width = a[3] + 'px'; }
   });
 
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    [].forEach.call(d.querySelectorAll('.v2-tile'), function (t) {
-      t.addEventListener('pointermove', function (e) {
-        var r = t.getBoundingClientRect();
-        t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        t.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-  }
   if (reduce || !('IntersectionObserver' in window)) return;
 
   /* Each live bit: start(el) returns stop() */
   var LIVE = {
-    '.t-rec': function (t) {
+    'rec': function (t) {
       var clock = t.querySelector('[data-clock]'), hr = t.querySelector('.hr');
       var base = +clock.getAttribute('data-clock'), t0 = null, raf, beat = 0;
       var pad = function (n) { return (n < 10 ? '0' : '') + n; };
       var tick = function (now) {
         if (t0 === null) t0 = now;
-        var s = base + (now - t0) / 1000, m = Math.floor(s / 60), cs = Math.floor((s % 1) * 100);
-        clock.innerHTML = pad(m) + ':' + pad(Math.floor(s % 60)) + '<small>.' + pad(cs) + '</small>';
-        if (now - beat > 2200) { beat = now; hr.textContent = 150 + Math.round(Math.random() * 5); }
+        var s = Math.floor(base + (now - t0) / 1000);
+        clock.textContent = Math.floor(s / 60) + ':' + pad(s % 60);
+        if (now - beat > 2200) { beat = now; hr.textContent = 146 + Math.round(Math.random() * 5); }
         raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
       return function () { cancelAnimationFrame(raf); base += t0 === null ? 0 : (performance.now() - t0) / 1000; };
     },
-    '.t-fly': function (t) {
-      var fly = t.querySelector('.v2-fly'), svg = fly.querySelector('svg'), path = fly.querySelector('.rt');
+    'fly': function (t) {
+      var fly = t.querySelector('.h-fly'), svg = fly.querySelector('svg'), path = fly.querySelector('.rt');
       var mk = fly.querySelector('.mk'), bar = fly.querySelector('.bar em');
       var dist = fly.querySelector('.cols div:nth-child(1) b'), time = fly.querySelector('.cols div:nth-child(2) b');
       if (mk.parentNode !== fly) fly.appendChild(mk);
@@ -66,8 +56,8 @@
       }
       return function () { clearTimeout(wait); cancelAnimationFrame(raf); };
     },
-    '.t-food': function (t) {
-      var box = t.querySelector('.v2-food'), q = t.querySelector('[data-type]'), add = t.querySelector('.add');
+    'food': function (t) {
+      var box = t.querySelector('.ov-food'), q = t.querySelector('[data-type]'), add = t.querySelector('.add');
       var txt = q.getAttribute('data-type'), ts = [];
       var run = function () {
         var i = 0;
@@ -85,7 +75,7 @@
       run();
       return function () { ts.forEach(clearTimeout); ts = []; q.textContent = txt; box.classList.remove('typing'); };
     },
-    '.t-soc': function (t) {
+    'soc': function (t) {
       var lk = t.querySelector('.lk'), n = lk.querySelector('[data-likes]');
       var a = setTimeout(function () { lk.classList.add('on'); n.textContent = '129'; }, 1200);
       return function () { clearTimeout(a); lk.classList.remove('on'); n.textContent = '128'; };
@@ -93,12 +83,12 @@
   };
 
   Object.keys(LIVE).forEach(function (sel) {
-    var t = d.querySelector('.v2-tile' + sel); if (!t) return;
+    var t = d.querySelector('.h-row[data-row="' + sel + '"]'); if (!t) return;
     var stop = null;
     new IntersectionObserver(function (en) {
       var on = en[0].isIntersecting;
       if (on && !stop) stop = LIVE[sel](t);
       else if (!on && stop) { stop(); stop = null; }
-    }, { threshold: .35 }).observe(t);
+    }, { threshold: .3 }).observe(t);
   });
 })();
