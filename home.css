@@ -143,30 +143,40 @@ html.js .pillar:not(.in) .ov-lanes i { transform: scaleX(0); }
 html.js .h-media:not(.in) .ov-vital .ln { stroke-dashoffset: 1; }
 .ov-vital .dt { fill: var(--live); stroke: #fff; stroke-width: 2.5; }
 
-/* Flyover */
-.frame.dark { background: #1d2a1e; }
-.h-fly { position: absolute; inset: 0; overflow: hidden; }
-.h-fly .sky { position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(#5d8fc4, #a9c8e0 75%, #d9e6e6); }
-.h-fly .plane { position: absolute; left: -10%; right: -10%; top: 30%; height: 100%; transform-origin: 50% 0; transform: perspective(1100px) rotateX(48deg); background: #33452f; }
-.h-fly .plane svg { width: 100%; height: 100%; display: block; transform: scale(.8); transform-origin: 50% 45%; }
-.h-fly .river { fill: none; stroke: #2f5466; stroke-width: 18; stroke-linecap: round; }
-.h-fly .roads path { fill: none; stroke: #c9c3a6; stroke-opacity: .45; stroke-width: 4; }
-.h-fly .cas, .h-fly .rt { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.h-fly .cas { stroke: rgba(255,255,255,.9); stroke-width: 11; } .h-fly .rt { stroke: url(#hpace); stroke-width: 6.5; }
-.h-media.in .h-fly :is(.cas, .rt) { animation: hDraw 3.2s cubic-bezier(.45,0,.2,1) .5s forwards; }
-@keyframes hDraw { to { stroke-dashoffset: 0; } }
-.h-fly .st { fill: #fff; stroke: #34D399; stroke-width: 4; }
-.h-fly .mk { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 4px #fff, 0 6px 20px rgba(0,0,0,.45); opacity: 0; z-index: 2; }
-.h-fly .hud { position: absolute; left: 0; right: 0; top: 22px; text-align: center; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.3); }
-.h-fly .hud > b { font-size: 15px; }
-.h-fly .cols { display: flex; justify-content: center; gap: 28px; margin-top: 6px; }
-.h-fly .cols span { display: block; font-size: 11px; opacity: .85; } .h-fly .cols b { font-size: 26px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .h-fly .cols small { font-size: 12px; margin-left: 2px; }
-.h-fly .bar { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.94); color: #111; display: flex; align-items: center; gap: 12px; padding: 0 16px; z-index: 2; }
-.h-fly .bar svg { width: 15px; height: 15px; }
-.h-fly .bar i { flex: 1; height: 4px; border-radius: 2px; background: rgba(0,0,0,.12); position: relative; }
-.h-fly .bar em { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p, 0) * 100%); border-radius: 2px; background: #111; }
-.h-fly .bar em::after { content: ''; position: absolute; right: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: #111; }
-.h-fly .bar .x { font-size: 13px; font-weight: 600; }
+/* Flyover, as in the app (WorkoutFlyoverView.swift / WorkoutFlyoverMap.swift).
+   home.js draws the ground, the line and the fog with WebGL using the app's
+   camera; the sky behind it is the map's atmosphere (space, high and horizon
+   colours), the horizon sitting where that camera puts it (29% down). The
+   marker, header and playback bar are the app's, in points. */
+.frame.fv-frame { aspect-ratio: 4 / 5; background: #B8D4F0; }
+.fv { position: absolute; inset: 0; overflow: hidden; color: #fff; --my: 65%; --hz: 29%; }
+.fv-sky { position: absolute; inset: 0; background: linear-gradient(#122952 0%, #295C9E calc(var(--hz) * .5), #B8D4F0 var(--hz), #B8D4F0 100%); }
+.fv-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* no WebGL: the satellite picture, flat */
+.fv.flat .fv-gl { display: none; }
+.fv.flat .fv-sky { background: url(/assets/photos/reservoir.jpg) 50% 50% / cover; }
+.fv-mk { position: absolute; z-index: 2; left: 50%; top: var(--my); width: 25px; height: 25px; margin: -12.5px; border-radius: 50%; background: #5EE6CF; box-shadow: 0 0 0 4.5px #fff, 0 4px 14px rgba(0,0,0,.4); }
+.fv-btn { position: absolute; z-index: 3; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; }
+.fv-btn svg { width: 18px; height: 18px; } .fv-btn.l { left: 16px; } .fv-btn.r { right: 16px; }
+.fv-hud { position: absolute; z-index: 3; top: 60px; left: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.55); pointer-events: none; }
+.fv-hud .wm { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-brand); font-weight: 700; font-size: 19px; line-height: 1; }
+.fv-hud .wm img { width: 24px; height: 24px; filter: invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55)); }
+.fv-hud h4 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -.01em; line-height: 1.1; }
+.fv-hud .st { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.fv-hud .st div { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.fv-hud .st span { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.fv-hud .st b { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fv-hud .st em { font-style: normal; font-size: 17px; font-weight: 600; }
+.fv-ctl { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 12px; height: 52px; border-radius: 14px; background: #fff; color: #000; display: flex; align-items: center; gap: 12px; padding: 0 4px 0 6px; }
+.fv-ctl button { border: 0; background: none; color: inherit; padding: 0; cursor: pointer; font: inherit; }
+.fv-pp { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.fv-pp svg { width: 20px; height: 20px; } .fv-pp .pl { display: none; }
+.fv.paused .fv-pp .pa { display: none; } .fv.paused .fv-pp .pl { display: block; }
+.fv-ctl .sl { flex: 1; height: 4px; border-radius: 2px; background: #E5E5E5; position: relative; }
+.fv-ctl .sl i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--fp, 0) * 100%); border-radius: 2px; background: #000; }
+.fv-ctl .sl i::after { content: ''; position: absolute; right: -12px; top: -8px; width: 24px; height: 20px; border-radius: 10px; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.08); }
+.fv-sp { min-width: 44px; height: 44px; font-size: 17px !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
+.fv-credit { position: absolute; z-index: 3; right: 20px; bottom: 68px; font-size: 9px; color: rgba(255,255,255,.8); text-shadow: 0 0 3px rgba(0,0,0,.7); }
 
 /* ── Hero ──
    The photo (four runners against a bright sky) sits in a rounded frame.
@@ -285,6 +295,7 @@ html:not(:lang(en)) .h-hero h1 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.2rem);
   .h-row-in { grid-template-columns: 1fr; }
   .h-row.flip .h-media { order: 0; }
   .frame { aspect-ratio: 4 / 5; }
+  .frame.fv-frame { aspect-ratio: 9 / 16; }
   .pillars { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
   .pillars::-webkit-scrollbar { display: none; }
   .pillar { scroll-snap-align: center; }
@@ -311,5 +322,4 @@ html:not(:lang(en)) .h-hero h1 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.2rem);
 }
 @media (prefers-reduced-motion: reduce) {
   .ov-rec .live i, .ov-search .caret { animation: none; }
-  .h-fly :is(.cas, .rt) { stroke-dashoffset: 0; }
 }

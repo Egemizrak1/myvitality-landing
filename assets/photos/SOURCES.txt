@@ -11,3 +11,4 @@ sleep.jpg  https://images.unsplash.com/photo-1520206183501-b80df61043c2
 track.jpg  https://images.unsplash.com/photo-1502904550040-7534597429ae
 lift.jpg  https://images.unsplash.com/photo-1517963879433-6ad2b056d712
 core.jpg  https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b
+reservoir.jpg, reservoir-wide.jpg — USGS The National Map, USGSImageryOnly (USDA NAIP orthoimagery), public domain; Central Park Reservoir, 0.4 m/px and 4 m/px. Flyover route: the Reservoir running track, © OpenStreetMap contributors (ODbL), credited on the page.
