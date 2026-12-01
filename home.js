@@ -33,7 +33,11 @@
     var fd = fv.querySelector('[data-fd]'), fe = fv.querySelector('[data-fe]'), fg = fv.querySelector('[data-fg]');
     var ctl = fv.querySelector('.fv-ctl'), pp = fv.querySelector('.fv-pp'), sp = fv.querySelector('.fv-sp');
     var LIB = 'https://api.mapbox.com/mapbox-gl-js/v3.33.0/';
-    var BACK = 480, MIN_UP = 115, EXAG = 1.4, TOP = .3, DUR = 26000, HOLD = 1800, SLOTS = 240;
+    // The app chases from 480 m behind and 115 m up, nearly level with the
+    // ground. On the website's flat park loop that looked low and smeared
+    // (the owner, 2026-12-01: "bulanık, çok alçaktan"), so the camera here
+    // sits higher and looks down more steeply (about 58°).
+    var BACK = 600, MIN_UP = 380, EXAG = 1.4, TOP = .3, DUR = 26000, HOLD = 1800, SLOTS = 240;
     var rad = Math.PI / 180;
 
     // the route as [lon, lat], with metres along it
