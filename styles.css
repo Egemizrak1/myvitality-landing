@@ -246,9 +246,9 @@ section { padding: clamp(72px, 9.5vw, 128px) 0; }
    doesn't sit laptop-sized in a sea of margin. `zoom` re-layouts (text
    stays sharp) and scales px and rem uniformly — type, cards, phone
    mockups, spacing all keep their proportions. Below 1600px: unchanged. */
-@media (min-width: 1600px) { body { zoom: 1.1; } }
-@media (min-width: 1920px) { body { zoom: 1.25; } }
-@media (min-width: 2400px) { body { zoom: 1.5; } }
+@media (min-width: 1600px) { body { zoom: 1.1; --page-zoom: 1.1; } }
+@media (min-width: 1920px) { body { zoom: 1.25; --page-zoom: 1.25; } }
+@media (min-width: 2400px) { body { zoom: 1.5; --page-zoom: 1.5; } }
 .center { text-align: center; }
 .center .section-sub { margin-left: auto; margin-right: auto; }
 
