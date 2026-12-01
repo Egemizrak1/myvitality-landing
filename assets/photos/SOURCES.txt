@@ -13,4 +13,8 @@ cycling.jpg   Unsplash+ premium_photo-1661964220280-d640498f9556 (Getty Images),
 balance.jpg   Unsplash+ premium_photo-1674059547163-bcde40587d02 (Brock Wegner), owner's Unsplash+ licence
 swim.jpg      https://images.unsplash.com/photo-1716843975528-7c0f17de1f0f (Eugene Chystiakov, free licence)
 race.jpg      https://images.unsplash.com/photo-1792651809690-d385a5103a0c (Ulf Meyer, free licence; race bibs show a third-party event brand, not named in our copy)
+together.jpg  Unsplash+ Getty Images 6b0Vh71VUEk (two hikers, selfie), owner's Unsplash+ licence; Community page top
+calm.jpg      Unsplash NlNYWD3ONXc (Abhayaranya Yoga Ashram, yoga class in a hall), free licence; Recovery page top
+groups.jpg    Unsplash HIugtasuIOA (Marea Wellness, outdoor yoga group at sunset), free licence; Community "Groups"
+crowd.jpg     Unsplash laxDhpYqZZc (Mike Cox, runners in a city race from behind), free licence; Community "Challenges"
 reservoir.jpg — USGS The National Map, USGSImageryOnly (USDA NAIP orthoimagery), public domain; Central Park Reservoir, 0.4 m/px. Only the still picture shown where the flyover map cannot run (no WebGL). The flyover itself is a Mapbox map (Mapbox GL JS, Satellite Streets + Mapbox terrain, the app's public token), with Mapbox's logo and attribution on it. Flyover route: the Reservoir running track, © OpenStreetMap contributors (ODbL), covered by that attribution.

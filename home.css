@@ -390,6 +390,28 @@ html:not(:lang(en)) .p-hero h1 { font-size: clamp(2.4rem, 1.1rem + 4.4vw, 5rem);
 .p-stage .iphone { --z: .66; }
 .p-stage.p-card .membership-card { margin: 0; width: min(560px, 100%); }
 
+/* A photo in place of the stage (Community, Recovery), like the home
+   page's hero: the picture settles from a slight zoom and an app card
+   hangs off its lower edge */
+.p-photo { position: relative; display: flex; flex-direction: column; margin: clamp(44px, 5vw, 72px) 12px 0; }
+.p-pic { position: relative; overflow: hidden; border-radius: var(--frame-r); aspect-ratio: 16 / 9; background: #e9e9ea; isolation: isolate; }
+.p-pic .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
+.p-photo .ov { position: relative; z-index: 2; left: auto; top: auto; right: auto; bottom: auto; align-self: flex-end; margin: -72px clamp(16px, 3vw, 48px) 0 0; }
+.p-ov-row { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .p-pic .ph { animation: hZoom 2.8s var(--spring) both; }
+  .p-photo .ov { animation: hUp 1.1s var(--spring) .45s both; }
+  .p-photo .rg .pr { animation: hRing 1.6s var(--spring) .8s both; }
+  html.booting :is(.p-pic .ph, .p-photo .ov, .p-photo .rg .pr) { animation-play-state: paused; }
+}
+@media (max-width: 899px) { .p-pic { aspect-ratio: 3 / 2; } }
+@media (max-width: 640px) {
+  .p-photo { margin: 40px 8px 0; }
+  .p-pic { aspect-ratio: 4 / 5; }
+  .p-pic .ph { object-position: var(--pos-m, var(--pos)); }
+  .p-photo .ov { align-self: stretch; width: auto; margin: -56px 12px 0; }
+}
+
 /* ── A phone in a row: the frame is grey, sized by the phone ── */
 .frame.pf { aspect-ratio: auto; background: #F5F5F7; display: flex; align-items: center; justify-content: center; padding: clamp(36px, 4.5vw, 60px) 16px; }
 .frame.pf .iphone { --z: .64; }
