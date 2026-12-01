@@ -1,7 +1,7 @@
-/* Home page (home.css). Draws the medals with the app's own medal code
-   (screens.js, window.mvParts) and runs each row's live bit only while the
-   row is on screen: the ride's clock, the flyover's playback, the food
-   search, a like. Under reduced motion everything stays still (the flyover
+/* Home page and the inner pages (home.css). Draws the medals with the app's
+   own medal code (screens.js, window.mvParts) and runs each row's live bit
+   only while the row is on screen: the ride's clock, the flyover's playback
+   (a Mapbox map), the food search, a like. Under reduced motion everything stays still (the flyover
    shows one frame of the run). */
 (function () {
   'use strict';
@@ -15,193 +15,175 @@
     if (P.medal) { el.innerHTML = P.medal(a[0], a[1], a[2], +a[3], +a[4]); el.style.width = a[3] + 'px'; }
   });
 
-  /* Flyover, drawn the way the app's map draws it (WorkoutFlyoverMap.swift):
-     a camera 480 m behind the runner and 115 m up, Mapbox's 36.87 degree
-     field of view, the runner held at 65% of the height, the heading taken
-     from 30 m behind to 150 m ahead and eased in (0.9 s). The ground is two
-     satellite pictures (sharp near the track, coarse to the horizon) that
-     fade into the atmosphere's horizon colour with distance; the line is
-     the app's black casing and teal trace, drawn up to the runner.
-     World units are metres: x east, z south, y up. */
+  /* Flyover, drawn with Mapbox GL JS the way the app draws it with the
+     Mapbox Maps SDK (WorkoutFlyoverMap.swift): Satellite Streets cut down to
+     the photo and place names, Mapbox terrain at 1.4x, the app's atmosphere
+     colours, the walked line in black and teal up to the runner, and the
+     app's follow camera: 480 m behind, at least 115 m up (60 m more than the
+     ground behind rises), Mapbox's 36.87 degree field of view, the runner
+     held at 65% of the height, heading from 30 m behind to 150 m ahead and
+     turning at most 30 degrees a second. Elevation gain and gradient come
+     from the map's terrain, as in the app. The map script (Mapbox GL JS)
+     loads only when the row is a screen away; without WebGL or the map, a
+     still satellite picture shows instead. */
   var FLY = (function () {
     var fv = d.querySelector('.fv'); if (!fv) return null;
-    var cv = fv.querySelector('.fv-gl'), A = function (k) { return fv.getAttribute('data-' + k); };
+    var A = function (k) { return fv.getAttribute('data-' + k); };
+    var box = fv.querySelector('.fv-map');
     var fd = fv.querySelector('[data-fd]'), fe = fv.querySelector('[data-fe]'), fg = fv.querySelector('[data-fg]');
     var ctl = fv.querySelector('.fv-ctl'), pp = fv.querySelector('.fv-pp'), sp = fv.querySelector('.fv-sp');
-    var MPP = +A('mpp'), KM = +A('len') / 1000;
-    var BACK = 480, UP = 115, TAN = 1 / 3, SHIFT = .3, DUR = 26000, HOLD = 1800, STEP = 1.5;
-    var FOG = [.722, .831, .941], FOG_NEAR = 700, FOG_FAR = 2600;
+    var LIB = 'https://api.mapbox.com/mapbox-gl-js/v3.33.0/';
+    var BACK = 480, MIN_UP = 115, EXAG = 1.4, TOP = .3, DUR = 26000, HOLD = 1800, SLOTS = 240;
+    var rad = Math.PI / 180;
 
-    // (fog distance per pixel: across a big quad, per-corner values would
-    // blend into one far, fully fogged value)
-    // the route, in metres, with distance along it
-    var P = A('route').split(' ').map(function (s) { var a = s.split(','); return [a[0] * MPP, a[1] * MPP]; });
+    // the route as [lon, lat], with metres along it
+    var R = A('route').split(' ').map(function (s) { var a = s.split(','); return [+a[0], +a[1]]; });
+    function hav(a, b) {
+      var p1 = a[1] * rad, p2 = b[1] * rad, dl = (b[0] - a[0]) * rad;
+      var h = Math.pow(Math.sin((p2 - p1) / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin(dl / 2), 2);
+      return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
+    }
     var cum = [0];
-    for (var i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
-    var L = cum[cum.length - 1];
+    for (var i = 1; i < R.length; i++) cum.push(cum[i - 1] + hav(R[i - 1], R[i]));
+    var L = cum[cum.length - 1], KM = L / 1000;
     function at(s) {
       s = Math.max(0, Math.min(L, s));
       var lo = 0, hi = cum.length - 1;
       while (hi - lo > 1) { var m = (lo + hi) >> 1; if (cum[m] <= s) lo = m; else hi = m; }
       var f = (s - cum[lo]) / ((cum[hi] - cum[lo]) || 1);
-      return [P[lo][0] + (P[hi][0] - P[lo][0]) * f, P[lo][1] + (P[hi][1] - P[lo][1]) * f];
+      return [R[lo][0] + (R[hi][0] - R[lo][0]) * f, R[lo][1] + (R[hi][1] - R[lo][1]) * f];
+    }
+    function wrap(x) { x %= 360; return x >= 180 ? x - 360 : x < -180 ? x + 360 : x; }
+    function bearing(a, b) {
+      var dl = (b[0] - a[0]) * rad, p1 = a[1] * rad, p2 = b[1] * rad;
+      return Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / rad;
+    }
+    function heading(s) { return bearing(at(s - Math.min(30, L * .3)), at(s + Math.min(150, L * .45))); }
+    function offset(p, m, brg) {
+      var ad = m / 6371000, la = p[1] * rad, an = brg * rad;
+      var la2 = Math.asin(Math.sin(la) * Math.cos(ad) + Math.cos(la) * Math.sin(ad) * Math.cos(an));
+      var dl = Math.atan2(Math.sin(an) * Math.sin(ad) * Math.cos(la), Math.cos(ad) - Math.sin(la) * Math.sin(la2));
+      return [wrap(p[0] + dl / rad), la2 / rad];
     }
 
-    var gl = null;
-    try { gl = cv.getContext('webgl2', { antialias: true }) || cv.getContext('webgl', { antialias: true }); } catch (e) {}
-    if (!gl) { fv.classList.add('flat'); return { play: function () { return function () {}; } }; }
-    var GL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-
-    function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
-    var prog = gl.createProgram();
-    gl.attachShader(prog, shader(gl.VERTEX_SHADER,
-      'attribute vec3 aP;attribute vec2 aT;uniform mat4 uM;varying vec2 vT;varying vec3 vW;' +
-      'void main(){vT=aT;vW=aP;gl_Position=uM*vec4(aP,1.0);}'));
-    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
-      'precision highp float;uniform sampler2D uTex;uniform vec4 uCol;uniform float uTexOn;uniform float uEdge;' +
-      'uniform vec3 uFog;uniform vec2 uFogR;uniform vec3 uEye;varying vec2 vT;varying vec3 vW;' +
-      'void main(){vec4 c=mix(uCol,texture2D(uTex,vT),uTexOn);' +
-      'float e=uEdge>0.0?smoothstep(0.0,uEdge,min(min(vT.x,1.0-vT.x),min(vT.y,1.0-vT.y))):1.0;' +
-      'float a=c.a*e;gl_FragColor=vec4(mix(c.rgb,uFog,smoothstep(uFogR.x,uFogR.y,length(vW-uEye)))*a,a);}'));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { fv.classList.add('flat'); return { play: function () { return function () {}; } }; }
-    gl.useProgram(prog);
-    var U = {}; ['uM', 'uEye', 'uTex', 'uCol', 'uTexOn', 'uEdge', 'uFog', 'uFogR'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
-    var aP = gl.getAttribLocation(prog, 'aP'), aT = gl.getAttribLocation(prog, 'aT');
-    gl.uniform3fv(U.uFog, FOG); gl.uniform2f(U.uFogR, FOG_NEAR, FOG_FAR); gl.uniform1i(U.uTex, 0);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    function buf(data, kind) { var b = gl.createBuffer(); gl.bindBuffer(kind || gl.ARRAY_BUFFER, b); gl.bufferData(kind || gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
-
-    // ground: a picture laid flat, x0/z0 its top-left corner in metres
-    function ground(src, x0, z0, w, h, edge) {
-      var g = { edge: edge, ready: false,
-        pos: buf(new Float32Array([x0, 0, z0, x0 + w, 0, z0, x0, 0, z0 + h, x0 + w, 0, z0 + h])),
-        uv: buf(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])), tex: gl.createTexture() };
-      var img = new Image();
-      img.onload = function () {
-        var src = img;
-        if (!GL2) { // WebGL 1 can only mip-map power-of-two pictures
-          var c = d.createElement('canvas'); c.width = c.height = 2048;
-          c.getContext('2d').drawImage(img, 0, 0, 2048, 2048); src = c;
-        }
-        gl.bindTexture(gl.TEXTURE_2D, g.tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        var an = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
-        if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-        g.ready = true; draw();
-      };
-      g.load = function () { if (!img.src) img.src = src; };
-      return g;
+    var map = null, ready = false, started = false;
+    var p = 0, e = 0, head = null, up = null, upWant = MIN_UP, paused = false, speed = 1;
+    var lastClear = 0, lastTerrain = 0, profile = [];
+    function flat() { fv.classList.add('flat'); }
+    function lib(done) {
+      if (window.mapboxgl) return done();
+      var css = d.createElement('link'); css.rel = 'stylesheet'; css.href = LIB + 'mapbox-gl.css'; d.head.appendChild(css);
+      var js = d.createElement('script'); js.src = LIB + 'mapbox-gl.js'; js.async = true;
+      js.onload = done; js.onerror = flat; d.head.appendChild(js);
     }
-    var wideM = +A('wmpp') * +A('wpx');
-    var wide = ground(A('wide'), A('wx') * MPP, A('wy') * MPP, wideM, wideM, .06);
-    var near = ground(A('near'), 0, 0, A('nw') * MPP, A('nh') * MPP, .04);
-
-    // the line: a ribbon on the ground, sampled every STEP metres
-    var N = Math.floor(L / STEP) + 1, C = [];
-    for (i = 0; i < N; i++) C.push(at(i * STEP));
-    function ribbon(width) {
-      var v = new Float32Array(N * 6), h = width / 2;
-      for (var i = 0; i < N; i++) {
-        var a = C[Math.max(0, i - 1)], b = C[Math.min(N - 1, i + 1)];
-        var tx = b[0] - a[0], tz = b[1] - a[1], k = h / (Math.hypot(tx, tz) || 1);
-        v.set([C[i][0] - tz * k, .05, C[i][1] + tx * k, C[i][0] + tz * k, .05, C[i][1] - tx * k], i * 6);
-      }
-      return buf(v);
-    }
-    // widths: the app's 12 and 7 points at the runner's scale
-    var MPT = Math.hypot(BACK, UP) / (1.5 * 852);
-    var cas = ribbon(12 * MPT), trace = ribbon(7 * MPT);
-    var idx = new Uint16Array((N - 1) * 6);
-    for (i = 0; i < N - 1; i++) idx.set([2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2], i * 6);
-    var ibuf = buf(idx, gl.ELEMENT_ARRAY_BUFFER);
-
-    function mul(a, b) {
-      var o = new Float32Array(16);
-      for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++)
-        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
-      return o;
-    }
-    function camera(eye, tg, aspect) {
-      var z = [eye[0] - tg[0], eye[1] - tg[1], eye[2] - tg[2]], zl = Math.hypot(z[0], z[1], z[2]);
-      z = [z[0] / zl, z[1] / zl, z[2] / zl];
-      var x = [z[2], 0, -z[0]], xl = Math.hypot(x[0], x[2]); x = [x[0] / xl, 0, x[2] / xl];
-      var y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
-      var dot = function (a) { return a[0] * eye[0] + a[1] * eye[1] + a[2] * eye[2]; };
-      var V = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x), -dot(y), -dot(z), 1];
-      // Mapbox's frustum, moved up so the target sits 15% below the middle
-      var n = 2, f = 9000, t = n * TAN, r = t * aspect, b2 = -t + SHIFT * t, t2 = t + SHIFT * t;
-      var Pm = [n / r, 0, 0, 0, 0, 2 * n / (t2 - b2), 0, 0, 0, (t2 + b2) / (t2 - b2), -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0];
-      return mul(Pm, V);
-    }
-
-    var p = 0, head = null, paused = false, speed = 1, w = 0, h = 0, sView = 0;
-    function size() {
-      var r = Math.min(window.devicePixelRatio || 1, 2), cw = cv.clientWidth, ch = cv.clientHeight;
-      if (cw && ch && (cw * r !== w || ch * r !== h)) { w = cv.width = Math.round(cw * r); h = cv.height = Math.round(ch * r); }
-    }
-    function heading(s) { var a = at(s - 30), b = at(s + 150); return Math.atan2(b[1] - a[1], b[0] - a[0]); }
-    function draw() {
-      size(); if (!w) return;
-      var s = sView, tg = at(s), hd = head === null ? heading(s) : head;
-      var eye = [tg[0] - Math.cos(hd) * BACK, UP, tg[1] - Math.sin(hd) * BACK];
-      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniformMatrix4fv(U.uM, false, camera(eye, [tg[0], 0, tg[1]], w / h));
-      gl.uniform3fv(U.uEye, eye);
-      gl.enableVertexAttribArray(aP);
-      [wide, near].forEach(function (g) {
-        if (!g.ready) return;
-        gl.bindBuffer(gl.ARRAY_BUFFER, g.pos); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, g.uv); gl.enableVertexAttribArray(aT); gl.vertexAttribPointer(aT, 2, gl.FLOAT, false, 0, 0);
-        gl.bindTexture(gl.TEXTURE_2D, g.tex); gl.uniform1f(U.uTexOn, 1); gl.uniform1f(U.uEdge, g.edge);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      });
-      var k = Math.min(N - 1, Math.floor(s / STEP));
-      if (k > 0) {
-        gl.disableVertexAttribArray(aT); gl.vertexAttrib2f(aT, .5, .5);
-        gl.uniform1f(U.uTexOn, 0); gl.uniform1f(U.uEdge, 0);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf);
-        [[cas, [0, 0, 0, .92]], [trace, [.37, .90, .81, 1]]].forEach(function (l) {
-          gl.bindBuffer(gl.ARRAY_BUFFER, l[0]); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
-          gl.uniform4fv(U.uCol, l[1]); gl.drawElements(gl.TRIANGLES, k * 6, gl.UNSIGNED_SHORT, 0);
+    function start() {
+      if (started) return; started = true;
+      lib(function () {
+        var mb = window.mapboxgl; if (!mb) return flat();
+        mb.accessToken = A('token');
+        try {
+          map = new mb.Map({ container: box, style: 'mapbox://styles/mapbox/satellite-streets-v12', projection: 'mercator',
+            interactive: false, attributionControl: false, fadeDuration: 0, maxPitch: 85,
+            center: at(0), zoom: 15, pitch: 76, bearing: heading(0) });
+        } catch (err) { return flat(); }
+        map.addControl(new mb.AttributionControl({ compact: true }), 'bottom-right');
+        map.on('error', function () { if (!ready) flat(); });
+        map.on('style.load', function () {
+          // Satellite Streets, reduced to the photo and place names
+          var names = ['settlement', 'state-label', 'country-label', 'natural', 'water'];
+          map.getStyle().layers.forEach(function (l) {
+            var keep = l.type === 'raster' || l.type === 'background' ||
+              (l.type === 'symbol' && names.some(function (n) { return l.id.indexOf(n) >= 0; }));
+            if (!keep) map.setLayoutProperty(l.id, 'visibility', 'none');
+          });
+          map.setFog({ color: 'rgb(184, 212, 240)', 'high-color': 'rgb(41, 92, 158)', 'space-color': 'rgb(18, 41, 82)',
+            'horizon-blend': .06, 'star-intensity': 0, range: [1, 12] });
+          map.addSource('terrain-dem', { type: 'raster-dem', url: 'mapbox://mapbox.mapbox-terrain-dem-v1', tileSize: 512 });
+          map.setTerrain({ source: 'terrain-dem', exaggeration: EXAG });
+          map.addSource('route', { type: 'geojson', lineMetrics: true,
+            data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: R } } });
+          [['casing', 'rgba(0, 0, 0, .92)', 12], ['trace', '#5EE6CF', 7]].forEach(function (l) {
+            map.addLayer({ id: l[0], type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
+              paint: { 'line-color': l[1], 'line-width': l[2], 'line-trim-offset': [0, 1] } });
+          });
+          render(0);
+          // show the map (and start the run) once the pictures in view have
+          // loaded, or after 5 s whatever has come
+          var shown = function () {
+            if (ready) return;
+            ready = true; fv.classList.add('ready'); map.off('render', check);
+          };
+          var check = function () { if (map.areTilesLoaded()) shown(); };
+          map.on('render', check); setTimeout(shown, 5000);
         });
-      }
+      });
     }
-    function show(e, dt) {
-      sView = e * L;
-      var want = heading(sView);
-      if (head === null || !dt) head = want;
-      else {
-        var dl = Math.atan2(Math.sin(want - head), Math.cos(want - head));
-        head += dl * (1 - Math.exp(-dt / 900));
+
+    function elev(ll, exaggerated) {
+      var v = map.queryTerrainElevation(ll, { exaggerated: exaggerated });
+      return v === null || v === undefined || isNaN(v) ? null : v;
+    }
+    // Keep the runner on the line while the camera rises over ground behind it
+    function clearance(c, hd) {
+      var a = elev(offset(c, BACK, hd + 180), true), b = elev(c, true);
+      return Math.max(MIN_UP, (a !== null && b !== null ? a - b : 0) + 60);
+    }
+    function terrain(f) {
+      var alt = function (x) { return elev(at(Math.max(0, Math.min(1, x)) * L), false); };
+      var here = alt(f), slot = Math.round(Math.max(0, Math.min(1, f)) * SLOTS);
+      if (here !== null) profile[slot] = here;
+      var climbed = null, prev = null;
+      for (var i = 0; i <= slot; i++) {
+        var h = profile[i]; if (h === undefined || h === null) continue;
+        climbed = (climbed || 0) + Math.max(0, h - (prev === null ? h : prev)); prev = h;
       }
-      draw();
+      if (climbed !== null) fe.textContent = Math.round(climbed);
+      var w = 35 / L, s0 = Math.max(0, f - w), s1 = Math.min(1, f + w), lo = alt(s0), hi = alt(s1);
+      if (lo !== null && hi !== null) { var g = Math.round((hi - lo) / ((s1 - s0) * L) * 100); fg.textContent = g === 0 ? '0' : g; }
+    }
+
+    // draw the run at progress e (0-1); dt = ms since the last frame while playing, 0 for a jump
+    function render(dt) {
       fd.textContent = (e * KM).toFixed(1);
-      fe.textContent = Math.round(e * 6);
-      var g = Math.round(Math.sin(e * Math.PI * 6) * 1.3); fg.textContent = g === 0 ? '0' : g;
       ctl.style.setProperty('--fp', e.toFixed(4));
+      if (!map || !map.getLayer('trace')) return;
+      var now = performance.now(), cont = dt > 0 && dt < 250, s = e * L, c = at(s), want = heading(s);
+      if (head === null || !cont) head = want;
+      else {
+        var delta = wrap(want - head), step = Math.min(30 * dt / 1000, Math.abs(delta) * (1 - Math.exp(-dt / 900)));
+        head = wrap(head + (delta < 0 ? -step : step));
+      }
+      if (!cont || now - lastClear > 200) { upWant = clearance(c, head); lastClear = now; }
+      if (up === null || !cont) up = upWant;
+      else up += (upWant - up) * (1 - Math.exp(-dt / 1000 / (upWant > up ? .35 : .6)));
+      ['casing', 'trace'].forEach(function (id) { map.setPaintProperty(id, 'line-trim-offset', [Math.min(1, e), 1]); });
+      var hpx = box.clientHeight || 600, ray = Math.hypot(BACK, up);
+      var earth = 40075016.686 * Math.max(.08, Math.cos(c[1] * rad));
+      map.jumpTo({ center: c, zoom: Math.min(19, Math.log2(earth * 1.5 * hpx / (512 * ray))), bearing: head,
+        pitch: Math.atan2(BACK, up) / rad, padding: { top: hpx * TOP, left: 0, bottom: 0, right: 0 } });
+      if (!cont || now - lastTerrain > 220) { lastTerrain = now; terrain(e); }
     }
+
     pp.addEventListener('click', function () {
       paused = !paused; fv.classList.toggle('paused', paused);
       pp.setAttribute('aria-label', paused ? 'Play' : 'Pause');
     });
     sp.addEventListener('click', function () { speed = speed === 1 ? 2 : speed === 2 ? .5 : 1; sp.textContent = speed + 'x'; });
-    window.addEventListener('resize', function () { w = 0; draw(); });
 
     return {
-      load: function (still) { if (still) show(.4, 0); wide.load(); near.load(); },
+      // load the map; under reduced motion it shows one still moment of the run
+      load: function (still) { if (still) e = .4; start(); },
       play: function () {
         var raf, last = null;
-        wide.load(); near.load();
+        start();
         function frame(now) {
           var dt = last === null ? 16.7 : Math.min(64, now - last); last = now;
-          if (!paused) { p += dt * speed / DUR; if (p > 1 + HOLD / DUR) { p = 0; head = null; } }
-          show(Math.min(1, p), dt);
+          if (!paused && ready) {
+            p += dt * speed / DUR;
+            if (p > 1 + HOLD / DUR) { p = 0; head = null; up = null; profile = []; dt = 0; }
+          }
+          e = Math.min(1, p);
+          render(dt);
           raf = requestAnimationFrame(frame);
         }
         raf = requestAnimationFrame(frame);
@@ -209,7 +191,7 @@
       }
     };
   })();
-  // load the pictures a screen before the row arrives; under reduced motion show one still frame
+  // load the map a screen before the row arrives; under reduced motion show one still frame
   if (FLY && FLY.load) {
     var fvRow = d.querySelector('.fv');
     if ('IntersectionObserver' in window) {

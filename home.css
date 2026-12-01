@@ -147,16 +147,22 @@ html.js .h-media:not(.in) .ov-vital .ln { stroke-dashoffset: 1; }
 .ov-vital .dt { fill: var(--live); stroke: #fff; stroke-width: 2.5; }
 
 /* Flyover, as in the app (WorkoutFlyoverView.swift / WorkoutFlyoverMap.swift).
-   home.js draws the ground, the line and the fog with WebGL using the app's
-   camera; the sky behind it is the map's atmosphere (space, high and horizon
-   colours), the horizon sitting where that camera puts it (29% down). The
-   marker, header and playback bar are the app's, in points. */
+   home.js draws it with Mapbox GL JS, as the app does with the Mapbox Maps
+   SDK: satellite, terrain, the app's atmosphere and its follow camera. The
+   sky gradient shows until the map has loaded, then the map fades in over
+   it. The marker, header and playback bar are the app's, in points; Mapbox's
+   logo and credit sit just above the bar. */
 .frame.fv-frame { aspect-ratio: 4 / 5; background: #B8D4F0; }
 .fv { position: absolute; inset: 0; overflow: hidden; color: #fff; --my: 65%; --hz: 29%; }
 .fv-sky { position: absolute; inset: 0; background: linear-gradient(#122952 0%, #295C9E calc(var(--hz) * .5), #B8D4F0 var(--hz), #B8D4F0 100%); }
-.fv-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* no WebGL: the satellite picture, flat */
-.fv.flat .fv-gl { display: none; }
+.fv .fv-map { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; } /* .fv: Mapbox's own CSS, loaded later, sets .mapboxgl-map to position: relative */
+.fv.ready .fv-map { opacity: 1; }
+.fv-map .mapboxgl-canvas { outline: none; }
+.fv .mapboxgl-ctrl-bottom-left, .fv .mapboxgl-ctrl-bottom-right { bottom: 64px; }
+.fv .mapboxgl-ctrl-attrib.mapboxgl-compact { margin: 0 12px 6px 0; }
+.fv .mapboxgl-ctrl-logo { margin: 0 0 6px 12px !important; }
+/* no WebGL or no map: a still satellite picture */
+.fv.flat .fv-map { display: none; }
 .fv.flat .fv-sky { background: url(/assets/photos/reservoir.jpg) 50% 50% / cover; }
 .fv-mk { position: absolute; z-index: 2; left: 50%; top: var(--my); width: 25px; height: 25px; margin: -12.5px; border-radius: 50%; background: #5EE6CF; box-shadow: 0 0 0 4.5px #fff, 0 4px 14px rgba(0,0,0,.4); }
 .fv-btn { position: absolute; z-index: 3; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; }
@@ -179,7 +185,6 @@ html.js .h-media:not(.in) .ov-vital .ln { stroke-dashoffset: 1; }
 .fv-ctl .sl i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--fp, 0) * 100%); border-radius: 2px; background: #000; }
 .fv-ctl .sl i::after { content: ''; position: absolute; right: -12px; top: -8px; width: 24px; height: 20px; border-radius: 10px; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.08); }
 .fv-sp { min-width: 44px; height: 44px; font-size: 17px !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
-.fv-credit { position: absolute; z-index: 3; right: 20px; bottom: 68px; font-size: 9px; color: rgba(255,255,255,.8); text-shadow: 0 0 3px rgba(0,0,0,.7); }
 
 /* ── Hero ──
    The photo (four runners against a bright sky) sits in a rounded frame.
