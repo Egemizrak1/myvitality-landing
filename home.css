@@ -259,7 +259,21 @@ html:not(:lang(en)) .h-hero h1 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.2rem);
 /* ── Apple Watch ── */
 .h-watch { background: #F5F5F7; padding: clamp(80px, 10vw, 150px) 0; margin: 0 12px; border-radius: var(--frame-r); overflow: hidden; }
 .h-watch-dev { display: flex; justify-content: center; padding: 56px 0 72px; }
-.h-watch-dev .watch { --wz: 1.0714; }
+/* The watch is Apple's own product image (Apple Design Resources, Series 11
+   46 mm Jet Black aluminium, black Sport Band), used as Apple's marketing
+   guidelines ask: as is, uncropped, no added shadow, reflection or motion
+   on the device; only the app on its screen moves. Laid out in watch
+   points: the 560 x 880 image is 280 x 440 pt and its transparent window,
+   at (36, 96), is the 208 x 248 pt display, the app screen's own size.
+   The drawn hardware from ui.css (band, crown, button, glass) is hidden. */
+.h-watch-dev .watch.s11 { --wz: 1.0714; width: 280px; height: 440px; filter: none; }
+.watch.s11 :is(.band, .crown, .side-btn) { display: none; }
+.watch.s11 .case { left: 36px; top: 96px; width: 208px; height: 248px; padding: 0; border-radius: 46px; background: #000; box-shadow: none; }
+.watch.s11 .glass { padding: 0; border-radius: inherit; background: #000; box-shadow: none; }
+.watch.s11 .glass::after { display: none; }
+.watch.s11::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: url(/assets/devices/apple-watch-s11-46mm-jet-black.png) 0 0 / 100% 100% no-repeat; }
+.v3 .footer-legal { max-width: var(--maxw); margin: 14px auto 0; padding: 0 clamp(20px,5vw,28px); color: var(--muted); font-size: .78rem; }
 .h-watch-list { max-width: 860px; margin: 0 auto; }
 .h-watch-list .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin-top: 0; }
 
@@ -304,7 +318,7 @@ html:not(:lang(en)) .h-hero h1 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.2rem);
   .pillars::-webkit-scrollbar { display: none; }
   .pillar { scroll-snap-align: center; }
   .h-watch-list .feature-list { grid-template-columns: 1fr; }
-  .h-watch-dev .watch { --wz: .9; }
+  .h-watch-dev .watch.s11 { --wz: .9; }
   .h-watch-dev { padding: 40px 0 48px; }
 }
 @media (max-width: 640px) {
