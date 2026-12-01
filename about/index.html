@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
   <title>About MyVitality — The Story Behind the All-in-One App</title>
   <meta name="description" content="MyVitality is an independent fitness app for iPhone and Apple Watch, built to replace several disconnected apps with one. Our mission, our approach to your data and how to reach us.">
   <link rel="canonical" href="https://myvitality.fit/about/">
@@ -25,8 +25,9 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script src="/vt.js"></script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.light.css">
   <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/home.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -37,8 +38,9 @@
   { "@context":"https://schema.org","@type":"Organization","name":"MyVitality","url":"https://myvitality.fit/","logo":"https://myvitality.fit/icon-192.png","email":"egemizrak@icloud.com" }
   </script>
 </head>
-<body>
+<body class="v3 page">
 
+<div class="h-top"><span>Now in private beta · iPhone and Apple Watch</span><a href="#download">Join the beta</a></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
@@ -58,21 +60,15 @@
 
 <main id="main">
 
-<header class="stage hero2 sub">
-  <div class="hero2-glow" aria-hidden="true"></div>
-  <div class="container hero2-grid">
-    <div class="hero2-copy">
-      <div class="crumbs"><a href="/">Home</a> / <span>About</span></div>
-      <span class="eyebrow">About</span>
-      <h1>One app, <span class="grad">instead of five.</span></h1>
-      <p class="lede">MyVitality is an independent fitness app for iPhone and Apple Watch, built around a simple frustration: training, recovery, sleep and food all affect each other, but they live in apps that never talk.</p>
-      
-    </div>
-    <div class="hero2-devices" aria-hidden="false">
-      <div class="iphone" data-phone="home" data-play="seen" aria-label="The Home tab"></div>
-      <div class="watch" data-watch="today"></div>
-    </div>
+<header class="p-hero">
+  <div class="container p-hero-copy" data-reveal>
+    <div class="crumbs"><a href="/">Home</a> / <span>About</span></div>
+    <span class="eyebrow">About</span>
+    <h1>One app, <span class="grad">instead of five.</span></h1>
+    <p class="lede">MyVitality is an independent fitness app for iPhone and Apple Watch, built around a simple frustration: training, recovery, sleep and food all affect each other, but they live in apps that never talk.</p>
+    
   </div>
+  <div class="p-stage"><div class="iphone i18p" data-phone="home" data-play="seen" aria-label="The Home tab"></div></div>
 </header>
 
 <section class="prose-wrap">
@@ -97,23 +93,27 @@
 </div>
 </section>
 
-<section class="cta stage" id="download">
-  <div class="container">
-    <h2>Join us <span class="grad">early.</span></h2>
-    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
-    <form class="waitlist-form" data-source="about_cta" style="margin:24px auto 0;justify-content:center">
-      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
-      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
-      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
-    </form>
-    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
-    <div class="g-signin g-signin-center" data-source="about_cta"></div>
-    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
+<section class="h-cta" id="download">
+  <div class="h-cta-frame">
+    <img class="ph" src="/assets/photos/hill.jpg" srcset="/assets/photos/hill-s.jpg 900w, /assets/photos/hill.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position:62% 50%">
+    <div class="h-cta-copy" data-reveal>
+      <h2>Join us <span class="grad">early.</span></h2>
+      <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+      <form class="waitlist-form" data-source="about_cta">
+        <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+        <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+      <div class="g-signin g-signin-center" data-source="about_cta"></div>
+      <p class="waitlist-note">Free to join · No spam · One email when the beta opens.</p>
+    </div>
   </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -148,11 +148,13 @@
     <span>© 2026 MyVitality. All rights reserved.</span>
     <span><a href="https://myvitality.fit">myvitality.fit</a></span>
   </div>
+  <p class="footer-legal">Apple, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
 </footer>
 
 <script src="/mvui.js" defer></script>
 <script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>

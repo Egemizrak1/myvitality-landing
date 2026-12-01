@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
   <title>Features — Workouts, Food, Recovery, Sleep &amp; Friends | MyVitality</title>
   <meta name="description" content="Everything in MyVitality: GPS workouts for 60 sports, an Apple Watch app, food search down to the exact brand, recovery, sleep and vitals against your own normal, challenges, badges and friends.">
   <link rel="canonical" href="https://myvitality.fit/features/">
@@ -25,8 +25,9 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script src="/vt.js"></script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.light.css">
   <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/home.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -34,8 +35,9 @@
   ]}
   </script>
 </head>
-<body>
+<body class="v3 page">
 
+<div class="h-top"><span>Now in private beta · iPhone and Apple Watch</span><a href="#download">Join the beta</a></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
@@ -55,239 +57,73 @@
 
 <main id="main">
 
-<header class="stage hero2 sub">
-  <div class="hero2-glow" aria-hidden="true"></div>
-  <div class="container hero2-grid">
-    <div class="hero2-copy">
-      <div class="crumbs"><a href="/">Home</a> / <span>Features</span></div>
-      <span class="eyebrow">Features</span>
-      <h1>Everything the app does. <span class="grad">On one page.</span></h1>
-      <p class="lede">Seven tabs on iPhone and an app on Apple Watch. Here is what is inside each one, drawn from the app as it is today.</p>
-      <div class="hero2-actions"><a href="/#download" class="btn-primary">Join the iOS beta waitlist →</a></div>
-    </div>
-    <div class="hero2-devices" aria-hidden="false">
-      <div class="iphone" data-phone="home,activity,nutrition,social,health,maps,profile" data-play="tour" aria-label="The MyVitality iPhone app moving through its tabs"></div>
-      <div class="watch" data-watch="demo"></div>
-    </div>
+<header class="p-hero">
+  <div class="container p-hero-copy" data-reveal>
+    <div class="crumbs"><a href="/">Home</a> / <span>Features</span></div>
+    <span class="eyebrow">Features</span>
+    <h1>Everything the app does. <span class="grad">On one page.</span></h1>
+    <p class="lede">Seven tabs on iPhone and an app on Apple Watch. Here is what is inside each one, drawn from the app as it is today.</p>
+    <div class="p-acts"><a href="#download" class="btn-primary">Join the iOS beta waitlist →</a></div>
   </div>
+  <div class="p-stage"><div class="iphone i18p" data-phone="home,activity,nutrition,social,health,maps,profile" data-play="tour" aria-label="The MyVitality iPhone app moving through its tabs"></div></div>
 </header>
 
-<section class="fsplit" style="--dot:var(--live)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Home</span>
-      <h2 class="section-title">Today, on one screen</h2>
-      <p class="section-sub">Steps, strain, recovery and sleep at the top. Under them, a suggestion for the day, fifteen weeks of gym days, what you have eaten and your latest vitals.</p>
-      <ul class="feature-list">
-        <li><strong>A suggestion for the day</strong>: push, steady, easy or rest, worked out from your own numbers</li>
-        <li><strong>A weekly review</strong> of this week against last week</li>
-        <li><strong>Trend alerts</strong> when a vital moves outside your usual range</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="home" data-play="seen" data-peek=".75" data-loop="1" data-hold="7000" aria-label="The Home tab"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="home" data-play="seen" data-peek=".75" data-loop="1" data-hold="7000" aria-label="The Home tab"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Home</span><h2 class="section-title">Today, on one screen</h2><p class="section-sub">Steps, strain, recovery and sleep at the top. Under them, a suggestion for the day, fifteen weeks of gym days, what you have eaten and your latest vitals.</p><ul class="feature-list"><li><strong>A suggestion for the day</strong>: push, steady, easy or rest, worked out from your own numbers</li><li><strong>A weekly review</strong> of this week against last week</li><li><strong>Trend alerts</strong> when a vital moves outside your usual range</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--c-training)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Activities</span>
-      <h2 class="section-title">Record any of 60 sports</h2>
-      <p class="section-sub">Each sport gets the readings that matter to it: pace for a run, speed for a ride, the split per 500 m on a rower, lengths in the pool, sets and rest in the gym.</p>
-      <ul class="feature-list">
-        <li><strong>Live heart rate</strong> from Apple Watch or a Bluetooth sensor</li>
-        <li><strong>GPS route, climb and calories</strong> while you move</li>
-        <li><strong>Your fastest times</strong> from 1K to the marathon, kept for you</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="activity,record" data-play="seen" data-hold="5200" aria-label="Activities, then a run being recorded"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="activity,record" data-play="seen" data-hold="5200" aria-label="Activities, then a run being recorded"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Activities</span><h2 class="section-title">Record any of 60 sports</h2><p class="section-sub">Each sport gets the readings that matter to it: pace for a run, speed for a ride, the split per 500 m on a rower, lengths in the pool, sets and rest in the gym.</p><ul class="feature-list"><li><strong>Live heart rate</strong> from Apple Watch or a Bluetooth sensor</li><li><strong>GPS route, climb and calories</strong> while you move</li><li><strong>Your fastest times</strong> from 1K to the marathon, kept for you</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:#54D9A6">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Relive</span>
-      <h2 class="section-title">Fly over the route. Then share it.</h2>
-      <p class="section-sub">Play a run or ride back as a 3D flyover, the camera following your line over satellite terrain. One more tap turns it into a story card for Instagram.</p>
-      <ul class="feature-list">
-        <li><strong>Pace colours on the map</strong>: where you were faster or slower than usual</li>
-        <li><strong>Medals for your best times</strong> on the card</li>
-        <li><strong>Your photo or your route</strong> under the numbers</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="fly,story" data-play="seen" data-hold="9000" aria-label="A route flyover, then the story card"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row" data-row="fly"><div class="container h-row-in"><div class="h-media" data-reveal><div class="frame fv-frame"><div class="fv" data-len="2539" data-mpp="0.4" data-near="/assets/photos/reservoir.jpg" data-nw="3157" data-nh="3152" data-wide="/assets/photos/reservoir-wide.jpg" data-wx="-4421.7" data-wy="-4423.9" data-wpx="1200" data-wmpp="4.0" data-route="2259.6,1711.5 2362.2,1526.1 2409.9,1439.8 2456.2,1354.1 2469.2,1331.1 2479,1311 2484.8,1295.3 2489.4,1274.1 2492.2,1261.9 2494,1242.4 2494.4,1223.2 2492.5,1204.6 2488.6,1151.9 2491.7,1041.5 2493.4,1007.3 2496.8,984.5 2503.8,950.2 2514.1,907.4 2527.2,860.5 2534.9,837 2544.5,811.1 2549.7,796.5 2554.8,778.7 2556.6,756.9 2555.8,733.2 2553.1,718.1 2550.5,706.6 2543.4,687.4 2532.6,666.6 2522,654.2 2511.6,642.3 2501.7,633.6 2479.4,618.1 2464.1,610.8 2447.3,605.6 2428.5,601.4 2403.7,600 2386.6,601.3 2370.7,604.7 2358.1,608.3 2347,613.4 2330.6,622.9 2295.8,643 2272.5,654.1 2257.4,660.3 2237.1,667.9 2207.7,676.7 2172.7,685.5 2155.6,688.2 2134.6,690 2106.3,691.1 2073.7,690.2 2051.9,688.2 2027.9,683.7 2013.4,681 1993.1,675.1 1969.2,667.7 1946.3,659.3 1909.6,642.1 1852.6,614.7 1824.8,610.6 1811.9,609.1 1793.5,608.5 1744.1,612.2 1702.2,624.4 1667.6,641.5 1646.4,656.4 1626,674.1 1608.3,693.3 1592,717.4 1574.5,736.9 1560.2,749.4 1543.4,762.8 1530.1,770.5 1514.2,778.5 1491.6,786.5 1471.8,790.9 1455.9,793 1432.1,793.8 1418.6,792.1 1402.8,789.5 1392.3,787.7 1376.8,785.8 1351.7,785.1 1335.9,785.4 1323.2,786.4 1303.3,787.7 1280.8,791.7 1244.8,798.4 1220.2,800.7 1199.5,802.6 1174.6,802.8 1168.8,802.9 1143.9,800.7 1123.8,797.7 1096.4,791.9 1075.9,786.2 1052,782.1 1021.3,780.8 999.7,781.9 980.7,785 958.6,788.7 937.5,794 922.2,798.9 899.3,807.7 877.3,817.8 849.5,833.3 820.8,853.5 788.3,883.2 760.2,916.7 738.6,948.9 723.7,977.5 711.7,1008.1 701.1,1046 688.2,1119 673.3,1203.2 644.6,1365.8 622.5,1493.4 600.9,1617.9 600,1638.9 601.1,1659 603,1678.6 614.5,1702.4 629.8,1726.4 661,1762 731.5,1829 850.3,1908.1 887.8,1927.5 944.2,1952.8 958.1,1958.3 988.9,1969.3 1021.4,1978.1 1074.3,1995.9 1109.8,2011.9 1161.3,2041.4 1189.9,2062.3 1213.6,2081.8 1245,2114 1264.1,2136.1 1284,2162.9 1303.5,2193.7 1321,2226.7 1336.5,2262.5 1347.1,2298.2 1353,2322.9 1361.2,2356.6 1365.9,2378.7 1374.9,2402.1 1384.3,2418.5 1406.7,2449.2 1423,2463.8 1448.3,2482 1481.4,2503.6 1528.8,2529 1548.1,2536.5 1565.9,2541.8 1583,2546.6 1603.2,2549.6 1623.3,2551.8 1644.5,2552.1 1662.8,2551 1685.7,2548.4 1707.3,2544.4 1728.3,2537.7 1747.7,2530.1 1779,2514.1 1799.1,2499.7 1818.2,2484.4 1840.6,2459.8 1856.2,2441.3 1864.6,2427.6 1914.1,2337.7 1967.3,2240.9 2074.9,2047.2 2166.9,1876.6 2202.3,1810.8 2259.6,1711.5"><div class="fv-sky"></div><canvas class="fv-gl"></canvas><span class="fv-mk"></span><span class="fv-btn l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="fv-btn r"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><div class="fv-hud"><div class="wm"><img src="/logo.svg" alt="">MyVitality</div><h4>Reservoir Loop</h4><div class="st"><div><span>Distance</span><b data-fd>0.0</b><em>km</em></div><div><span>Elevation gain</span><b data-fe>0</b><em>m</em></div><div><span>Gradient</span><b data-fg>0</b><em>%</em></div></div></div><div class="fv-ctl"><button type="button" class="fv-pp" aria-label="Pause"><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg></button><div class="sl"><i></i></div><button type="button" class="fv-sp" aria-label="Playback speed">1x</button></div><span class="fv-credit">Imagery USGS · Route © OpenStreetMap contributors</span></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Relive</span><h2 class="section-title">Fly over the route. Then share it.</h2><p class="section-sub">Play a run or ride back as a 3D flyover, the camera following your line over satellite terrain. One more tap turns it into a story card for Instagram.</p><ul class="feature-list"><li><strong>Pace colours on the map</strong>: where you were faster or slower than usual</li><li><strong>Medals for your best times</strong> on the card</li><li><strong>Your photo or your route</strong> under the numbers</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--c-training)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Training plan</span>
-      <h2 class="section-title">A week of training, planned</h2>
-      <p class="section-sub">Pick a split and the week fills in, with today marked. Or build your own week, day by day.</p>
-      <ul class="feature-list">
-        <li><strong>Push / Pull / Legs, Upper / Lower or Full body</strong></li>
-        <li><strong>Your own week</strong> if none of them fit</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="plan" data-play="seen" aria-label="The weekly training plan"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="plan" data-play="seen" aria-label="The weekly training plan"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Training plan</span><h2 class="section-title">A week of training, planned</h2><p class="section-sub">Pick a split and the week fills in, with today marked. Or build your own week, day by day.</p><ul class="feature-list"><li><strong>Push / Pull / Legs, Upper / Lower or Full body</strong></li><li><strong>Your own week</strong> if none of them fit</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:var(--c-protein)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Nutrition</span>
-      <h2 class="section-title">Log food the way it really is</h2>
-      <p class="section-sub">Search for the exact brand and variant, scan a barcode or a nutrition label, take a photo of the plate, or just describe the meal and let AI work it out.</p>
-      <ul class="feature-list">
-        <li><strong>Calories and macros</strong> against goals you set</li>
-        <li><strong>Water</strong> with your own daily goal, one tap per glass</li>
-        <li class="m-hide"><strong>Your food diary</strong> by meal, with every portion editable</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="nutrition,add" data-play="seen" data-hold="6200" aria-label="The Nutrition tab, then adding a food"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="nutrition,add" data-play="seen" data-hold="6200" aria-label="The Nutrition tab, then adding a food"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Nutrition</span><h2 class="section-title">Log food the way it really is</h2><p class="section-sub">Search for the exact brand and variant, scan a barcode or a nutrition label, take a photo of the plate, or just describe the meal and let AI work it out.</p><ul class="feature-list"><li><strong>Calories and macros</strong> against goals you set</li><li><strong>Water</strong> with your own daily goal, one tap per glass</li><li class="m-hide"><strong>Your food diary</strong> by meal, with every portion editable</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--c-liked)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Social</span>
-      <h2 class="section-title">Training is better with people</h2>
-      <p class="section-sub">A feed of photos and workouts with their maps, stories, groups, and messages with the people who follow you.</p>
-      <ul class="feature-list">
-        <li><strong>Likes, comments and saves</strong>, and the place you trained</li>
-        <li><strong>Private accounts</strong> with follow requests</li>
-        <li><strong>Messages</strong> with the people who follow you</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="social,chat" data-play="seen" data-hold="6200" aria-label="The social feed, then a conversation"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="social,chat" data-play="seen" data-hold="6200" aria-label="The social feed, then a conversation"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Social</span><h2 class="section-title">Training is better with people</h2><p class="section-sub">A feed of photos and workouts with their maps, stories, groups, and messages with the people who follow you.</p><ul class="feature-list"><li><strong>Likes, comments and saves</strong>, and the place you trained</li><li><strong>Private accounts</strong> with follow requests</li><li><strong>Messages</strong> with the people who follow you</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:var(--c-carbs)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Challenges</span>
-      <h2 class="section-title">Earn it, week after week</h2>
-      <p class="section-sub">Twenty-three badges in bronze, silver and gold for records, all-time totals and challenges, plus a consistency level that climbs with every week you train.</p>
-      <ul class="feature-list">
-        <li><strong>Solo and team challenges</strong> for distance, time or workouts</li>
-        <li><strong>A consistency level</strong> that drops if you miss a week</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="badges" data-play="seen" data-loop="1" data-hold="6000" aria-label="Challenges and badges"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="badges" data-play="seen" data-loop="1" data-hold="6000" aria-label="Challenges and badges"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Challenges</span><h2 class="section-title">Earn it, week after week</h2><p class="section-sub">Twenty-three badges in bronze, silver and gold for records, all-time totals and challenges, plus a consistency level that climbs with every week you train.</p><ul class="feature-list"><li><strong>Solo and team challenges</strong> for distance, time or workouts</li><li><strong>A consistency level</strong> that drops if you miss a week</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--c-sleep)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Health</span>
-      <h2 class="section-title">Your body, against your own normal</h2>
-      <p class="section-sub">Recovery and sleep scores, ECG and VO₂ max from Apple Watch, a map of the muscles you trained, and vitals compared with your own 30-day range.</p>
-      <ul class="feature-list">
-        <li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li>
-        <li><strong>A sleep score</strong> with stages and tonight’s sleep need</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="health,sleep" data-play="seen" data-hold="6400" data-peek=".45" aria-label="The Health tab, then last night’s sleep"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="health,sleep" data-play="seen" data-hold="6400" data-peek=".45" aria-label="The Health tab, then last night’s sleep"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Health</span><h2 class="section-title">Your body, against your own normal</h2><p class="section-sub">Recovery and sleep scores, ECG and VO₂ max from Apple Watch, a map of the muscles you trained, and vitals compared with your own 30-day range.</p><ul class="feature-list"><li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li><li><strong>A sleep score</strong> with stages and tonight’s sleep need</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:var(--c-hydration)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Maps</span>
-      <h2 class="section-title">Find the next route</h2>
-      <p class="section-sub">Browse routes around you on the map, filter by length and difficulty, or draw a new one and save it.</p>
-      <ul class="feature-list">
-        <li><strong>Routes near you</strong>, with distance, climb and time</li>
-        <li><strong>Create a route</strong> and save it for your next run or ride</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="maps" data-play="seen" data-loop="1" data-hold="6000" aria-label="The Maps tab"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="maps" data-play="seen" data-loop="1" data-hold="6000" aria-label="The Maps tab"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Maps</span><h2 class="section-title">Find the next route</h2><p class="section-sub">Browse routes around you on the map, filter by length and difficulty, or draw a new one and save it.</p><ul class="feature-list"><li><strong>Routes near you</strong>, with distance, climb and time</li><li><strong>Create a route</strong> and save it for your next run or ride</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:#54D9A6">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Apple Watch</span>
-      <h2 class="section-title">Leave the phone at home</h2>
-      <p class="section-sub">Start 21 kinds of workout on your wrist. The watch records the GPS route, heart rate and calories itself, and saves straight to MyVitality over Wi‑Fi or cellular.</p>
-      <ul class="feature-list">
-        <li><strong>Average pace, distance and your heart-rate zone</strong>, always on screen</li>
-        <li><strong>A tap on the wrist and a split</strong> at every kilometre or mile</li>
-        <li><strong>Zone alerts and auto-pause</strong></li>
-        <li class="m-hide"><strong>Strength mode</strong> with a one-tap set counter and a rest timer</li>
-        <li class="m-hide"><strong>Pool lengths</strong> for your pool size, with water lock on by itself</li>
-        <li><strong>Strain, recovery and sleep</strong> on your watch face</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="watch" data-watch="demo" aria-label="MyVitality on Apple Watch: starting a run, live pace and heart rate, then the summary"></div>
-    </div>
-  </div>
-</section>
-
-<section class="feature-band alt">
-  <div class="container center" data-reveal>
-    <span class="eyebrow">And the rest</span>
-    <h2 class="section-title">The small things add up</h2>
-  </div>
-  <div class="container"><div class="mc-grid" data-reveal>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-training)" data-ic="lift"></span><h3 class="mc-t">Training plans</h3><p class="mc-d">Push / Pull / Legs, Upper / Lower, Full body, or a week you build yourself.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-protein)" data-ic="scale"></span><h3 class="mc-t">Label photos</h3><p class="mc-d">Photograph a nutrition label and the exact values are read for you.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="sparkle"></span><h3 class="mc-t">Describe a meal</h3><p class="mc-d">Write what you ate, in any language. AI works out the nutrition for you to check.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="heart"></span><h3 class="mc-t">Live heart rate</h3><p class="mc-d">From Apple Watch, Apple Health or a Bluetooth chest strap.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="grid"></span><h3 class="mc-t">Gym days</h3><p class="mc-d">Fifteen weeks of training on one heat map.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-sleep)" data-ic="bed"></span><h3 class="mc-t">Morning brief</h3><p class="mc-d">Last night's sleep and today's recovery, in one notification.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--caution)" data-ic="medal"></span><h3 class="mc-t">Running records</h3><p class="mc-d">Your fastest 1K, 5K, 10K, half and full marathon, kept for you.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="comment"></span><h3 class="mc-t">Messages</h3><p class="mc-d">Talk to the people who follow you, inside the app.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--c-fat)" data-ic="wave"></span><h3 class="mc-t">Weekly review</h3><p class="mc-d">This week against last week, right on Home.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="heart"></span><h3 class="mc-t">Apple Health</h3><p class="mc-d">Reads what your other devices write there, with your permission.</p></div>
-      <div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="gauge"></span><h3 class="mc-t">Light and dark</h3><p class="mc-d">Follows your iPhone's appearance, like this page does.</p></div>
-  </div></div>
-</section>
-
-<section class="cta stage" id="download">
+<section class="h-watch p-watch">
   <div class="container">
-    <h2>All of it, <span class="grad">in one app.</span></h2>
-    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
-    <form class="waitlist-form" data-source="features_cta" style="margin:24px auto 0;justify-content:center">
-      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
-      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
-      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
-    </form>
-    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
-    <div class="g-signin g-signin-center" data-source="features_cta"></div>
-    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
+    <div class="h-head" data-reveal><span class="eyebrow">Apple Watch</span><h2 class="section-title">Leave the phone at home</h2>
+      <p class="section-sub">Start 21 kinds of workout on your wrist. The watch records the GPS route, heart rate and calories itself, and saves straight to MyVitality over Wi‑Fi or cellular.</p></div>
+    <div class="h-watch-dev"><div class="watch s11" data-watch="demo" aria-label="MyVitality on Apple Watch: starting a run, live pace and heart rate, then the summary"></div></div>
+    <div class="h-watch-list" data-reveal><ul class="feature-list"><li><strong>Average pace, distance and your heart-rate zone</strong>, always on screen</li><li><strong>A tap on the wrist and a split</strong> at every kilometre or mile</li><li><strong>Zone alerts and auto-pause</strong></li><li class="m-hide"><strong>Strength mode</strong> with a one-tap set counter and a rest timer</li><li class="m-hide"><strong>Pool lengths</strong> for your pool size, with water lock on by itself</li><li><strong>Strain, recovery and sleep</strong> on your watch face</li></ul></div>
+  </div>
+</section>
+
+<!-- AND THE REST -->
+<section class="h-sec">
+  <div class="container">
+    <div class="h-head" data-reveal><span class="eyebrow">And the rest</span><h2 class="section-title">The small things add up</h2></div>
+    <div class="h-more" data-reveal><div class="more-card"><span class="mc-ic" style="--c:var(--c-training)" data-ic="lift"></span><h3 class="mc-t">Training plans</h3><p class="mc-d">Push / Pull / Legs, Upper / Lower, Full body, or a week you build yourself.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-protein)" data-ic="scale"></span><h3 class="mc-t">Label photos</h3><p class="mc-d">Photograph a nutrition label and the exact values are read for you.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="sparkle"></span><h3 class="mc-t">Describe a meal</h3><p class="mc-d">Write what you ate, in any language. AI works out the nutrition for you to check.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="heart"></span><h3 class="mc-t">Live heart rate</h3><p class="mc-d">From Apple Watch, Apple Health or a Bluetooth chest strap.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="grid"></span><h3 class="mc-t">Gym days</h3><p class="mc-d">Fifteen weeks of training on one heat map.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-sleep)" data-ic="bed"></span><h3 class="mc-t">Morning brief</h3><p class="mc-d">Last night's sleep and today's recovery, in one notification.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--caution)" data-ic="medal"></span><h3 class="mc-t">Running records</h3><p class="mc-d">Your fastest 1K, 5K, 10K, half and full marathon, kept for you.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="comment"></span><h3 class="mc-t">Messages</h3><p class="mc-d">Talk to the people who follow you, inside the app.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-fat)" data-ic="wave"></span><h3 class="mc-t">Weekly review</h3><p class="mc-d">This week against last week, right on Home.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--text)" data-ic="heart"></span><h3 class="mc-t">Apple Health</h3><p class="mc-d">Reads what your other devices write there, with your permission.</p></div></div>
+  </div>
+</section>
+
+<section class="h-cta" id="download">
+  <div class="h-cta-frame">
+    <img class="ph" src="/assets/photos/hill.jpg" srcset="/assets/photos/hill-s.jpg 900w, /assets/photos/hill.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position:62% 50%">
+    <div class="h-cta-copy" data-reveal>
+      <h2>All of it, <span class="grad">in one app.</span></h2>
+      <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+      <form class="waitlist-form" data-source="features_cta">
+        <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+        <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+      <div class="g-signin g-signin-center" data-source="features_cta"></div>
+      <p class="waitlist-note">Free to join · No spam · One email when the beta opens.</p>
+    </div>
   </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -322,11 +158,13 @@
     <span>© 2026 MyVitality. All rights reserved.</span>
     <span><a href="https://myvitality.fit">myvitality.fit</a></span>
   </div>
+  <p class="footer-legal">Apple, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
 </footer>
 
 <script src="/mvui.js" defer></script>
 <script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>

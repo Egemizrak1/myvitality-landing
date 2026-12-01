@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
   <title>Recovery Tracker App — Recovery Score, Strain &amp; HRV | MyVitality</title>
   <meta name="description" content="A recovery score each morning from last night’s sleep, HRV and resting heart rate, compared with your own normal. Plus how far to push today, vitals against your 30-day range and a morning brief.">
   <link rel="canonical" href="https://myvitality.fit/recovery-tracker/">
@@ -25,8 +25,9 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script src="/vt.js"></script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.light.css">
   <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/home.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -42,8 +43,9 @@
   ]}
   </script>
 </head>
-<body>
+<body class="v3 page">
 
+<div class="h-top"><span>Now in private beta · iPhone and Apple Watch</span><a href="#download">Join the beta</a></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
@@ -63,108 +65,31 @@
 
 <main id="main">
 
-<header class="stage hero2 sub">
-  <div class="hero2-glow" aria-hidden="true"></div>
-  <div class="container hero2-grid">
-    <div class="hero2-copy">
-      <div class="crumbs"><a href="/">Home</a> / <span>Recovery tracker</span></div>
-      <span class="eyebrow" style="--dot:var(--live)">Recovery tracker</span>
-      <h1>Know when to push. <span class="grad">And when to rest.</span></h1>
-      <p class="lede">Each morning MyVitality turns last night’s sleep, your HRV and your resting heart rate into a recovery score, and tells you how hard today can be.</p>
-      <div class="hero2-actions"><a href="/#download" class="btn-primary">Join the iOS beta waitlist →</a><a href="/features/" class="btn-secondary">See every feature</a></div>
-    </div>
-    <div class="hero2-devices" aria-hidden="false">
-      <div class="iphone" data-phone="recovery,strain,home" data-play="seen" data-hold="5600" aria-label="Recovery, strain and the Home tab"></div>
-      <div class="watch" data-watch="today"></div>
-    </div>
+<header class="p-hero">
+  <div class="container p-hero-copy" data-reveal>
+    <div class="crumbs"><a href="/">Home</a> / <span>Recovery tracker</span></div>
+    <span class="eyebrow">Recovery tracker</span>
+    <h1>Know when to push. <span class="grad">And when to rest.</span></h1>
+    <p class="lede">Each morning MyVitality turns last night’s sleep, your HRV and your resting heart rate into a recovery score, and tells you how hard today can be.</p>
+    <div class="p-acts"><a href="#download" class="btn-primary">Join the iOS beta waitlist →</a><a href="/features/" class="btn-secondary">See every feature</a></div>
   </div>
+  <div class="p-stage"><div class="iphone i18p" data-phone="recovery,strain,home" data-play="seen" data-hold="5600" aria-label="Recovery, strain and the Home tab"></div></div>
 </header>
 
-<section class="fsplit" style="--dot:var(--live)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Recovery</span>
-      <h2 class="section-title">A recovery score each morning</h2>
-      <p class="section-sub">A number from 0 to 100, worked out from last night’s sleep and your HRV or resting heart rate, each compared with your own recent days.</p>
-      <ul class="feature-list">
-        <li><strong>Your own baseline</strong>: it needs at least seven earlier days, so the score is about you</li>
-        <li><strong>The last 14 days</strong>, with your average</li>
-        <li><strong>Saved to your account</strong>, so the watch and the phone agree</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="recovery" data-play="seen" data-loop="1" data-hold="7000" aria-label="The recovery screen"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="recovery" data-play="seen" data-loop="1" data-hold="7000" aria-label="The recovery screen"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Recovery</span><h2 class="section-title">A recovery score each morning</h2><p class="section-sub">A number from 0 to 100, worked out from last night’s sleep and your HRV or resting heart rate, each compared with your own recent days.</p><ul class="feature-list"><li><strong>Your own baseline</strong>: it needs at least seven earlier days, so the score is about you</li><li><strong>The last 14 days</strong>, with your average</li><li><strong>Saved to your account</strong>, so the watch and the phone agree</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--c-training)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Strain</span>
-      <h2 class="section-title">How far to push today</h2>
-      <p class="section-sub">Strain runs from 0 to 21 and comes from your workouts: how long they were and how hard. Your recovery sets today’s range, so you know when to go and when to hold back.</p>
-      <ul class="feature-list">
-        <li><strong>Today’s range</strong>, from this morning’s recovery</li>
-        <li><strong>Each workout’s share</strong> of the load</li>
-        <li><strong>The last 14 days</strong> and your 7-day average</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="strain" data-play="seen" data-loop="1" data-hold="7000" aria-label="The strain screen"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="strain" data-play="seen" data-loop="1" data-hold="7000" aria-label="The strain screen"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Strain</span><h2 class="section-title">How far to push today</h2><p class="section-sub">Strain runs from 0 to 21 and comes from your workouts: how long they were and how hard. Your recovery sets today’s range, so you know when to go and when to hold back.</p><ul class="feature-list"><li><strong>Today’s range</strong>, from this morning’s recovery</li><li><strong>Each workout’s share</strong> of the load</li><li><strong>The last 14 days</strong> and your 7-day average</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:var(--c-liked)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Vitals</span>
-      <h2 class="section-title">Against your own normal, not an average</h2>
-      <p class="section-sub">Every vital is compared with your own range: the mean of your last 30 days, plus or minus one standard deviation, once you have a week of readings.</p>
-      <ul class="feature-list">
-        <li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li>
-        <li><strong>Trend alerts</strong> when a vital leaves your usual range</li>
-        <li><strong>ECG and VO₂ max</strong> from Apple Watch, beside your other numbers</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="health" data-play="seen" data-peek=".4" data-loop="1" data-hold="7000" aria-label="The Health tab"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="health" data-play="seen" data-peek=".4" data-loop="1" data-hold="7000" aria-label="The Health tab"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Vitals</span><h2 class="section-title">Against your own normal, not an average</h2><p class="section-sub">Every vital is compared with your own range: the mean of your last 30 days, plus or minus one standard deviation, once you have a week of readings.</p><ul class="feature-list"><li><strong>Resting heart rate, HRV, breathing, blood oxygen</strong> and wrist temperature</li><li><strong>Trend alerts</strong> when a vital leaves your usual range</li><li><strong>ECG and VO₂ max</strong> from Apple Watch, beside your other numbers</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:#54D9A6">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Morning brief</span>
-      <h2 class="section-title">Your morning, in one notification</h2>
-      <p class="section-sub">When you wake up, one notification tells you your recovery, how long you slept and how hard today can be.</p>
-      <ul class="feature-list">
-        <li><strong>Recovery and sleep</strong>, before you open the app</li>
-        <li><strong>A strain range for the day</strong>: ready for a hard day, a moderate day, or take it easy</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="home" data-play="seen" aria-label="The Home tab with the morning brief"></div><div class="notif" aria-hidden="true"><img src="/logo.svg" alt=""><div><div class="nt"><b>MyVitality</b><span>now</span></div><b>Recovery 78%</b><p>Slept 7h 24m. Ready for a hard day: aim for strain 14–18.</p></div></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="home" data-play="seen" aria-label="The Home tab with the morning brief"></div><div class="notif" aria-hidden="true"><img src="/logo.svg" alt=""><div><div class="nt"><b>MyVitality</b><span>now</span></div><b>Recovery 78%</b><p>Slept 7h 24m. Ready for a hard day: aim for strain 14–18.</p></div></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Morning brief</span><h2 class="section-title">Your morning, in one notification</h2><p class="section-sub">When you wake up, one notification tells you your recovery, how long you slept and how hard today can be.</p><ul class="feature-list"><li><strong>Recovery and sleep</strong>, before you open the app</li><li><strong>A strain range for the day</strong>: ready for a hard day, a moderate day, or take it easy</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:#54D9A6">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Apple Watch</span>
-      <h2 class="section-title">On your wrist, too</h2>
-      <p class="section-sub">Recovery, strain and sleep sit on the watch app and on your watch face, so you can check the day without your phone.</p>
-      <ul class="feature-list">
-        <li><strong>Today’s scores</strong> in the watch app</li>
-        <li><strong>Complications</strong> for your watch face</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="watch" data-watch="today" aria-label="MyVitality on Apple Watch: strain, recovery and sleep"></div>
-    </div>
+<section class="h-watch p-watch">
+  <div class="container">
+    <div class="h-head" data-reveal><span class="eyebrow">Apple Watch</span><h2 class="section-title">On your wrist, too</h2>
+      <p class="section-sub">Recovery, strain and sleep sit on the watch app and on your watch face, so you can check the day without your phone.</p></div>
+    <div class="h-watch-dev"><div class="watch s11" data-watch="today" aria-label="MyVitality on Apple Watch: strain, recovery and sleep"></div></div>
+    <div class="h-watch-list" data-reveal><ul class="feature-list"><li><strong>Today’s scores</strong> in the watch app</li><li><strong>Complications</strong> for your watch face</li></ul></div>
   </div>
 </section>
 
@@ -181,23 +106,27 @@
   </div>
 </section>
 
-<section class="cta stage" id="download">
-  <div class="container">
-    <h2>Train with your body, <span class="grad">not against it.</span></h2>
-    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
-    <form class="waitlist-form" data-source="recovery_cta" style="margin:24px auto 0;justify-content:center">
-      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
-      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
-      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
-    </form>
-    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
-    <div class="g-signin g-signin-center" data-source="recovery_cta"></div>
-    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
+<section class="h-cta" id="download">
+  <div class="h-cta-frame">
+    <img class="ph" src="/assets/photos/hill.jpg" srcset="/assets/photos/hill-s.jpg 900w, /assets/photos/hill.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position:62% 50%">
+    <div class="h-cta-copy" data-reveal>
+      <h2>Train with your body, <span class="grad">not against it.</span></h2>
+      <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+      <form class="waitlist-form" data-source="recovery_cta">
+        <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+        <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+      <div class="g-signin g-signin-center" data-source="recovery_cta"></div>
+      <p class="waitlist-note">Free to join · No spam · One email when the beta opens.</p>
+    </div>
   </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -232,11 +161,13 @@
     <span>© 2026 MyVitality. All rights reserved.</span>
     <span><a href="https://myvitality.fit">myvitality.fit</a></span>
   </div>
+  <p class="footer-legal">Apple, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
 </footer>
 
 <script src="/mvui.js" defer></script>
 <script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>

@@ -220,6 +220,15 @@
     } else FLY.load(true);
   }
 
+  /* Inner pages: a notification written beside a phone goes onto its screen,
+     where iOS shows one, once screens.js has drawn the screen */
+  var notifs = function () {
+    [].forEach.call(d.querySelectorAll('.pf > .notif'), function (n) {
+      var s = n.parentNode.querySelector('.iphone .screen'); if (s) s.appendChild(n);
+    });
+  };
+  if (d.querySelector('.iphone .screen')) notifs(); else d.addEventListener('mv:phones', notifs);
+
   if (reduce || !('IntersectionObserver' in window)) return;
 
   /* Each live bit: start(el) returns stop() */

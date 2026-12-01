@@ -25,7 +25,7 @@
     '.btn-primary', '.waitlist-note', '.waitlist-msg',
     '.problem-card .x', '.problem-card p',
     '.feat-title', '.feat-desc', '.more', '.mc-t', '.mc-d', '.ticker-item',
-    '.hero2 h1', '.h-hero h1', '.h-stats span', '.pillar h3', '.pillar p', '.h-cta h2', '.h-cta p', '.h-top span', '.h-top a', '.mono-label', '.membership-sub', '.membership-list li', '.membership-price small',
+    '.hero2 h1', '.h-hero h1', '.p-hero h1', '.h-stats span', '.pillar h3', '.pillar p', '.h-cta h2', '.h-cta p', '.h-top span', '.h-top a', '.mono-label', '.membership-sub', '.membership-list li', '.membership-price small',
     '.waitlist-or span', '.btn-secondary', '.crumbs a', '.mobile-menu-inner a',
     '.devices-strip-label', '.device-badge-note',
     '.feature-list li', '.step-title', '.step-desc',

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
   <title>Fitness Community App — Feed, Challenges &amp; Messages | MyVitality</title>
   <meta name="description" content="Share workouts with their maps, post stories, join groups, message the people who follow you, take on solo and team challenges and earn badges. Private accounts and a moderated feed.">
   <link rel="canonical" href="https://myvitality.fit/community/">
@@ -25,8 +25,9 @@
   <script>/* No cross-document View Transitions in this browser: styles.css fades <main> in instead */if(!('PageRevealEvent' in window))document.documentElement.classList.add('no-vt');</script>
   <script src="/vt.js"></script>
   <script>/* Boot screen: the app's loader on the first page of a visit (styles.css, .booting) */(function(){var r=document.documentElement,t0,ok,done;try{if(sessionStorage.getItem('mv-boot'))return;sessionStorage.setItem('mv-boot','1')}catch(e){return}r.classList.add('booting');function end(){if(done)return;done=1;r.classList.add('booted');document.dispatchEvent(new Event('mv:booted'));setTimeout(function(){r.classList.remove('booting','booted')},300)}function check(){if(t0&&ok)setTimeout(end,Math.max(0,1116-(performance.now()-t0)))}requestAnimationFrame(function(){t0=performance.now();check()});document.addEventListener('DOMContentLoaded',function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ok=1;check()})});setTimeout(end,4000)})();</script>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.light.css">
   <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/home.css">
   <script type="application/ld+json">
   { "@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Home","item":"https://myvitality.fit/"},
@@ -42,8 +43,9 @@
   ]}
   </script>
 </head>
-<body>
+<body class="v3 page">
 
+<div class="h-top"><span>Now in private beta · iPhone and Apple Watch</span><a href="#download">Join the beta</a></div>
 <nav class="site-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><img src="/logo.svg" alt="MyVitality logo"> MyVitality</a>
@@ -63,120 +65,32 @@
 
 <main id="main">
 
-<header class="stage hero2 sub">
-  <div class="hero2-glow" aria-hidden="true"></div>
-  <div class="container hero2-grid">
-    <div class="hero2-copy">
-      <div class="crumbs"><a href="/">Home</a> / <span>Community</span></div>
-      <span class="eyebrow" style="--dot:var(--c-liked)">Community</span>
-      <h1>Training is better <span class="grad">with people.</span></h1>
-      <p class="lede">A feed of photos and workouts with their maps, stories, groups and messages, plus challenges and badges to keep everyone going.</p>
-      <div class="hero2-actions"><a href="/#download" class="btn-primary">Join the iOS beta waitlist →</a><a href="/features/" class="btn-secondary">See every feature</a></div>
-    </div>
-    <div class="hero2-devices solo" aria-hidden="false">
-      <div class="iphone" data-phone="social" data-play="seen" data-loop="1" data-hold="6000" aria-label="The social feed"></div>
-    </div>
+<header class="p-hero">
+  <div class="container p-hero-copy" data-reveal>
+    <div class="crumbs"><a href="/">Home</a> / <span>Community</span></div>
+    <span class="eyebrow">Community</span>
+    <h1>Training is better <span class="grad">with people.</span></h1>
+    <p class="lede">A feed of photos and workouts with their maps, stories, groups and messages, plus challenges and badges to keep everyone going.</p>
+    <div class="p-acts"><a href="#download" class="btn-primary">Join the iOS beta waitlist →</a><a href="/features/" class="btn-secondary">See every feature</a></div>
   </div>
+  <div class="p-stage"><div class="iphone i18p" data-phone="social" data-play="seen" data-loop="1" data-hold="6000" aria-label="The social feed"></div></div>
 </header>
 
-<section class="fsplit" style="--dot:var(--c-liked)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Feed</span>
-      <h2 class="section-title">Workouts, with their maps</h2>
-      <p class="section-sub">Post a photo or a workout. Workouts carry their route map, their numbers and the place you trained.</p>
-      <ul class="feature-list">
-        <li><strong>Likes, comments and saves</strong></li>
-        <li><strong>Stories</strong> that last a day</li>
-        <li><strong>Groups</strong> for your club or your friends</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="social" data-play="seen" data-loop="1" data-hold="6000" aria-label="The social feed"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="social" data-play="seen" data-loop="1" data-hold="6000" aria-label="The social feed"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Feed</span><h2 class="section-title">Workouts, with their maps</h2><p class="section-sub">Post a photo or a workout. Workouts carry their route map, their numbers and the place you trained.</p><ul class="feature-list"><li><strong>Likes, comments and saves</strong></li><li><strong>Stories</strong> that last a day</li><li><strong>Groups</strong> for your club or your friends</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--c-hydration)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Messages</span>
-      <h2 class="section-title">Talk to the people who follow you</h2>
-      <p class="section-sub">Plan the Sunday loop or say well run. You can message people who follow you, and block anyone you do not want to hear from.</p>
-      <ul class="feature-list">
-        <li><strong>One-to-one messages</strong>, inside the app</li>
-        <li><strong>Blocking</strong> stops messages and hides each other’s posts</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="chat" data-play="seen" data-loop="1" data-hold="6000" aria-label="A conversation in Messages"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="chat" data-play="seen" data-loop="1" data-hold="6000" aria-label="A conversation in Messages"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Messages</span><h2 class="section-title">Talk to the people who follow you</h2><p class="section-sub">Plan the Sunday loop or say well run. You can message people who follow you, and block anyone you do not want to hear from.</p><ul class="feature-list"><li><strong>One-to-one messages</strong>, inside the app</li><li><strong>Blocking</strong> stops messages and hides each other’s posts</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:var(--c-carbs)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Challenges</span>
-      <h2 class="section-title">Earn it, week after week</h2>
-      <p class="section-sub">Set a challenge for distance, time or workouts, alone or as a team. Badges come in bronze, silver and gold, and your consistency level climbs with every week you train.</p>
-      <ul class="feature-list">
-        <li><strong>Solo and team challenges</strong> with a deadline</li>
-        <li><strong>23 badges</strong> for records, all-time totals and challenges</li>
-        <li><strong>A consistency level</strong> that drops if you miss a week</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="badges" data-play="seen" data-loop="1" data-hold="6000" aria-label="Challenges and badges"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="badges" data-play="seen" data-loop="1" data-hold="6000" aria-label="Challenges and badges"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Challenges</span><h2 class="section-title">Earn it, week after week</h2><p class="section-sub">Set a challenge for distance, time or workouts, alone or as a team. Badges come in bronze, silver and gold, and your consistency level climbs with every week you train.</p><ul class="feature-list"><li><strong>Solo and team challenges</strong> with a deadline</li><li><strong>23 badges</strong> for records, all-time totals and challenges</li><li><strong>A consistency level</strong> that drops if you miss a week</li></ul></div></div></section>
 
-<section class="fsplit flip" style="--dot:var(--live)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Profile</span>
-      <h2 class="section-title">Your training, on your profile</h2>
-      <p class="section-sub">Your posts, your workouts and your best badges in one place, with your consistency level at the top.</p>
-      <ul class="feature-list">
-        <li><strong>@username</strong>, a short bio and what you train for</li>
-        <li><strong>Private accounts</strong> with follow requests</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="profile" data-play="seen" aria-label="A profile"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row flip"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="profile" data-play="seen" aria-label="A profile"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Profile</span><h2 class="section-title">Your training, on your profile</h2><p class="section-sub">Your posts, your workouts and your best badges in one place, with your consistency level at the top.</p><ul class="feature-list"><li><strong>@username</strong>, a short bio and what you train for</li><li><strong>Private accounts</strong> with follow requests</li></ul></div></div></section>
 
-<section class="fsplit" style="--dot:var(--c-carbs)">
-  <div class="container split-grid">
-    <div class="split-copy" data-reveal>
-      <span class="eyebrow">Story card</span>
-      <h2 class="section-title">Share it outside the app, too</h2>
-      <p class="section-sub">Any workout becomes a story card for Instagram: the route or your photo, the numbers, and a medal for a best time.</p>
-      <ul class="feature-list">
-        <li><strong>Straight to Instagram Stories</strong></li>
-        <li><strong>Or save it</strong> to your photos</li>
-      </ul>
-    </div>
-    <div class="split-dev">
-      <div class="iphone" data-phone="story" data-play="seen" data-loop="1" data-hold="7000" aria-label="A workout story card"></div>
-    </div>
-  </div>
-</section>
+<section class="h-row"><div class="container h-row-in"><div class="h-media"><div class="frame pf"><div class="iphone i18p" data-phone="story" data-play="seen" data-loop="1" data-hold="7000" aria-label="A workout story card"></div></div></div><div class="h-copy" data-reveal><span class="eyebrow">Story card</span><h2 class="section-title">Share it outside the app, too</h2><p class="section-sub">Any workout becomes a story card for Instagram: the route or your photo, the numbers, and a medal for a best time.</p><ul class="feature-list"><li><strong>Straight to Instagram Stories</strong></li><li><strong>Or save it</strong> to your photos</li></ul></div></div></section>
 
-<section class="feature-band alt">
-  <div class="container center" data-reveal>
-    <span class="eyebrow">Safety</span>
-    <h2 class="section-title">A space you can trust</h2>
+<section class="h-sec">
+  <div class="container">
+    <div class="h-head" data-reveal><span class="eyebrow">Safety</span><h2 class="section-title">A space you can trust</h2></div>
+    <div class="h-more n4" data-reveal><div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="lock"></span><h3 class="mc-t">Private accounts</h3><p class="mc-d">Only people you accept see your posts and workouts.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="people"></span><h3 class="mc-t">Follow requests</h3><p class="mc-d">Approve or decline each one.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="bell"></span><h3 class="mc-t">Blocking</h3><p class="mc-d">Blocked people cannot message you or see your posts.</p></div><div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="check"></span><h3 class="mc-t">Moderation</h3><p class="mc-d">Public posts are checked against our <a href="/guidelines/">community guidelines</a>.</p></div></div>
   </div>
-  <div class="container"><div class="mc-grid" data-reveal>
-    <div class="more-card"><span class="mc-ic" style="--c:var(--live)" data-ic="lock"></span><h3 class="mc-t">Private accounts</h3><p class="mc-d">Only people you accept see your posts and workouts.</p></div>
-    <div class="more-card"><span class="mc-ic" style="--c:var(--c-hydration)" data-ic="people"></span><h3 class="mc-t">Follow requests</h3><p class="mc-d">Approve or decline each one.</p></div>
-    <div class="more-card"><span class="mc-ic" style="--c:var(--c-carbs)" data-ic="bell"></span><h3 class="mc-t">Blocking</h3><p class="mc-d">Blocked people cannot message you or see your posts.</p></div>
-    <div class="more-card"><span class="mc-ic" style="--c:var(--c-liked)" data-ic="check"></span><h3 class="mc-t">Moderation</h3><p class="mc-d">Public posts are checked against our <a href="/guidelines/">community guidelines</a>.</p></div>
-  </div></div>
 </section>
 
 <section id="faq" class="feature-band">
@@ -192,23 +106,27 @@
   </div>
 </section>
 
-<section class="cta stage" id="download">
-  <div class="container">
-    <h2>Train together, <span class="grad">stay consistent.</span></h2>
-    <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
-    <form class="waitlist-form" data-source="community_cta" style="margin:24px auto 0;justify-content:center">
-      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
-      <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
-      <p class="waitlist-msg" role="status" aria-live="polite" style="text-align:center"></p>
-    </form>
-    <div class="waitlist-or waitlist-or-center"><span>or</span></div>
-    <div class="g-signin g-signin-center" data-source="community_cta"></div>
-    <p class="waitlist-note" style="text-align:center">Free to join · No spam · One email when the beta opens.</p>
+<section class="h-cta" id="download">
+  <div class="h-cta-frame">
+    <img class="ph" src="/assets/photos/hill.jpg" srcset="/assets/photos/hill-s.jpg 900w, /assets/photos/hill.jpg 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" style="object-position:62% 50%">
+    <div class="h-cta-copy" data-reveal>
+      <h2>Train together, <span class="grad">stay consistent.</span></h2>
+      <p>MyVitality launches on iPhone and Apple Watch with a free trial. Join the waitlist and you'll be first in when the beta opens.</p>
+      <form class="waitlist-form" data-source="community_cta">
+        <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" autocomplete="email">
+        <button type="submit" class="btn-primary">Join the iOS beta waitlist →</button>
+        <p class="waitlist-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="waitlist-or waitlist-or-center"><span>or</span></div>
+      <div class="g-signin g-signin-center" data-source="community_cta"></div>
+      <p class="waitlist-note">Free to join · No spam · One email when the beta opens.</p>
+    </div>
   </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -243,11 +161,13 @@
     <span>© 2026 MyVitality. All rights reserved.</span>
     <span><a href="https://myvitality.fit">myvitality.fit</a></span>
   </div>
+  <p class="footer-legal">Apple, iPhone and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
 </footer>
 
 <script src="/mvui.js" defer></script>
 <script src="/screens.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/i18n.js" defer></script>
+<script src="/home.js" defer></script>
 </body>
 </html>
