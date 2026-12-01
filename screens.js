@@ -399,22 +399,14 @@
 
   /* Story card composer — WorkoutStoryCard.swift (360×640, shown at 300),
      with a photo picked from the library: the photo fills the card, never
-     dimmed, the type sits on it in white with a soft shadow, and the route
-     shrinks to a white-edged square (132 pt in the app) */
+     dimmed, the type sits on it in white with a soft shadow. The route is
+     only its line (as the app draws it with no map picture: gold on a dark
+     edge), small, over the photo: the owner's choice, 2026-12-01 */
   V.story = function () {
-    var sat = '', seed = 11;
-    for (var i = 0; i < 40; i++) {
-      seed = (seed * 9301 + 49297) % 233280; var a = seed / 233280;
-      seed = (seed * 9301 + 49297) % 233280; var b = seed / 233280;
-      sat += '<rect x="' + Math.round(a * 250 - 20) + '" y="' + Math.round(b * 250 - 20) + '" width="' + Math.round(20 + a * 50) + '" height="' + Math.round(16 + b * 40) + '" rx="4" fill="' + ['#2b3d2a', '#3a4c30', '#4a5236', '#26362a', '#55573a'][i % 5] + '" transform="rotate(' + Math.round(b * 30 - 15) + ')"/>';
-    }
     var R = 'M80 185 C60 150 62 100 92 78 C122 56 190 58 208 98 C226 138 204 186 160 196 C130 203 108 196 96 188';
     return '<div class="in"><div class="bar"><span class="b">' + I('xmarkB') + '</span>Workout Story<span class="b">' + I('ellipsis') + '</span></div>' +
       '<div class="story st-photo"><div class="tp"><span class="wm"><img src="/logo.svg" alt="">MyVitality</span><span>Nov 28, 2026</span></div>' +
-        '<div class="map"><svg viewBox="0 0 257 250" preserveAspectRatio="xMidYMid slice"><rect width="257" height="250" fill="#2a3826"/>' + sat +
-          '<path d="M0 62 L257 44 M0 172 L257 192 M70 0 L52 250 M192 0 L210 250" stroke="#77715e" stroke-width="3" opacity=".6"/>' +
-          '<path class="casing" pathLength="1" d="' + R + '"/><path class="route" pathLength="1" d="' + R + '"/>' +
-          '<circle cx="80" cy="185" r="5" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="2"/><circle class="end" cx="96" cy="188" r="5" fill="#E8C78A" stroke="rgba(0,0,0,.6)" stroke-width="2"/></svg></div>' +
+        '<div class="rt-only"><svg viewBox="52 48 176 162"><path class="casing" pathLength="1" d="' + R + '"/><path class="route" pathLength="1" d="' + R + '"/></svg></div>' +
         '<span class="pill"><span class="rm">' + I('medalF') + '</span>Gold · 5K · 24:31</span>' +
         '<div class="sp">Running</div><div class="nm">Morning Tempo</div><div class="ln"></div>' +
         '<div class="hl"><div><span>Distance</span><b>5.24 km</b></div><div><span>Time</span><b>28:03</b></div><div><span>Avg pace</span><b>5:21 /km</b></div></div></div>' +

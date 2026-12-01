@@ -504,15 +504,10 @@
 .story .tp { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 600; }
 .story .wm { display: flex; align-items: center; gap: 5px; font-family: "Barlow", sans-serif; font-weight: 700; font-size: 14px; }
 .story .wm img { width: 17px; height: 17px; filter: invert(1); }
-.story .map { margin: auto 0 22px; height: 250px; flex-shrink: 0; border-radius: 22px; border: 1px solid rgba(255,255,255,.12); overflow: hidden; background: #2a3826; }
-.story .map svg { width: 100%; height: 100%; }
 .story .route { fill: none; stroke: #E8C78A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .story .casing { fill: none; stroke: rgba(0,0,0,.7); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .a-view.on .story .route, .a-view.on .story .casing { animation: drawRoute 2.2s cubic-bezier(.45,0,.2,1) .35s forwards; }
 @keyframes drawRoute { to { stroke-dashoffset: 0; } }
-.story .end { opacity: 0; }
-.a-view.on .story .end { animation: stEnd .3s ease-out 2.45s forwards; }
-@keyframes stEnd { to { opacity: 1; } }
 .story .pill { align-self: flex-start; display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; padding: 2.5px 9px 2.5px 3px; border-radius: 14px; background: rgba(0,0,0,.5); margin-bottom: 8px; }
 .story .pill .rm { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(#FFE08A, #D9A33A); color: #3A2A08; display: flex; align-items: center; justify-content: center; }
 .story .pill .rm svg { width: 12px; height: 12px; }
@@ -527,7 +522,11 @@
 /* the date often lands on the brightest sky: a closer shadow under it too */
 .story.st-photo .tp > span:last-child { text-shadow: 0 .8px 8px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.45); }
 .story.st-photo .wm img { filter: invert(1) drop-shadow(0 .8px 4px rgba(0,0,0,.55)); }
-.story.st-photo .map { width: 110px; height: 110px; margin: auto 0 13px; border-radius: 22px; border: 1.7px solid #fff; box-shadow: 0 .8px 8px rgba(0,0,0,.45); }
+/* the route alone: 2.5 pt gold on a 4.5 pt dark edge in the app's small size */
+.story .rt-only { margin: auto 0 12px; width: 76px; flex-shrink: 0; filter: drop-shadow(0 .8px 5px rgba(0,0,0,.4)); }
+.story .rt-only svg { display: block; width: 100%; height: auto; overflow: visible; }
+.story .rt-only .route { stroke-width: 4.8; }
+.story .rt-only .casing { stroke: rgba(0,0,0,.58); stroke-width: 8.6; }
 .story.st-photo .pill { box-shadow: 0 .8px 8px rgba(0,0,0,.3); }
 .story.st-photo .sp { color: #fff; }
 .story.st-photo .ln { background: rgba(255,255,255,.7); box-shadow: 0 .8px 6px rgba(0,0,0,.35); }
@@ -536,7 +535,6 @@
 .story-v .btns .a-btn { font-size: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .story .route, .story .casing { stroke-dashoffset: 0; }
-  .story .end { opacity: 1; }
 }
 
 /* ── Flyover (WorkoutFlyoverView.swift / WorkoutFlyoverMap.swift): the
