@@ -257,7 +257,7 @@
   };
 
   Object.keys(LIVE).forEach(function (sel) {
-    var t = d.querySelector('.h-row[data-row="' + sel + '"]'); if (!t) return;
+    var t = d.querySelector('.h-row[data-row="' + sel + '"], .p-photo[data-row="' + sel + '"]'); if (!t) return;
     var stop = null;
     new IntersectionObserver(function (en) {
       var on = en[0].isIntersecting;

@@ -404,12 +404,22 @@ html:not(:lang(en)) .p-hero h1 { font-size: clamp(2.4rem, 1.1rem + 4.4vw, 5rem);
   .p-photo .rg .pr { animation: hRing 1.6s var(--spring) .8s both; }
   html.booting :is(.p-pic .ph, .p-photo .ov, .p-photo .rg .pr) { animation-play-state: paused; }
 }
-@media (max-width: 899px) { .p-pic { aspect-ratio: 3 / 2; } }
+/* Pricing: the membership card itself hangs off the photo, centred */
+.p-photo.p-card .membership-card { position: relative; z-index: 2; align-self: center; width: min(560px, calc(100% - 32px)); margin: -200px 0 0; }
+/* Sleep card: last night's stages as one bar, with a key */
+.p-stg { display: flex; gap: 2px; height: 10px; margin: 16px 0 10px; border-radius: 5px; overflow: hidden; }
+.p-stg i { display: block; }
+.p-stg-k { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12px; color: #6b6b6b; }
+.p-stg-k span { display: flex; align-items: center; gap: 6px; }
+.p-stg-k i { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.p-stg-k b { margin-left: auto; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 899px) { .p-pic { aspect-ratio: 3 / 2; } .p-photo.p-card .membership-card { margin-top: -120px; } }
 @media (max-width: 640px) {
   .p-photo { margin: 40px 8px 0; }
   .p-pic { aspect-ratio: 4 / 5; }
   .p-pic .ph { object-position: var(--pos-m, var(--pos)); }
   .p-photo .ov { align-self: stretch; width: auto; margin: -56px 12px 0; }
+  .p-photo.p-card .membership-card { width: auto; align-self: stretch; margin: -56px 12px 0; }
 }
 
 /* ── A phone in a row: the frame is grey, sized by the phone ── */
@@ -438,6 +448,8 @@ html:not(:lang(en)) .p-hero h1 { font-size: clamp(2.4rem, 1.1rem + 4.4vw, 5rem);
 .h-more .more-card a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── About: the story in the page's type ── */
+/* About: the article has no .container, so it takes the page gutter here */
+.v3 .prose-wrap { padding-left: clamp(20px, 5vw, 28px); padding-right: clamp(20px, 5vw, 28px); }
 .v3 .prose h2 { font-family: var(--font-brand); font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem); }
 
 /* ── Blog, its posts and the legal pages: same type, no dark band ── */

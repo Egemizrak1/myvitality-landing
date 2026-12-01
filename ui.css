@@ -33,7 +33,7 @@
   position: relative; width: 402px; height: 874px; border-radius: 58px; overflow: hidden;
   background: var(--a-bg); color: var(--a-text); isolation: isolate;
 }
-@media (prefers-color-scheme: dark) { .iphone { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 60px 120px -40px rgba(0,0,0,.8); } }
+@media all /* the app's dark set, always */ { .iphone { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 60px 120px -40px rgba(0,0,0,.8); } }
 
 /* ── App tokens inside the phone (AppColor) ── */
 .iphone {
@@ -48,7 +48,7 @@
   --a-z1: #7B8794; --a-z2: #2B8C9A; --a-z3: #2E9A5C; --a-z4: #C98A1C; --a-z5: #C8553A;
   --a-glass: rgba(255,255,255,.72); --a-glass-edge: rgba(0,0,0,.06); --a-glass-pill: rgba(0,0,0,.07);
 }
-@media (prefers-color-scheme: dark) {
+@media all /* the app's dark set, always */ {
   .iphone {
     --a-bg: #0E0E0E; --a-surface: #1C1C1E; --a-raised: #2C2C2E; --a-border: #2C2C2E; --a-fill: #3A3A3C;
     --a-text: #FFFFFF; --a-text-2: #9C9C9C; --a-muted: #5C5C5C;
@@ -62,8 +62,9 @@
     --a-glass: rgba(40,40,42,.72); --a-glass-edge: rgba(255,255,255,.08); --a-glass-pill: rgba(255,255,255,.16);
   }
 }
-/* A phone on a black stage always shows the app's dark set? No: it follows
-   the visitor, as the real one follows its owner. */
+/* The phones always show the app's dark set (the owner's choice,
+   2026-12-01), whatever the visitor's own setting: the dark blocks in this
+   file are "@media all". */
 
 /* ── Apple Watch (46 mm) ── */
 .watch {
@@ -325,7 +326,7 @@
 .a-tab .f { position: absolute; opacity: 0; transition: opacity .25s; } .a-tab .o { transition: opacity .25s; }
 .a-tab.sel .f { opacity: 1; } .a-tab.sel .o { opacity: 0; }
 .a-tab .ava { width: 26px; height: 26px; border-radius: 50%; background: #E6E6E6; color: #111; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: box-shadow .25s; }
-@media (prefers-color-scheme: dark) { .a-tab .ava { background: #3D3D3D; color: #fff; } }
+@media all /* the app's dark set, always */ { .a-tab .ava { background: #3D3D3D; color: #fff; } }
 .a-tab.sel .ava { box-shadow: inset 0 0 0 1.5px var(--a-text); }
 .a-lens { position: absolute; z-index: 0; top: 6px; left: 6px; height: 48px; border-radius: 24px; background: var(--a-glass-pill);
   width: calc((100% - 12px) / 7 * 1.14); margin-left: calc((100% - 12px) / 7 * -.07);
@@ -362,7 +363,7 @@
 .a-seg { height: 34px; border-radius: 17px; background: var(--a-fill); padding: 2px; display: grid; grid-template-columns: 1fr 1fr; font-size: 14px; font-weight: 500; color: var(--a-text); }
 .a-seg span { display: flex; align-items: center; justify-content: center; border-radius: 15px; }
 .a-seg .s { background: var(--a-raised); font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
-@media (prefers-color-scheme: dark) { .a-seg { background: rgba(118,118,128,.24); } .a-seg .s { background: #636366; } }
+@media all /* the app's dark set, always */ { .a-seg { background: rgba(118,118,128,.24); } .a-seg .s { background: #636366; } }
 .a-div { height: 1px; background: var(--a-border); }
 .a-tag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 12px; background: var(--a-fill); color: var(--a-text-2); }
 /* SectionHeader: grey icon, label, hairline */
@@ -396,7 +397,7 @@
 .h-steps .a-sm { color: var(--a-on-hero-2); }
 .h-steps .burn { display: flex; align-items: center; gap: 4px; font-size: 16px; margin-top: 8px; color: var(--a-on-hero); }
 .h-steps .burn svg { width: 14px; height: 14px; color: #fff; }
-@media (prefers-color-scheme: dark) { .a-hero { background: var(--a-surface); } }
+@media all /* the app's dark set, always */ { .a-hero { background: var(--a-surface); } }
 .h-scores { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr; align-items: start; padding-top: 20px; }
 .h-scores .sep { width: 1px; height: 60px; background: var(--a-border); }
 .h-score { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
@@ -572,7 +573,7 @@
 .mp-map { position: relative; margin: 0 -20px; height: 430px; overflow: hidden; background: var(--m-land); }
 .mp-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .iphone { --m-land: #F2EFE9; --m-park: #CFE7C6; --m-water: #A9D3F0; --m-road: #FFFFFF; --m-road-e: #DEDAD2; --m-block: #E8E4DC; }
-@media (prefers-color-scheme: dark) { .iphone { --m-land: #1E1F22; --m-park: #1D3427; --m-water: #17304A; --m-road: #3A3B40; --m-road-e: #2A2B2F; --m-block: #26272B; } }
+@media all /* the app's dark set, always */ { .iphone { --m-land: #1E1F22; --m-park: #1D3427; --m-water: #17304A; --m-road: #3A3B40; --m-road-e: #2A2B2F; --m-block: #26272B; } }
 .mp-map .rt-casing { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .mp-map .rt { fill: none; stroke: var(--a-hydration); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .a-view.on .mp-map .rt { animation: drawRoute 1.8s cubic-bezier(.45,0,.2,1) .5s forwards; }
@@ -609,7 +610,7 @@
 .n-cal .k .a-metric { color: #fff; } .n-cal .k .of { font-size: 13px; color: #9C9C9C; }
 .n-cal .h-bar { background: #2C2C2E; } .n-cal .h-bar i { background: #FDBA74; }
 .n-cal .dv { height: 1px; background: #2C2C2E; margin: 4px 0 12px; }
-@media (prefers-color-scheme: dark) { .n-cal .h-bar, .n-cal .dv { background: #3A3A3C; } }
+@media all /* the app's dark set, always */ { .n-cal .h-bar, .n-cal .dv { background: #3A3A3C; } }
 .n-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .n-macros .nm { font-size: 13px; color: var(--mc); } .n-macros b { display: block; font-size: 17px; font-weight: 600; color: #fff; margin: 2px 0; }
 .n-macros small { font-size: 12px; color: #9C9C9C; }
@@ -669,7 +670,7 @@
 .n-res .pl.ok { background: var(--a-inverse); color: var(--a-on-inverse); }
 .a-view.on .sh.q .n-found .n-res { animation: aRise .35s var(--ease-out, ease-out) both; animation-delay: calc(var(--k) * 90ms); }
 .n-link { font-size: 17px; font-weight: 600; color: var(--a-text); }
-@media (prefers-color-scheme: dark) {
+@media all /* the app's dark set, always */ {
   .sheet-v .sh { background: #1C1C1E; }
   .sheet-v .n-tile, .sheet-v .n-search, .sheet-v .a-card { background: #2C2C2E; }
   .sheet-v .n-search { --xc: #2C2C2E; }
@@ -860,7 +861,7 @@
    title 22, metric 28, display 34, bodyStrong 16, bodySmall 13, caption 12)
    ========================================================================== */
 .iphone { --a-st-awake: #FF9500; --a-st-rem: #32ADE6; --a-st-core: #007AFF; --a-st-deep: #5856D6; }
-@media (prefers-color-scheme: dark) { .iphone { --a-st-awake: #FF9F0A; --a-st-rem: #64D2FF; --a-st-core: #0A84FF; --a-st-deep: #5E5CE6; } }
+@media all /* the app's dark set, always */ { .iphone { --a-st-awake: #FF9F0A; --a-st-rem: #64D2FF; --a-st-core: #0A84FF; --a-st-deep: #5E5CE6; } }
 
 /* iOS 26 inline bar on pushed screens: round glass buttons, centred title */
 .a-nav { position: absolute; z-index: 6; left: 0; right: 0; top: 0; height: 110px; padding: 58px 16px 0; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px;

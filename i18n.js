@@ -37,7 +37,7 @@
     '.article-cta h2', '.article-cta p', '.article-meta',
     '.prose p', '.prose h2', '.prose h3', '.prose li', '.prose blockquote',
     '.post-card h3', '.post-card p', '.post-card .tag',
-    '.footer-about', '.footer-col h3', '.footer-col a', '.footer-bottom span'
+    '.footer-about', '.footer-col h3', '.footer-col a', '.footer-bottom span', '.footer-legal'
   ].join(',');
 
   // Rough country → language map for the IP fallback (only supported langs).
@@ -100,7 +100,7 @@
   }
 
   // Cache the original English (HTML + lookup key) once, so toggling works.
-  var els = [], cached = false;
+  var els = [], fields = [], cached = false;
   function cacheEnglish() {
     if (cached) return;
     els = Array.prototype.slice.call(d.querySelectorAll(SEL)).filter(function (el) {
@@ -109,6 +109,12 @@
     els.forEach(function (el) {
       el._enHTML = el.innerHTML;
       el._enKey = norm(el.textContent);
+    });
+    // Form fields: the placeholder and the spoken label are attributes
+    fields = Array.prototype.slice.call(d.querySelectorAll('input[placeholder], input[aria-label]'));
+    fields.forEach(function (el) {
+      el._enPh = el.getAttribute('placeholder');
+      el._enAria = el.getAttribute('aria-label');
     });
     cached = true;
   }
@@ -120,6 +126,12 @@
       if (!el._enKey) return;
       var v = en ? el._enHTML : dict[el._enKey];
       if (v != null) setSafe(el, v);
+    });
+    fields.forEach(function (el) {
+      [['placeholder', '_enPh'], ['aria-label', '_enAria']].forEach(function (a) {
+        var e = el[a[1]]; if (!e) return;
+        el.setAttribute(a[0], en ? e : (dict[e] != null ? dict[e] : e));
+      });
     });
     docEl.lang = lang;
     docEl.dir = RTL[lang] ? 'rtl' : 'ltr';
