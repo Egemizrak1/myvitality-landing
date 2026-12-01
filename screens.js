@@ -397,7 +397,10 @@
       '<div class="ctl">' + I('pauseF') + '<div class="sl"><i></i></div><b>1x</b></div>';
   };
 
-  /* Story card composer — WorkoutStoryCard.swift (360×640, shown at 300) */
+  /* Story card composer — WorkoutStoryCard.swift (360×640, shown at 300),
+     with a photo picked from the library: the photo fills the card, never
+     dimmed, the type sits on it in white with a soft shadow, and the route
+     shrinks to a white-edged square (132 pt in the app) */
   V.story = function () {
     var sat = '', seed = 11;
     for (var i = 0; i < 40; i++) {
@@ -407,7 +410,7 @@
     }
     var R = 'M80 185 C60 150 62 100 92 78 C122 56 190 58 208 98 C226 138 204 186 160 196 C130 203 108 196 96 188';
     return '<div class="in"><div class="bar"><span class="b">' + I('xmarkB') + '</span>Workout Story<span class="b">' + I('ellipsis') + '</span></div>' +
-      '<div class="story"><div class="tp"><span class="wm"><img src="/logo.svg" alt="">MyVitality</span><span>Nov 28, 2026</span></div>' +
+      '<div class="story st-photo"><div class="tp"><span class="wm"><img src="/logo.svg" alt="">MyVitality</span><span>Nov 28, 2026</span></div>' +
         '<div class="map"><svg viewBox="0 0 257 250" preserveAspectRatio="xMidYMid slice"><rect width="257" height="250" fill="#2a3826"/>' + sat +
           '<path d="M0 62 L257 44 M0 172 L257 192 M70 0 L52 250 M192 0 L210 250" stroke="#77715e" stroke-width="3" opacity=".6"/>' +
           '<path class="casing" pathLength="1" d="' + R + '"/><path class="route" pathLength="1" d="' + R + '"/>' +

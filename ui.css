@@ -522,6 +522,16 @@
 .story .hl { display: grid; grid-template-columns: repeat(3, 1fr); }
 .story .hl span { display: block; font-size: 9px; font-weight: 500; color: rgba(255,255,255,.6); }
 .story .hl b { font-size: 18px; font-weight: 600; }
+/* with a photo (the app's 360 pt card at 300 px: × 0.833) */
+.story.st-photo { background: url(/assets/photos/story.jpg) 50% 50% / cover, #171719; text-shadow: 0 .8px 8px rgba(0,0,0,.55); }
+/* the date often lands on the brightest sky: a closer shadow under it too */
+.story.st-photo .tp > span:last-child { text-shadow: 0 .8px 8px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.45); }
+.story.st-photo .wm img { filter: invert(1) drop-shadow(0 .8px 4px rgba(0,0,0,.55)); }
+.story.st-photo .map { width: 110px; height: 110px; margin: auto 0 13px; border-radius: 22px; border: 1.7px solid #fff; box-shadow: 0 .8px 8px rgba(0,0,0,.45); }
+.story.st-photo .pill { box-shadow: 0 .8px 8px rgba(0,0,0,.3); }
+.story.st-photo .sp { color: #fff; }
+.story.st-photo .ln { background: rgba(255,255,255,.7); box-shadow: 0 .8px 6px rgba(0,0,0,.35); }
+.story.st-photo .hl span { color: rgba(255,255,255,.92); }
 .story-v .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .story-v .btns .a-btn { font-size: 16px; }
 @media (prefers-reduced-motion: reduce) {
