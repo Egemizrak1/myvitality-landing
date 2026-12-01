@@ -628,6 +628,7 @@ footer.site-footer { border-top: 1px solid var(--border); padding: clamp(48px, 6
 .footer-col a:hover { color: var(--muted); transform: translateX(3px); }
 .footer-bottom { max-width: var(--maxw); margin: 40px auto 0; padding: 22px clamp(20px,5vw,28px) 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: .9rem; }
 .footer-bottom a { color: var(--muted); }
+.footer-legal { max-width: var(--maxw); margin: 14px auto 0; padding: 0 clamp(20px,5vw,28px); color: var(--muted); font-size: .78rem; }
 .footer-bottom a:hover { color: var(--text); }
 
 /* ── Scroll reveal (opt-in via [data-reveal]; only hidden when JS is on) ── */
@@ -657,14 +658,6 @@ html.js [data-reveal].in > :nth-child(n+8) { transition-delay: .49s; }
 /* Eyebrow rules draw in as their section reveals */
 html.js [data-reveal] .eyebrow::before { transform: scale(0); transition: transform .5s var(--ease-out) .15s; }
 html.js [data-reveal].in .eyebrow::before { transform: none; }
-
-/* Showcase/coach phones tilt gently toward the cursor side */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .phone-wrap .big-phone, .phone-wrap .feature-phone { transition: transform .6s var(--ease); }
-  .phone-wrap:hover .big-phone, .phone-wrap:hover .feature-phone {
-    transform: perspective(1100px) rotateY(-5deg) rotateX(1.5deg);
-  }
-}
 
 /* Scroll progress line — 3px ink, like the app's step progress line
    (scroll-driven, progressive) */
@@ -869,22 +862,12 @@ background:var(--fill-on-card); color:var(--text); margin-bottom:16px; }
 .hero2-copy > :nth-child(n+7) { animation-delay: .42s }
 @keyframes heroIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
-/* Devices: tilted in 3D, leaning toward the cursor (motion.js sets --mx/--my) */
-.hero2-devices { position: relative; display: flex; justify-content: center; align-items: center; min-height: 620px; perspective: 1600px; }
-.hero2-devices .iphone {
-  --z: .64; z-index: 2;
-  transform: rotateY(calc(-16deg + var(--mx, 0) * 8deg)) rotateX(calc(5deg - var(--my, 0) * 6deg)) rotateZ(1.5deg);
-  transition: transform .9s var(--ease-out);
-  animation: deviceIn 1.3s var(--ease-out) .25s both;
-}
-.hero2-devices .watch {
-  --wz: .7; position: absolute; z-index: 3; left: 4%; bottom: 4%;
-  transform: rotateY(calc(-10deg + var(--mx, 0) * 12deg)) rotateX(calc(4deg - var(--my, 0) * 8deg)) rotateZ(-7deg);
-  transition: transform .9s var(--ease-out);
-  animation: watchIn 1.3s var(--ease-out) .6s both;
-}
-@keyframes deviceIn { from { opacity: 0; translate: 0 90px; scale: .92; } }
-@keyframes watchIn { from { opacity: 0; translate: -60px 60px; scale: .9; } }
+/* Devices: Apple's product images (ui.css), shown as Apple's marketing
+   guidelines ask: upright, still, side by side without covering each other,
+   phone and watch at one zoom so their real sizes stay in proportion. */
+.hero2-devices { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 28px; min-height: 620px; }
+.hero2-devices .iphone { --z: .64; }
+.hero2-devices .watch { --wz: .64; margin-bottom: 40px; }
 .hero2-glow { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .hero2-glow::before, .hero2-glow::after { content: ''; position: absolute; border-radius: 50%; filter: blur(30px); }
 .hero2-glow::before { width: 760px; height: 760px; right: -6%; top: 50%; margin-top: -380px;
@@ -906,15 +889,16 @@ background:var(--fill-on-card); color:var(--text); margin-bottom:16px; }
   .hero2 .g-signin { display: flex; justify-content: center; }
   .hero2-devices { min-height: 0; margin-top: 12px; padding: 10px 0 20px; }
   .hero2-devices .iphone { --z: .56; }
-  .hero2-devices .watch { --wz: .58; left: max(0px, calc(50% - 250px)); bottom: 2%; }
+  .hero2-devices .watch { --wz: .56; }
   .hero2-scroll { display: none; }
 }
 @media (max-width: 700px) {
   .hero2 h1 { font-size: clamp(2.5rem, 11vw, 3.3rem); }
   .hero2 .lede { font-size: 1.04rem; }
   .hero2 .hero-meta { display: none; }
-  .hero2-devices .iphone { --z: .5; transform: rotateY(-8deg) rotateX(3deg); }
-  .hero2-devices .watch { --wz: .5; left: 2%; }
+  .hero2-devices { gap: 14px; }
+  .hero2-devices .iphone { --z: .48; }
+  .hero2-devices .watch { --wz: .48; margin-bottom: 28px; }
 }
 
 /* ── Ticker: everything, on a slow loop ── */
@@ -960,14 +944,13 @@ background:var(--fill-on-card); color:var(--text); margin-bottom:16px; }
   background: radial-gradient(closest-side, rgba(84,217,166,.18), transparent); filter: blur(20px); }
 .watch2-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
 .watch2-grid > * { min-width: 0; }
-.watch2-devices { position: relative; display: flex; justify-content: center; align-items: center; min-height: 520px; }
-.watch2-devices .watch-big { --wz: 1.12; z-index: 2; }
-.watch2-devices .watch-small { --wz: .66; z-index: 3; margin: 260px 0 0 -30px; }
+.watch2-devices { position: relative; display: flex; justify-content: center; align-items: center; gap: 28px; min-height: 520px; }
+.watch2-devices .watch { --wz: .82; }
 @media (max-width: 900px) {
   .watch2-grid { grid-template-columns: 1fr; }
-  .watch2-devices { min-height: 0; padding: 120px 0 130px; order: 2; }
-  .watch2-devices .watch-big { --wz: .9; }
-  .watch2-devices .watch-small { --wz: .54; margin: 200px 0 0 -46px; }
+  .watch2-devices { min-height: 0; order: 2; }
+  .watch2-devices { padding: 48px 0 56px; gap: 16px; }
+  .watch2-devices .watch { --wz: .6; }
 }
 
 /* ── And the rest: cards in a row, sideways ── */
@@ -997,7 +980,6 @@ html.more-pinned .more-track-wrap { overflow: visible; }
 .hero2.sub .crumbs a, .hero2.sub .crumbs { color: var(--muted); }
 .hero2-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .hero2.sub .hero2-devices { min-height: 600px; }
-.hero2.sub .hero2-devices.solo .iphone { transform: rotateY(calc(-12deg + var(--mx,0)*8deg)) rotateX(calc(4deg - var(--my,0)*6deg)); }
 .hero2-devices.watch-only { min-height: 520px; }
 .hero2-devices.watch-only .watch { position: relative; left: auto; bottom: auto; --wz: 1.05; }
 .fsplit { padding: clamp(80px, 10vw, 140px) 0; position: relative; overflow: clip; }
@@ -1005,12 +987,12 @@ html.more-pinned .more-track-wrap { overflow: visible; }
 .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
 .split-grid > * { min-width: 0; }
 .fsplit.flip .split-dev { order: -1; }
-.split-dev { perspective: 1600px; position: relative; display: flex; justify-content: center; align-items: center; min-height: 620px; }
+.split-dev { position: relative; display: flex; justify-content: center; align-items: center; gap: 24px; min-height: 620px; }
 .split-dev::before { content: ''; position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, color-mix(in srgb, var(--dot, var(--live)) 16%, transparent) 0%, transparent 62%); }
 .split-dev .iphone { --z: .6; position: relative; }
 .split-dev .watch { --wz: .95; position: relative; }
-.split-dev .iphone + .watch { position: absolute; --wz: .62; left: max(0px, calc(50% - 250px)); bottom: 6%; z-index: 2; }
+.split-dev .iphone + .watch { --wz: .6; align-self: flex-end; margin-bottom: 60px; }
 .split-copy .section-sub { max-width: 500px; }
 .split-copy .feature-list { margin-top: 26px; }
 .mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-top: 48px; }
@@ -1036,13 +1018,18 @@ html.more-pinned .more-track-wrap { overflow: visible; }
   .split-dev { min-height: 0; padding: 8px 0; }
   .split-dev .iphone { --z: .5; }
   .split-dev::before { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
-  .split-dev .iphone + .watch { --wz: .48; left: max(0px, calc(50% - 200px)); }
+  .split-dev { gap: 14px; }
+  .split-dev .iphone + .watch { --wz: .5; margin-bottom: 40px; }
   .hero2-devices.watch-only .watch { --wz: .8; }
 }
-@media (max-width: 700px) { .split-dev .iphone { --z: .46; } }
+@media (max-width: 700px) { .split-dev .iphone, .split-dev .iphone + .watch { --z: .44; --wz: .44; } }
 
 @media (prefers-reduced-motion: reduce) {
   .hero2-copy > *, .hero2-devices .iphone, .hero2-devices .watch { animation: none !important; opacity: 1 !important; }
   .hero2-glow::before, .hero2-glow::after, .hero2-scroll span { animation: none; }
   .ticker-inner { animation: none; }
 }
+
+/* Apple's guidelines: no motion on the product images, so the blocks that
+   hold a device skip the scroll reveal. */
+html.js [data-reveal]:has(> .iphone, > .watch, .split-dev, .hero2-devices, .watch2-devices, .tour-stage) { opacity: 1 !important; transform: none !important; transition: none !important; }
