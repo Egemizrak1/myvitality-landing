@@ -1,0 +1,6 @@
+Map pictures behind the workout posts on the Social screen (screens.js).
+Drawn by tools/build_maps.py from OpenStreetMap data (© OpenStreetMap
+contributors, ODbL; credited in each picture's corner) in the colours of
+Apple Maps' dark mode. The routes were made once with Mapbox Directions
+(walking: a Hyde Park and Kensington Gardens loop, 8.6 km; cycling: a
+Richmond Park loop). No map service is called when the site is viewed.

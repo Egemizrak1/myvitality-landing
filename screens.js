@@ -463,19 +463,33 @@
       '</div><div class="n-link">Can’t find it? Add the product from its label</div></div></div>';
   };
 
+  /* A workout post's map (WorkoutRouteView): a dark map picture drawn from
+     OpenStreetMap by tools/build_maps.py, framed on the route as the app
+     frames it, with the route on top (white 6 pt under the hydration colour)
+     and the place names over both, as Apple Maps draws them */
+  /* maps:start */
+  var ROUTES = {
+    'hyde-park': 'M319 224.5 318.5 223.5 319 222.5 316.5 221.5 314.5 216.5 313 215.5 313.5 214.5 314.5 212.5 312.5 210.5 305 209 286.5 203.5 271.5 199 250.5 191.5 240.5 189.5 234 189.5 235.5 189.5 235 181.5 238.5 180 241.5 176 252 170 252.5 167.5 254.5 166 258.5 157.5 260 157 259.5 154.5 270 130.5 277.5 137 277 134 278.5 133 276.5 128 269.5 129.5 276.5 128 277 129 275.5 122 271 122.5 261 124 261 123.5 259.5 123 259.5 121.5 256.5 117 255 116.5 225.5 121.5 175.5 129.5 147 136 119.5 142.5 86.5 146.5 86 144.5 83 145 83 141 84.5 141 83 141 83 145 86 145 89 157.5 102 204.5 99 205.5 89.5 225.5 95 228 105.5 231 110.5 231 118.5 233.5 119 232.5 120.5 232 122 230.5 123.5 229.5 131.5 228 147.5 225 147.5 228 150 227.5 150 230 155 229.5 154.5 227 156.5 226.5 156 222.5 160 222.5 169 218.5 171.5 213.5 172.5 213 179 216.5 184 216 203 216 203.5 209 202.5 207 201 204.5 201 201.5 202.5 202.5 206 203 210 205.5 217.5 206.5 222 205 231.5 206 250 211 255.5 211.5 262.5 211.5 263 213 264.5 213 264 214.5 275 215 275.5 217.5 295.5 218.5 296 220.5 304 219 305.5 220 307.5 219.5 307.5 220 307 220.5 308.5 220 312 218.5 314.5 216.5 316.5 221.5 319 222.5 318.5 223.5 319 224.5',
+    'richmond-park': 'M148.5 91.5 147.5 90.5 147 92 148 94 149.5 95 163.5 99 176.5 101.5 182.5 101.5 188.5 101 192.5 100 205.5 93 226 86.5 241 84 249.5 83.5 251 84 254 84 262.5 82 277.5 78 284 73.5 285 72.5 288 72 288.5 73 290.5 75 288.5 73 288 72 285.5 72.5 284.5 74 287 77 288.5 79 291 87.5 291.5 91 288 109 289 123.5 288.5 135 287 143 286.5 152 284.5 156 284 158 284 166.5 283.5 170 287.5 171.5 289 173 289 173 289 173.5 290.5 174 289 176 289 177 287 183 286.5 186.5 286.5 192 288 209 289.5 208.5 288 209 286.5 192 286.5 186.5 287 183 289 177 289 176 290.5 174 290.5 174 289 175.5 286.5 175.5 272 185.5 265 191.5 260 196 251 207 240 214.5 232.5 221 227.5 229 211.5 262.5 209 262 205.5 261.5 199.5 263 196.5 264.5 194 267 187.5 274.5 183.5 275.5 182.5 272.5 183 272.5 184 272.5 182.5 272.5 183.5 275.5 175 278 174.5 266.5 170 250.5 169 240.5 168 238 163 235 146 227.5 141.5 225 138 222.5 126.5 212 123.5 210 117 207.5 110.5 207 110.5 200.5 111.5 193.5 116.5 176.5 119 171 120 159.5 123.5 145 123.5 140.5 125.5 134.5 126 127 125 123.5 124.5 117.5 126 116.5 130.5 115.5 135.5 116 138 115.5 139 115 147 102.5 147.5 100 148 94 147 92 147.5 90.5 148.5 91.5'
+  };
+  /* maps:end */
+  var postMap = function (name) {
+    return '<img class="so-map" src="/assets/maps/' + name + '.svg" alt="" loading="lazy" decoding="async">' +
+      '<svg viewBox="0 0 402 350" aria-hidden="true"><path class="rt-casing" d="' + ROUTES[name] + '"/><path class="rt" d="' + ROUTES[name] + '"/></svg>' +
+      '<img class="so-map" src="/assets/maps/' + name + '-names.svg" alt="" loading="lazy" decoding="async">';
+  };
+
   /* Social — SocialView.swift, SocialPostView.swift */
   V.social = function () {
     var st = function (ini, nm, seen) { return '<div class="so-st' + (seen ? ' seen' : '') + '"><div class="rg"><i>' + ini + '</i></div>' + nm + '</div>'; };
     var post = function (ini, nm, where, route, wk, ic, tint, cap, likes, cm, live) {
       return '<div class="so-post"><div class="hd"><span class="a-ava">' + ini + '</span><div class="a-sp"><b>' + nm + '</b><span class="a-cap">' + where + '</span></div><span class="mo">' + I('ellipsis') + '</span></div>' +
-        '<div class="so-media"' + (live ? ' data-like' : '') + '>' + cityMap(402, 350, route) + '<span class="so-heart">' + I('heartF') + '</span></div>' +
+        '<div class="so-media"' + (live ? ' data-like' : '') + '>' + postMap(route) + '<span class="so-heart">' + I('heartF') + '</span></div>' +
         '<div class="so-acts"><span class="lk">' + I('heartO') + '<b data-likes>' + likes + '</b></span><span>' + I('bubble') + '<b>' + cm + '</b></span><span>' + I('shareO') + '</span><span class="bm">' + I('bookmark') + '</span></div>' +
         '<div class="so-wk"><span class="a-tile" style="color:' + tint + '">' + I(ic) + '</span><div><b>' + wk[0] + '</b><span class="a-sm">' + wk[1] + '</span></div></div>' +
         '<div class="so-cap">' + cap + '</div><div class="so-more">View all ' + cm + ' comments</div></div>';
     };
-    var r1 = '<path class="rt-casing" d="' + LOOP + '"/><path class="rt" d="' + LOOP + '"/>';
-    var R2 = 'M40 340 C90 260 60 200 130 160 S250 120 300 60 L360 20';
-    var r2 = '<path class="rt-casing" d="' + R2 + '"/><path class="rt" d="' + R2 + '"/>';
+    var r1 = 'hyde-park', r2 = 'richmond-park';
     var dm = '<span class="a-hbtn dm">' + I('planeF') + '<i></i></span>';
     return '<div class="a-scroll">' + head('Social', '', [dm, 'trophy', 'searchO', 'plusO']) +
       '<div class="so-stories"><div class="so-st"><span class="plus">' + I('plusO') + '</span>Add story</div><div class="so-st"><span class="grp">' + I('p2O') + '</span>Groups</div>' +
