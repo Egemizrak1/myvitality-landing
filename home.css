@@ -156,11 +156,17 @@ html.js .h-media:not(.in) .ov-vital .ln { stroke-dashoffset: 1; }
 .fv { position: absolute; inset: 0; overflow: hidden; color: #fff; --my: 65%; --hz: 29%; }
 .fv-sky { position: absolute; inset: 0; background: linear-gradient(#122952 0%, #295C9E calc(var(--hz) * .5), #B8D4F0 var(--hz), #B8D4F0 100%); }
 .fv .fv-map { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; } /* .fv: Mapbox's own CSS, loaded later, sets .mapboxgl-map to position: relative */
+/* Mapbox sizes its canvas from the box's on-screen size, which the page zoom
+   on wide screens (styles.light.css) has already enlarged, and the canvas is
+   then enlarged again: the map came out 25% too big at 1920 px and slid away
+   from the runner's dot. The map's box undoes the page zoom. */
+.fv .fv-map { zoom: calc(1 / var(--page-zoom, 1)); }
 .fv.ready .fv-map { opacity: 1; }
 .fv-map .mapboxgl-canvas { outline: none; }
-.fv .mapboxgl-ctrl-bottom-left, .fv .mapboxgl-ctrl-bottom-right { bottom: 64px; }
-.fv .mapboxgl-ctrl-attrib.mapboxgl-compact { margin: 0 12px 6px 0; }
-.fv .mapboxgl-ctrl-logo { margin: 0 0 6px 12px !important; }
+/* inside the map's box, which undoes the page zoom: offsets scale with it */
+.fv .mapboxgl-ctrl-bottom-left, .fv .mapboxgl-ctrl-bottom-right { bottom: calc(64px * var(--page-zoom, 1)); }
+.fv .mapboxgl-ctrl-attrib.mapboxgl-compact { margin: 0 calc(12px * var(--page-zoom, 1)) calc(6px * var(--page-zoom, 1)) 0; }
+.fv .mapboxgl-ctrl-logo { margin: 0 0 calc(6px * var(--page-zoom, 1)) calc(12px * var(--page-zoom, 1)) !important; }
 /* no WebGL or no map: a still satellite picture */
 .fv.flat .fv-map { display: none; }
 .fv.flat .fv-sky { background: url(/assets/photos/reservoir.jpg) 50% 50% / cover; }
