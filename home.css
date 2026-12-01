@@ -136,6 +136,9 @@ html.js .pillar:not(.in) .ov-lanes i { transform: scaleX(0); }
 
 /* Health */
 .ov-vital { right: 20px; bottom: 20px; width: 300px; }
+/* "Your body": the two women stand right of centre, so the card sits
+   bottom-left over the dumbbell rack (desktop; phones crop narrower) */
+@media (min-width: 641px) { .h-row[data-row="vit"] .ov-vital { right: auto; left: 20px; width: 260px; } }
 .ov-vital .ok { font-size: 12px; font-weight: 600; }
 .ov-vital .band { display: block; width: 100%; height: auto; margin: 10px 0 2px; overflow: visible; }
 .ov-vital .bd { fill: color-mix(in srgb, var(--live) 13%, transparent); }
@@ -242,6 +245,8 @@ html:not(:lang(en)) .h-hero h1 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.2rem);
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .pillar h3 { margin-top: 22px; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); }
 .pillar p { margin-top: 10px; color: var(--muted); line-height: 1.55; max-width: 34ch; }
+@media (min-width: 900px) { .pillars.two { grid-template-columns: repeat(2, 1fr); } }
+.h-endure { padding-top: 0; }
 .pillars .pillar:nth-child(2) { transition-delay: .1s; } .pillars .pillar:nth-child(3) { transition-delay: .2s; }
 
 .h-row { padding: clamp(48px, 7vw, 100px) 0; }
@@ -323,6 +328,13 @@ html:not(:lang(en)) .h-hero h1 { font-size: clamp(2.6rem, 1.2rem + 5vw, 5.2rem);
   .hero-pic .ph { object-position: 44% 60%; }
   .h-hero .ov-today { align-self: stretch; width: auto; margin: -56px 12px 0; }
   .ov-rec, .ov-food, .ov-vital { left: 12px; right: 12px; bottom: 12px; width: auto; }
+  /* "Your body": the two women fill the middle of the phone crop, so the
+     card hangs off the photo's lower edge (as the hero's card does) and
+     covers only the floor; the photo skips its settle zoom here, since the
+     frame no longer clips */
+  .h-row[data-row="vit"] .frame { overflow: visible; margin-bottom: 142px; }
+  .h-row[data-row="vit"] .frame .ph { border-radius: inherit; transform: none; }
+  .h-row[data-row="vit"] .ov-vital { bottom: -130px; background: rgba(255,255,255,.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .ov-post { left: 12px; right: 12px; top: 12px; width: auto; }
   .ov-level { right: 12px; bottom: 12px; }
   .ov-clock { font-size: 46px; }

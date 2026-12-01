@@ -4,11 +4,13 @@ Replace with MyVitality's own photos before launch.
 hero.jpg  Unsplash+ premium_photo-1725905517906-3cc812125b2c by Fellipe Ditadi,
           downloaded under the owner's Unsplash+ licence (not the free licence)
 hill.jpg  https://images.unsplash.com/photo-1530143311094-34d807799e8f
-road.jpg  https://images.unsplash.com/photo-1486218119243-13883505764c
-ride.jpg  https://images.unsplash.com/photo-1541625602330-2277a4c46182
 food.jpg  https://images.unsplash.com/photo-1546069901-ba9599a7e63c
-sleep.jpg  https://images.unsplash.com/photo-1520206183501-b80df61043c2
 track.jpg  https://images.unsplash.com/photo-1502904550040-7534597429ae
-lift.jpg  https://images.unsplash.com/photo-1517963879433-6ad2b056d712
-core.jpg  https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b
+strain.jpg    https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3 (Alonso Reyes, free licence)
+recovery.jpg  Unsplash+ premium_photo-1666264200751-8a013663a89b (Thais Varela), owner's Unsplash+ licence
+night.jpg     Unsplash+ Getty Images CAS7G8Fahsc, owner's Unsplash+ licence
+cycling.jpg   Unsplash+ premium_photo-1661964220280-d640498f9556 (Getty Images), owner's Unsplash+ licence
+balance.jpg   Unsplash+ premium_photo-1674059547163-bcde40587d02 (Brock Wegner), owner's Unsplash+ licence
+swim.jpg      https://images.unsplash.com/photo-1716843975528-7c0f17de1f0f (Eugene Chystiakov, free licence)
+race.jpg      https://images.unsplash.com/photo-1792651809690-d385a5103a0c (Ulf Meyer, free licence; race bibs show a third-party event brand, not named in our copy)
 reservoir.jpg, reservoir-wide.jpg — USGS The National Map, USGSImageryOnly (USDA NAIP orthoimagery), public domain; Central Park Reservoir, 0.4 m/px and 4 m/px. Flyover route: the Reservoir running track, © OpenStreetMap contributors (ODbL), credited on the page.
