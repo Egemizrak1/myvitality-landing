@@ -668,20 +668,6 @@ html.js [data-reveal].in .eyebrow::before { transform: none; }
   }
 }
 
-/* Scroll progress line — 3px ink, like the app's step progress line
-   (scroll-driven, progressive) */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    body::before {
-      content: ''; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 210;
-      background: var(--primary); transform-origin: left; transform: scaleX(0);
-      animation: scrollProgress linear both; animation-timeline: scroll(root);
-      pointer-events: none;
-    }
-    @keyframes scrollProgress { to { transform: scaleX(1); } }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal], html.js [data-reveal] > * {
     opacity: 1 !important; transform: none !important; transition: none !important;
